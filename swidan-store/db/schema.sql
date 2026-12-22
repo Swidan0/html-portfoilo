@@ -27,6 +27,9 @@ create table if not exists orders (
   city        text not null,
   payment     text not null check (payment in ('cod','gcash')),
   note        text,
+  gift_message text,
+  discount_code text,
+  discount    integer not null default 0,
   items       jsonb not null,            -- [{slug,name,price,qty}]
   subtotal    integer not null,
   shipping    integer not null,
@@ -38,3 +41,14 @@ create table if not exists orders (
 
 create index if not exists orders_user_idx on orders(user_id);
 create index if not exists orders_created_idx on orders(created_at desc);
+
+create table if not exists discounts (
+  code         text primary key,            -- stored in CAPITALS, e.g. SALAMAT10
+  kind         text not null check (kind in ('percent','amount')),
+  value        integer not null check (value > 0),   -- 10 = 10% or ₱10
+  min_subtotal integer not null default 0,
+  active       boolean not null default true,
+  uses         integer not null default 0,
+  created_at   timestamptz not null default now()
+);
+

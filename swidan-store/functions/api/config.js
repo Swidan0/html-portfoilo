@@ -8,6 +8,7 @@ export async function onRequestGet({ env }) {
     freeShippingFrom: FREE_SHIPPING_FROM,
     gcash: env.GCASH_NUMBER || null,
     messenger: env.MESSENGER_URL || 'https://m.me/swidanevents',
+    announcement: env.ANNOUNCEMENT ?? 'Christmas orders: delivery takes about 7–15 business days, order early.',
     phone: env.STORE_PHONE || '+63 952 480 6832',
   });
 }

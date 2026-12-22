@@ -15,17 +15,22 @@ Only a custom domain (e.g. swidan.shop) costs money. Without one the shop lives 
 `swidan-store.pages.dev` for free.
 
 ## What customers can do
-Browse products, add to cart, check out with **Cash on delivery** or **GCash**
-(₱99 shipping, free from ₱1,500), get an email receipt, and optionally sign in to see their orders.
+- Browse, **search** and **filter by category**; "You may also like" on each product; sticky Add-to-cart bar on phones.
+- Check out with **Cash on delivery** or **GCash** (₱99 shipping, free from ₱1,500 before discounts).
+- Use a **discount code** and add a **gift message** (printed on a card by you).
+- Get an email receipt, **track the order** with code + email (no account needed), or sign in to see all orders.
+- Read the FAQ, see a top announcement bar (`ANNOUNCEMENT` variable), and tap the Messenger **Chat** button.
 
 ## What you can do (`/admin.html`)
-See every order with phone and address, mark it paid / shipped / delivered / cancelled,
-add or edit products and upload photos.
+See every order with phone, address, gift message and discount; mark it paid / shipped / delivered / cancelled;
+**download all orders as CSV** (opens in Excel/Sheets); add or edit products and upload photos;
+create and switch off **discount codes** (percent or pesos off, optional minimum order).
 
 ## Setup (about 30 minutes, only you can do the sign-ups)
 
 1. **Neon**: sign up at neon.com → create project "swidan-store" (region Singapore).
    Open *SQL Editor*, paste and run `db/schema.sql`, then `db/seed.sql`.
+   (Already set up before the upgrade? Just run `db/002-upgrade.sql`.)
    Copy the **connection string** (starts with `postgresql://`).
 2. **Resend**: sign up at resend.com → *API Keys* → create one. Until you verify a domain,
    Resend only delivers to your own email, so verify a domain when you buy one.
@@ -49,6 +54,7 @@ add or edit products and upload photos.
 | `ADMIN_EMAILS` | your login email(s), comma separated |
 | `EMAIL_FROM` | `Swidan Store <orders@your-domain>` once a domain is verified |
 | `GCASH_NUMBER` | the GCash number customers pay to |
+| `ANNOUNCEMENT` | optional top-bar text; set it to an empty value to hide the bar |
 
 6. Redeploy. Open the site, place a test order, then open `/admin.html` and sign in.
 

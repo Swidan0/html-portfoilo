@@ -1,4 +1,4 @@
-import { db, json, fail, currentUser, sendEmail, esc, peso, SHIPPING, FREE_SHIPPING_FROM } from '../../lib/shared.js';
+import { db, json, fail, currentUser, sendEmail, esc, peso, checkDiscount, SHIPPING, FREE_SHIPPING_FROM } from '../../lib/shared.js';
 
 const code = () => 'SW-' + Array.from(crypto.getRandomValues(new Uint8Array(5)),
   (b) => 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[b % 32]).join('');
@@ -13,7 +13,7 @@ export async function onRequestPost({ request, env }) {
 
   const f = {
     name: clean(b.name, 80), email: clean(b.email, 120).toLowerCase(), phone: clean(b.phone, 30),
-    address: clean(b.address, 300), city: clean(b.city, 80), note: clean(b.note, 500),
+    address: clean(b.address, 300), city: clean(b.city, 80), note: clean(b.note, 500), gift: clean(b.gift_message, 300),
     payment: b.payment === 'gcash' ? 'gcash' : 'cod',
   };
   if (!f.name || !f.address || !f.city) return fail('Please fill in your name and address.');
@@ -34,16 +34,22 @@ export async function onRequestPost({ request, env }) {
 
   const subtotal = items.reduce((s, i) => s + i.price * i.qty, 0);
   const shipping = subtotal >= FREE_SHIPPING_FROM ? 0 : SHIPPING;
-  const total = subtotal + shipping;
+  const disc = await checkDiscount(sql, b.discount_code, subtotal);
+  if (disc.error) return fail(disc.error);
+  const total = subtotal - disc.amount + shipping;
   const user = await currentUser(request, env);
   const orderCode = code();
 
-  await sql`insert into orders (code, user_id, name, email, phone, address, city, payment, note, items, subtotal, shipping, total)
+  await sql`insert into orders (code, user_id, name, email, phone, address, city, payment, note, gift_message,
+                              discount_code, discount, items, subtotal, shipping, total)
             values (${orderCode}, ${user?.id ?? null}, ${f.name}, ${f.email}, ${f.phone}, ${f.address}, ${f.city},
-                    ${f.payment}, ${f.note || null}, ${JSON.stringify(items)}, ${subtotal}, ${shipping}, ${total})`;
+                    ${f.payment}, ${f.note || null}, ${f.gift || null}, ${disc.code}, ${disc.amount},
+                    ${JSON.stringify(items)}, ${subtotal}, ${shipping}, ${total})`;
+  if (disc.code) await sql`update discounts set uses = uses + 1 where code = ${disc.code}`;
 
   const lines = items.map((i) => `<tr><td>${esc(i.name)} × ${i.qty}</td><td align="right">${peso(i.price * i.qty)}</td></tr>`).join('');
   const table = `<table cellpadding="6" style="border-collapse:collapse;width:100%;max-width:480px">${lines}
+    ${disc.amount ? `<tr><td>Discount (${esc(disc.code)})</td><td align="right">−${peso(disc.amount)}</td></tr>` : ''}
     <tr><td>Shipping</td><td align="right">${shipping ? peso(shipping) : 'Free'}</td></tr>
     <tr><td><b>Total</b></td><td align="right"><b>${peso(total)}</b></td></tr></table>`;
   const pay = f.payment === 'gcash'
@@ -64,11 +70,11 @@ export async function onRequestPost({ request, env }) {
       to: env.OWNER_EMAIL,
       subject: `New order ${orderCode}: ${peso(total)} (${f.payment.toUpperCase()})`,
       html: `<div style="font-family:Arial,sans-serif"><p><b>${esc(f.name)}</b> · ${esc(f.phone)} · ${esc(f.email)}<br>
-        ${esc(f.address)}, ${esc(f.city)}</p>${table}${f.note ? `<p>Note: ${esc(f.note)}</p>` : ''}</div>`,
+        ${esc(f.address)}, ${esc(f.city)}</p>${table}${f.note ? `<p>Note: ${esc(f.note)}</p>` : ''}${f.gift ? `<p>🎁 Gift message: ${esc(f.gift)}</p>` : ''}</div>`,
     });
   }
 
-  return json({ code: orderCode, total, shipping, payment: f.payment });
+  return json({ code: orderCode, total, shipping, discount: disc.amount, payment: f.payment });
 }
 
 // GET /api/orders : the signed-in customer's own orders.

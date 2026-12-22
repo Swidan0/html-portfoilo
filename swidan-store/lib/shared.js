@@ -60,3 +60,14 @@ export const esc = (s) =>
   String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
 export const peso = (n) => '₱' + Number(n).toLocaleString('en-PH');
+
+// Looks up a discount code and returns { code, amount } for this subtotal, or { error }.
+export async function checkDiscount(sql, rawCode, subtotal) {
+  const code = String(rawCode || '').trim().toUpperCase().slice(0, 30);
+  if (!code) return { code: null, amount: 0 };
+  const [d] = await sql`select * from discounts where code = ${code} and active`;
+  if (!d) return { error: 'That code is not valid.' };
+  if (subtotal < d.min_subtotal) return { error: `This code needs an order of at least ${peso(d.min_subtotal)}.` };
+  const amount = d.kind === 'percent' ? Math.round((subtotal * d.value) / 100) : Math.min(d.value, subtotal);
+  return { code, amount, label: d.kind === 'percent' ? `${d.value}% off` : `${peso(d.value)} off` };
+}
