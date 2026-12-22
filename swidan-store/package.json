@@ -1,0 +1,16 @@
+{
+  "name": "swidan-store",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler pages dev public",
+    "deploy": "wrangler pages deploy public --project-name swidan-store"
+  },
+  "dependencies": {
+    "@clerk/backend": "^1.21.0",
+    "@neondatabase/serverless": "^0.10.4"
+  },
+  "devDependencies": {
+    "wrangler": "^3.99.0"
+  }
+}

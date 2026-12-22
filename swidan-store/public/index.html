@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Swidan Store</title>
+<meta name="claude:search" content="An online shop for cozy Korean-style lamps and room decor, with product pages, a cart, checkout with cash on delivery or GCash, and customer accounts. Soft blush and plum colours with glowing lamp photos.">
+<meta name="description" content="Cozy lamps and room decor, delivered anywhere in the Philippines. Cash on delivery or GCash.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="preview" class="preview" hidden>Preview only: orders here are not sent anywhere.</div>
+<header class="top">
+  <a href="#" class="brand">Swidan <span>Store</span></a>
+  <nav>
+    <a href="#shop">Shop</a>
+    <a href="#account" id="acct">Sign in</a>
+    <button id="cartBtn" class="cartbtn" aria-label="Open cart">Cart <b id="count">0</b></button>
+  </nav>
+</header>
+
+<main id="view"></main>
+
+<aside id="drawer" class="drawer" aria-hidden="true">
+  <div class="drawer-in">
+    <div class="drawer-hd"><h2>Your cart</h2><button id="closeCart" class="x" aria-label="Close cart">×</button></div>
+    <div id="cartBody"></div>
+  </div>
+</aside>
+<div id="shade" class="shade"></div>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <div><b class="brand">Swidan <span>Store</span></b><p>Cozy lamps and room decor from Manila, delivered nationwide.</p></div>
+    <div><h4>Help</h4><p>Delivery: about 7–15 business days<br>₱99 shipping, free from ₱1,500<br>7-day returns if it arrives damaged</p></div>
+    <div><h4>Talk to us</h4><p><a id="msgr" href="https://m.me/swidanevents">Messenger</a><br><span id="phone">+63 952 480 6832</span></p></div>
+  </div>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>
