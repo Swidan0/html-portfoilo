@@ -1,0 +1,32 @@
+from fxkit import *
+def cues(P, SH, T0, off, st, mo):
+    G = [.3, 1.05, 1.8, 2.55, 3.3]
+    run(P, SH, T0, off, dict(
+        A1=[('bow', None, 0, -15), ('gulls', .3, 2.6, -17, 'h0', .4), ('gulls', 2.5, 1.8, -20, 'h2', -.4), ('shiphorn', .9, 2.6, -14, 'h0', -.2)],
+        A2=[('metalcreak', .1, 2., -20, 'h0', -.4), ('ship_eng', None, 0, -22), ('switch', 1.32, .2, -18)],
+        A3=[('bow', None, 0, -22), ('ping', [.1, 1.35, 2.6], 1.1, -21), ('morse', None, 0, -27)],
+        B1=[('boat_fast', None, 0, -8), ('boat_by', .3, 2.4, -7, 'h0', .5), ('splash', [.4, 1.2, 1.9], 1., -12, 'h1', -.3), ('gq', None, 0, -19)],
+        B2=[('naval', G, 1.5, -1, 'h0', .3, dict(fo=.8)), ('sub', G, .8, -6), ('click', [x + .3 for x in G], .1, -14, 0, -.3), ('splash1', [x + .55 for x in G], 1.2, -11, 'h0', .4), ('boat_fast', None, 0, -20), ('gq', None, 0, -22)],
+        B3=[('rico', .02, .9, -8), ('thud', .04, .4, -8), ('metalcreak', 1., 2.2, -20), ('bow', None, 0, -22), ('surf', None, 0, -24), ('thud', .63, .4, -12), ('impact', .66, 1.6, -15)],
+        C1=[('storm', None, 0, -11), ('thunder', .36, 2.6, -6, 'h0', .2), ('clap2', 2.05, 2., -8, 'h0', -.4), ('bigwave', [.7, 1.9], 1.6, -11, 'h0', .3), ('creak', .2, 2.4, -17)],
+        C2=[('rain', None, 0, -12), ('storm', None, 0, -20), ('splash', [.05, 1.55], 1.1, -9, 'h0', .2), ('breath', None, 0, -22), ('heart', None, 0, -20)],
+        C3=[('sonar', .02, 1.2, -8), ('ping', [.02, .98], 1.2, -10), ('hum', None, 0, -25, 0), ('heart_fast', None, 0, -15), ('sub', .98, .9, -8)],
+        C4=[('torpedo', None, 0, -7), ('underwater', None, 0, -13), ('ping', [.1, .5, .8, 1.05], .5, -12), ('riser', 0., 1.4, -9)],
+        D1=[('naval6', [.05, .7, 1.35, 2.0, 2.6], 1.3, -4, 'h0', -.3), ('naval', [.35, 1., 1.7, 2.35], 1.2, -6, 'h1', .4), ('ptgun', None, 0, -12, 'l', .2), ('depth', [.55, 1.2, 1.85, 2.4], 1.5, -9, 'h0', .1), ('rain', None, 0, -21), ('sub', [.05, .7, 1.35, 2.], .7, -8)],
+        D2=[('jet_by', .0, 2.2, -4, 'l', -.1), ('rocket', .02, 1.4, -20, 'h0', .5), ('surf', None, 0, -24)],
+        D3=[('jet_int', None, 0, -13), ('breath', None, 0, -11, 'l', 0, dict(lpf=1400)), ('static', [.4, 2.4], .5, -24, 0, .4)],
+        E1=[('heart', None, 0, -14), ('drip', every(.3, .72, 5), .4, -17, 'h0', .4), ('ship_eng', None, 0, -20), ('metalcreak', 1.1, 1.8, -20, 'h1', -.4), ('pen', 1.25, 1., -17)],
+        E2=[('teletype', None, 0, -8), ('hum', None, 0, -30, 0), ('typing', None, 0, -18, 'l', .3)],
+        F1=[('crickets', None, 0, -19), ('jeep', .05, 2.4, -13, 'l', -.3), ('flag', None, 0, -24)],
+        F2=[('studio', None, 0, -22), ('hum', None, 0, -27, 0), ('camera_' if 0 else 'switch', [.05, .3], .2, -12), ('pages', .5, .8, -22)],
+        F3=[('jet_off', .45, 1.7, -3, 'l', .2, dict(fi=.15)), ('jet_off', 1.95, 1.4, -5, 'h0', .3, dict(fi=.1)), ('surf', None, 0, -25), ('sub', [.5, 2.], 1., -9)],
+        G1=[('steps_hall', None, 0, -16), ('churchbell', .1, 2.8, -15, 'h0', -.2), ('birds', None, 0, -22), ('flag', None, 0, -23)],
+        G2=[('court', None, 0, -13), ('applause', .4, 2.2, -10), ('gavel', 1.75, .9, -4), ('typing', None, 0, -22), ('impact', 1.8, 1.6, -13)],
+        G3=[('murmur', None, 0, -15), ('gavel', 1.33, .9, -5), ('sub', 1.35, 1., -10)],
+        H1=[('pen', .35, .95, -7, 'l'), ('paper', .02, .5, -14), ('stamp', 1.86, .5, -3), ('impact', 1.9, 1.6, -11), ('sub', 1.9, .9, -9), ('wind_soft', None, 0, -28)],
+        H2=[('surf', None, 0, -10), ('march', None, 0, -15), ('splash1', every(.05, .3, 9, .06), .4, -14, 'h1', -.2), ('gear', None, 0, -17), ('shells', .2, .1, -60)],
+        H3=[('platoon', None, 0, -8), ('march', None, 0, -13), ('tick', every(.1, .09, 34), .05, -16, 0, .3), ('heli_by', .6, 2.8, -14, 'l', .3)],
+        I1=[('hum', None, 0, -25, 0), ('steps_hall', .0, .8, -18), ('pages', .85, .8, -8), ('stamp', 2.68, .6, -1), ('impact', 2.7, 2., -9), ('sub', 2.7, 1., -8)],
+        I2=[('surf', None, 0, -17), ('gulls', .1, 1.2, -16, 'h1', .4)],
+        I3=[('jungle', None, 0, -15), ('leaves', [.02, .5], .5, -9), ('thud', .55, .4, -7), ('dirt', .6, .9, -13), ('breath', .9, 1.4, -14, 'l', 0, dict(lpf=1800)), ('heart', None, 0, -13)],
+    ), [('surf', 'A1', 'A2', -19), ('surf', 'B1', 'B2', -15), ('bigwave', 'C1', 'C2', -19)], quiet=('I2', 'E1'), riser=('D1', 'C4', 'H1'))

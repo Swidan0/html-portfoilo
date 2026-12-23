@@ -1,0 +1,32 @@
+from fxkit import *
+def cues(P, SH, T0, off, st, mo):
+    S = {n: d for n, t, d in SH}; T = S['G1'] * .86
+    run(P, SH, T0, off, dict(
+        A1=[('studio', None, 0, -15), ('capsules', S['A1'] * .4, S['A1'] * .6, -6), ('murmur', None, 0, -20), ('ring', S['A1'] * .4, 1.2, -22)],
+        A2=[('capsules', None, 0, -5), ('marbles', None, 0, -9), ('impact', S['A2'] * .66, 1.5, -11), ('tick', every(.05, .09, 18), .05, -17, 0, .3)],
+        A3=[('click', .33, .15, -4), ('paper', .4, .7, -8), ('tick', every(.6, .111, 12), .05, -14, 0, 0), ('hush' if 0 else 'heart', None, 0, -14)],
+        B1=[('static', None, 0, -28), ('heart', None, 0, -11), ('studio', None, 0, -22), ('breath', None, 0, -17)],
+        B2=[('stamp', .45, .5, -4), ('thud', .46, .5, -6), ('sub', .46, 1.2, -5), ('paper', .1, .4, -11), ('murmur', .6, 1.4, -15)],
+        B3=[('tuning', .05, 1., -14), ('switch', every(.1, .22, 9, .4), .15, -13, 'h0', .6), ('static', None, 0, -29), ('wind_soft', None, 0, -19)],
+        C1=[('birds', None, 0, -11), ('steps_hall', None, 0, -14), ('bike', .3, 1.6, -15, 'l', .4), ('laugh', .8, 1.2, -18), ('leaves', None, 0, -20)],
+        C2=[('pen', .05, S['C2'] * .28, -8), ('stamp', S['C2'] * .3, .5, -2), ('thud', S['C2'] * .3, .4, -7)],
+        C3=[('bus', None, 0, -7), ('metaldoor', S['C3'] * .55, .8, -10), ('steps_dirt', None, 0, -15), ('dog', .5, .7, -22)],
+        D1=[('ringbell', .02, 1.6, -7), ('crowd_big', None, 0, -6), ('giant', .1, 2., -12), ('switch', every(.2, .22, 10, .5), .08, -15, 'h0', .7)],
+        D2=[('steps_hall', .0, .6, -12), ('hum', None, 0, -30, 0), ('murmur', None, 0, -17), ('impact', .6, 1.4, -11), ('camera' if 0 else 'switch', [1., 1.3, 1.7], .08, -13)],
+        D3=[('gear', S['D3'] * .14, .5, -10), ('whoosh', S['D3'] * .4, 1.2, -12), ('sub', S['D3'] * .4, 1.2, -7), ('boo', None, 0, -14), ('ring', S['D3'] * .5, 1.4, -21)],
+        E1=[('riot_chant', None, 0, -6), ('crowd_out', None, 0, -11)],
+        E2=[('match', .05, .7, -10), ('crowd_mad' if 0 else 'murmur', None, 0, -12), ('fire_soft', None, 0, -18), ('churchbell', .4, 2.6, -18), ('tick', every(.05, .12, 18), .05, -21, 0, .4)],
+        E3=[('crowd_out', None, 0, -15), ('heli_away', None, 0, -19, 'l', -.4), ('heart', None, 0, -15), ('flag', None, 0, -17)],
+        F1=[('birds', None, 0, -10), ('churchbell', .1, 2.4, -15), ('kids' if 0 else 'murmur', None, 0, -17), ('steps_dirt', None, 0, -20)],
+        F2=[('march', S['F2'] * .35, S['F2'] * .65, -7), ('wind_soft', None, 0, -15), ('sub', S['F2'] * .4, 1.2, -9)],
+        F3=[('crowd_agit', None, 0, -8), ('gas', .1, 1.8, -11), ('boots' if 0 else 'platoon', [.5, 1.3], .5, -9), ('rifles', 1.2, 1., -8, 'h0', -.4), ('siren', None, 0, -23)],
+        G1=[('m16', every(0, .26, max(2, int(T / .26))), .3, -6, 'h0', .6), ('rifles' if 0 else 'rifle_far', every(.13, .39, max(2, int(T / .39))), .6, -7, 'h0', .7), ('scream', .5, 1.6, -12), ('ring', T, 1.6, -11)],
+        G2=[('match', [.1, .32, .54, .76], .5, -13, 'h0', .4), ('wind_eerie', None, 0, -18), ('churchbell', .1, 2.6, -12)],
+        G3=[('paper', [.1, .9], .7, -13), ('pages', .3, 1.4, -13), ('wind_soft', None, 0, -11), ('birds', None, 0, -24)],
+        H1=[('riot_chant', None, 0, -8), ('crowd_mad', None, 0, -9), ('flag', None, 0, -16)],
+        H2=[('metaldoor', .05, 1., -3), ('jail', .12, 1., -6), ('ring', .15, 1., -20), ('leaves', None, 0, -16), ('wind_soft', None, 0, -17)],
+        H3=[('dishes', [.3, 1.5], .5, -11, 'h0', .5), ('tick', every(.2, .5, 7), .06, -10, 0, -.2), ('hum', None, 0, -31, 0), ('dog', 1., .6, -26)],
+        I1=[('airport', None, 0, -12), ('march', None, 0, -12), ('jet_mil', .2, 3., -19), ('wind', None, 0, -20)],
+        I2=[('tanks', None, 0, -7), ('boom_deb', [.2, .8, 1.5], 1.4, -6, 'h0', .4), ('sub', [.2, .8], .8, -8), ('mg_far', None, 0, -15)],
+        I3=[('heli_hover', None, 0, -7), ('crowd_agit', None, 0, -15), ('wind', None, 0, -16)],
+    ), [('murmur', 'E1', 'E3', -22)], quiet=('A3', 'G2', 'G3', 'H3', 'D3'), riser=('G1', 'I2'))

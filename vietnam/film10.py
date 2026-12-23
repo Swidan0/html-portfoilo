@@ -92,6 +92,7 @@ def hat_side(c, K):
         shape(c, [(-66, -108), (0, -96, 84, -112), (70, -120), (-60, -118)], mix(d, '#000000', .4)); shape(c, [(-54, -116), (-56, -178, 4, -180), (58, -176, 62, -118), (0, -106, -54, -116)], h); shape(c, [(-54, -116), (-56, -178, 4, -180), (-26, -160, -22, -112)], d); shape(c, [(-72, -106), (0, -98, 92, -114), (64, -126), (0, -114, -56, -120)], mix(h, d, .35))
     elif k == 'steel':
         shape(c, [(-62, -104), (-68, -186, 4, -188), (68, -186, 66, -110), (0, -98, -62, -104)], h); shape(c, [(-62, -104), (-68, -186, 4, -188), (-34, -166, -26, -101)], d); shape(c, [(-68, -110), (0, -100, 78, -114), (74, -102), (0, -90, -68, -100)], mix(d, '#000000', .25)); line(c, 6, -104, 26, -16, 3.5, mix(d, '#000000', .4))
+    elif k == 'hair': shape(c, [(-50, -92), (-58, -150, -30, -172), (4, -190, 40, -164), (52, -146, 46, -116), (34, -134, 8, -128), (-2, -108, -14, -96), (-20, -70, -42, -56)], h)
     elif k == 'cap':
         shape(c, [(-50, -118), (-46, -164), (40, -168), (52, -122)], h); shape(c, [(-50, -118), (-46, -164), (-20, -165), (-20, -118)], d); shape(c, [(40, -124), (86, -114), (80, -106), (36, -114)], d)
 def head_side(c, K, ang=0, mouth='line', blink=0):  # profile, facing right, origin at the base of the neck
@@ -105,7 +106,7 @@ def head_side(c, K, ang=0, mouth='line', blink=0):  # profile, facing right, ori
     elif mouth == 'grit': shape(c, [(24, -52), (53, -53), (52, -38), (26, -38)], '#3a1614'); shape(c, [(26, -50), (52, -51), (51, -41), (28, -41)], '#f1e6d2'); [line(c, 32 + i * 6, -51, 32 + i * 6, -41, 1, d) for i in range(4)]; line(c, 14, -60, 20, -36, 2, d)
     elif mouth == 'open': shape(c, [(26, -50), (53, -52), (50, -28), (32, -30)], '#3a1614')
     for f in K.get('extra', ()): f(c)
-    if K.get('hat'): shape(c, [(-20, -120), (46, -118), (47, -98), (58, -84), (0, -90), (-24, -84)], '#1a0d10', .3); hat_side(c, K)
+    if K.get('hat'): K['hat'][0] != 'hair' and shape(c, [(-20, -120), (46, -118), (47, -98), (58, -84), (0, -90), (-24, -84)], '#1a0d10', .3); hat_side(c, K)
     c.restore()
 def person(c, J, K, mouth='line', blink=0):  # full figure, side view, from joints
     sh, sd, pt = K['shirt'], K.get('shirt2') or mix(K['shirt'], '#000000', .28), K['pants']; pd = mix(pt, '#000000', .3); sk = K['skin']; hip, nk = J['hip'], J['neck']; dx, dy = nk[0] - hip[0], nk[1] - hip[1]; l = math.hypot(dx, dy); ux, uy = dx / l, dy / l; n = (-uy, ux); at = lambda k, s: (hip[0] + dx * k + n[0] * s, hip[1] + dy * k + n[1] * s)

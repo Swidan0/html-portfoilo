@@ -5,7 +5,7 @@ LW, LH = W + 2 * M, H + 2 * M
 yy, xx = np.mgrid[0:LH, 0:LW].astype(np.float32)
 def C(h): h = h.lstrip('#'); return tuple(int(h[i:i + 2], 16) for i in (0, 2, 4))
 def col(h, a=1.): r, g, b = C(h); return skia.Color(r, g, b, int(255 * a))
-def rng(s): return np.random.default_rng(s)
+def rng(s): return np.random.default_rng(abs(int(s)))
 def noise(s, cx, cy):  # smooth 0..1 noise with cell sizes cx, cy (px)
     n = rng(s).random((int(LH / cy) + 3, int(LW / cx) + 3)).astype(np.float32)
     return cv2.resize(n, (LW, LH), interpolation=cv2.INTER_CUBIC)

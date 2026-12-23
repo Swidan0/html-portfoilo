@@ -1,0 +1,622 @@
+{
+"heli_in": [
+"GOLD_TAPE_36_Helicopters",
+"G36-11-Helicopter In Hovering.mp3"
+],
+"heli_hover": [
+"GOLD_TAPE_36_Helicopters",
+"G36-19-Helicopter Constant Hover.mp3"
+],
+"heli_by": [
+"GOLD_TAPE_36_Helicopters",
+"G36-12-Helicopter Flies By.mp3"
+],
+"heli_int": [
+"GOLD_TAPE_36_Helicopters",
+"G36-10-Helicopter Constant Interior..mp3"
+],
+"heli_away": [
+"GOLD_TAPE_36_Helicopters",
+"G36-13-Helicopter In and Away.mp3"
+],
+"heli_start": [
+"GOLD_TAPE_36_Helicopters",
+"G36-02-Helicopter Start and Lift-Off.mp3"
+],
+"heli_land": [
+"GOLD_TAPE_36_Helicopters",
+"G36-15-Helicopter Lands Twice.mp3"
+],
+"jet_by": [
+"GOLD_TAPE_08_09_10_11_Aircraft-Jets",
+"G08-10_F-86 Jets Take Off.mp3"
+],
+"jet_off": [
+"GOLD_TAPE_08_09_10_11_Aircraft-Jets",
+"G10-12-Large Jet Take Off.mp3"
+],
+"jet_mil": [
+"Red_Library_Aircraft_Jets",
+"R03-01-Military Jet Fly By.mp3"
+],
+"b52": [
+"GOLD_TAPE_08_09_10_11_Aircraft-Jets",
+"G11-24_B-52 Jet Fly By.mp3"
+],
+"jet_int": [
+"GOLD_TAPE_08_09_10_11_Aircraft-Jets",
+"G10-05-Constant Jet Noise - Interior.mp3"
+],
+"naval": [
+"SSE_Library_GUNS",
+"CANNON/GUNCano_8 inch navel cannon fired with shell whines_CS_USC.mp3"
+],
+"naval6": [
+"SSE_Library_GUNS",
+"CANNON/GUNCano_6 inch navel cannon fired up close_CS_USC.mp3"
+],
+"ptgun": [
+"SSE_Library_GUNS",
+"ARTILLERY/GUNArtl_PT boat fires_CS_USC.mp3"
+],
+"m16": [
+"SSE_Library_GUNS",
+"AUTOMATIC/GUNAuto_M16 automatic rifle shots_CS_USC.mp3"
+],
+"mg_far": [
+"SSE_Library_GUNS",
+"AUTOMATIC/GUNAuto_Machine gun fire; not close; dull_CS_USC.mp3"
+],
+"mg50": [
+"SSE_Library_GUNS",
+"AUTOMATIC/GUNAuto_50 cal Browning machine gun_CS_USC.mp3"
+],
+"battle": [
+"SSE_Library_GUNS",
+"AUTOMATIC/GUNAuto_Machine gun with battle in background_CS_USC.mp3"
+],
+"mortar": [
+"SSE_Library_GUNS",
+"ARTILLERY/GUNArtl_Mortar Fire; long reverb_CS_USC.mp3"
+],
+"bolt": [
+"SSE_Library_GUNS",
+"MECHANISM/GUNMech_Loading a clip into a rifle_CS_USC.mp3"
+],
+"rico": [
+"SSE_Library_BULLETS",
+"RICOCHET/BLLTRico_Rifle ricochets_CS_USC.mp3"
+],
+"rifles": [
+"GOLD_TAPE_35_Gun_Shots",
+"G35-17-Rifle Cracks.mp3"
+],
+"pistol": [
+"GOLD_TAPE_35_Gun_Shots",
+"G35-02-Pistol Shots.mp3"
+],
+"rifle_far": [
+"GOLD_TAPE_35_Gun_Shots",
+"G35-01-Distant Rifle Shots.mp3"
+],
+"boom": [
+"Red_Library_Explosions",
+"R09-53-Huge Explosion.mp3"
+],
+"boom_long": [
+"Red_Library_Explosions",
+"R09-52-Huge Explosion with Long Decay.mp3"
+],
+"boom_deb": [
+"Red_Library_Explosions",
+"R09-49-Short Explosion with Debris.mp3"
+],
+"booms": [
+"Red_Library_Explosions",
+"R30-07-Big Explosions Some Debris.mp3"
+],
+"grenade": [
+"SSE_Library_EXPLOSIONS",
+"REAL/EXPLReal_Grenade explodes_CHS_USC.mp3"
+],
+"shells": [
+"SSE_Library_EXPLOSIONS",
+"REAL/EXPLReal_Incoming shells; explosions_CS_USC.mp3"
+],
+"far_booms": [
+"SSE_Library_EXPLOSIONS",
+"REAL/EXPLReal_Medium distant explosions; cluster_CS_USC.mp3"
+],
+"depth": [
+"SSE_Library_EXPLOSIONS",
+"REAL/EXPLReal_Depth charge with water sounds_CS_USC.mp3"
+],
+"bombs_far": [
+"GOLD_TAPE_33_Explosions_and_War",
+"G33-32-Distant Bomb Explosion.mp3"
+],
+"bombard": [
+"GOLD_TAPE_33_Explosions_and_War",
+"G33-26-Constant Bombardment.mp3"
+],
+"rocket": [
+"SSE_Library_GUNS",
+"ARTILLERY/GUNArtl_Large shells flies overhead_CS_USC.mp3"
+],
+"napalm": [
+"SSE_Library_EXPLOSIONS",
+"REAL/EXPLReal_Napalm bomb burning after hitting tank; flames_CS_USC.mp3"
+],
+"boat_fast": [
+"GOLD_TAPE_22_Boats",
+"G22-13-Fast Buzzing Boat with Echo.mp3"
+],
+"boat_by": [
+"Red_Library_Boats",
+"R05-47-Boat Speeding Past.mp3"
+],
+"ship_eng": [
+"GOLD_TAPE_22_Boats",
+"G22-08-Heavy Waves Steady Chugs.mp3"
+],
+"shiphorn": [
+"SSE_Library_BOATS",
+"SUBMARINE/BOATSub_Destroyer horn blasts warning for 5 inch_CS_USC.mp3"
+],
+"gq": [
+"SSE_Library_BOATS",
+"MILITARY/BOATMil_Navy ship classic danger whistle siren_CS_USC.mp3"
+],
+"sonar": [
+"GOLD_TAPE_45_Submarine_Effects",
+"G45-07-Close Sonar Blips.mp3"
+],
+"torpedo": [
+"SSE_Library_BOATS",
+"SUBMARINE/BOATSub_Torpedo traveling underwater; popping prop_CS_USC.mp3"
+],
+"underwater": [
+"GOLD_TAPE_45_Submarine_Effects",
+"G45-31-Submarine Churn Underwater.mp3"
+],
+"creak": [
+"SSE_Library_BOATS",
+"MISC/BOATMisc-CREAKS_Creak and roll of old sailing boat; closer;_CS_USC.mp3"
+],
+"bow": [
+"GOLD_TAPE_53_54_Water",
+"G54-02-Bow Wave.mp3"
+],
+"bigwave": [
+"GOLD_TAPE_53_54_Water",
+"G53-05-Heavy Wave Hits.mp3"
+],
+"surf": [
+"GOLD_TAPE_53_54_Water",
+"G53-02-Light to Medium Surf.mp3"
+],
+"gulls": [
+"GOLD_TAPE_53_54_Water",
+"G53-15-Waves and Gulls.mp3"
+],
+"splash": [
+"Red_Library_Water_2",
+"R27-12-Heavy Splashing in Water.mp3"
+],
+"splash1": [
+"Red_Library_Water_2",
+"R23-25-Water Splash.mp3"
+],
+"drip": [
+"GOLD_TAPE_53_54_Water",
+"G53-16-Water Drip.mp3"
+],
+"storm": [
+"GOLD_TAPE_46_Thunderstorm_Rain",
+"G46-09-Steady Rain and Thunder.mp3"
+],
+"rain": [
+"Red_Library_Nature_Rain",
+"R10-04-Heavy Rain and Wind.mp3"
+],
+"thunder": [
+"GOLD_TAPE_46_Thunderstorm_Rain",
+"G46-10-Thunderclap and Roll.mp3"
+],
+"clap2": [
+"Red_Library_Nature_Rain",
+"R22-13-Classic Thunder Strike.mp3"
+],
+"wind": [
+"SSE_Library_WIND",
+"GENERAL/WIND_Whistling wind; good rumble_CS_USC.mp3"
+],
+"wind_eerie": [
+"Red_Library_Nature_Wind",
+"R22-12-Eerie Whistling Wind.mp3"
+],
+"wind_soft": [
+"GOLD_TAPE_55_56_Weather-Wind",
+"G56-29-Light Wind.mp3"
+],
+"jungle": [
+"GOLD_TAPE_12_Animals",
+"G12-48-Jungle Atmosphere.mp3"
+],
+"jungle_night": [
+"Red_Library_Ambience_2",
+"R15-77-Jungle Night.mp3"
+],
+"crickets": [
+"Red_Library_Animals_Misc",
+"R01-42-Night Time Crickets.mp3"
+],
+"birds": [
+"Red_Library_Animals_Birds",
+"R04-34-Bird Songs.mp3"
+],
+"exotic": [
+"Red_Library_Animals_Birds",
+"R04-43-Many Exotic Jungle Birds.mp3"
+],
+"dogs": [
+"Red_Library_Animals_Dogs",
+"R01-19-Dog Panting.mp3"
+],
+"dog": [
+"Red_Library_Animals_Dogs",
+"R29-51-Large Dog Barks.mp3"
+],
+"snake": [
+"GOLD_TAPE_12_Animals",
+"G12-25-Rattlesnake Hiss.mp3"
+],
+"rattle": [
+"GOLD_TAPE_12_Animals",
+"G12-26-Rattlesnake Rattle.mp3"
+],
+"dig": [
+"SSE_Library_DIRT_SAND",
+"MISC/DIRTMisc_Digging with shovel; poking ground_CS_USC.mp3"
+],
+"dirt": [
+"SSE_Library_DIRT_SAND",
+"MOVEMENT/DIRTMvmt_Falling rock & dirt debris_CS_USC.mp3"
+],
+"pick": [
+"Red_Library_Tools",
+"R28-57-Dig Tunnel with Pick and Shovel.mp3"
+],
+"cook": [
+"Red_Library_Foley_Props_1",
+"R05-29-Dishes and Wood Creaking.mp3"
+],
+"dishes": [
+"Red_Library_Foley_Props_1",
+"R17-08-Bottles and Dishes.mp3"
+],
+"match": [
+"Red_Library_Foley_Props_1",
+"R16-13-Match Being Struck and Lit.mp3"
+],
+"fire": [
+"Red_Library_Fire",
+"R09-58-Large Fire with Debris.mp3"
+],
+"fire_soft": [
+"SSE_Library_FIRE",
+"BURNING/FIREBurn_Heavy fire crackle_CS_USC.mp3"
+],
+"gas": [
+"SSE_Library_AIR",
+"HISS/AIRHiss_Air nozzle spraying this way and that_CS_USC.mp3"
+],
+"steps_dirt": [
+"Red_Library_Footsteps_4",
+"R19-19-Slow Footsteps Deep Dirt.mp3"
+],
+"leaves": [
+"Red_Library_Footsteps_2",
+"R10-44-Footsteps in Leaves.mp3"
+],
+"march": [
+"Red_Library_Footsteps_3",
+"R11-19-Army Marching Steadily.mp3"
+],
+"platoon": [
+"Red_Library_Footsteps_4",
+"R16-16-Small Platoon Marching.mp3"
+],
+"steps_hall": [
+"Red_Library_Footsteps_2",
+"R10-53-Slow Deliberate Footsteps.mp3"
+],
+"steps_run": [
+"Red_Library_Footsteps_4",
+"R26-12-Many People Run then Walk on Hard Surface.mp3"
+],
+"gear": [
+"Red_Library_Foley_Props_5",
+"R27-41-Metal Gear Rattles on Army.mp3"
+],
+"crawl": [
+"SSE_Library_FOOTSTEPS",
+"HUMAN/FEETHmn_Movement and footsteps on dirt trail; debris_CS_USC.mp3"
+],
+"breath": [
+"Red_Library_Voices_Men_1",
+"R15-30-Man Breathing Heavily.mp3"
+],
+"heart": [
+"SSE_Library_HUMAN",
+"HEARTBEAT/HMNHart_Human heartbeat_CS_USC.mp3"
+],
+"heart_fast": [
+"SSE_Library_HUMAN",
+"HEARTBEAT/HMNHart_Human heartbeat; fast_CS_USC.mp3"
+],
+"metalcreak": [
+"Red_Library_Metal",
+"R16-30-Large Metal Squeak.mp3"
+],
+"woodcreak": [
+"GOLD_TAPE_27_Creaks",
+"G27-12-Quiet Wooden Creak.mp3"
+],
+"wire": [
+"GOLD_TAPE_27_Creaks",
+"G27-02-Metal Squeak.mp3"
+],
+"teletype": [
+"Red_Library_Communications",
+"R19-50-Teletype Machine Printing.mp3"
+],
+"typing": [
+"Red_Library_Communications",
+"R20-10-Fast Typing on Manual Typewriter.mp3"
+],
+"phone": [
+"Red_Library_Communications",
+"R20-21-Telephone Rings - Metal Bell.mp3"
+],
+"tuning": [
+"GOLD_TAPE_32_Electricity",
+"G32-20-Tuning Radio.mp3"
+],
+"shortwave": [
+"GOLD_TAPE_32_Electricity",
+"G32-19-Short Wave Radio.mp3"
+],
+"morse": [
+"GOLD_TAPE_32_Electricity",
+"G32-21-Morse Code Over Radio.mp3"
+],
+"stamp": [
+"GOLD_TAPE_40_Motors",
+"G40-10-Stamping and Footsteps.mp3"
+],
+"pen": [
+"Red_Library_Foley_Props_1",
+"R09-64-Pen or Tape Scratches.mp3"
+],
+"paper": [
+"Red_Library_Foley_Props_2",
+"R17-42-Paper Rattling.mp3"
+],
+"pages": [
+"Red_Library_Foley_Props_2",
+"R17-54-Turning Magazine Pages.mp3"
+],
+"ripp": [
+"Red_Library_Foley_Props_4",
+"R20-12-Paper Rips.mp3"
+],
+"gavel": [
+"SSE_Library_TOOLS",
+"HAND/TOOLHand_Gavel pounding short & long_CS_USC.mp3"
+],
+"studio": [
+"SSE_Library_AMBIENCE",
+"INDUSTRIAL/AMBInd_Television studio production set walla_CS_USC.mp3"
+],
+"switch": [
+"SSE_Library_MECHANICAL",
+"SWITCH/MECHSwtch_Footsteps; turning off several light switches_CS_USC.mp3"
+],
+"firecrackers": [
+"SSE_Library_FIREWORKS",
+"RECREATIONAL/FRWKRec_Firecrackers; singles; then group_CHS_USC.mp3"
+],
+"fireworks": [
+"SSE_Library_FIREWORKS",
+"COMMERCIAL/FRWKComr_Many fireworks rockets whiz by_CS_USC.mp3"
+],
+"gong": [
+"Red_Library_Music",
+"R05-02-Gong Hit.mp3"
+],
+"market": [
+"Red_Library_Ambience_3",
+"R29-36-Chinese Voices Mongol Market.mp3"
+],
+"street_asia": [
+"Red_Library_Ambience_3",
+"R28-28-Busy Foreign Street Scene.mp3"
+],
+"party": [
+"SSE_Library_AMBIENCE",
+"CELEBRATION/AMBCele_New Year?s Eve party crowd; much laughter_CS_USC.mp3"
+],
+"truck": [
+"GOLD_TAPE_15_Tanks_Bulldozers",
+"G15-03-Army Truck on Rough Road.mp3"
+],
+"convoy": [
+"GOLD_TAPE_15_Tanks_Bulldozers",
+"G15-04-Army Convoy.mp3"
+],
+"tank": [
+"GOLD_TAPE_15_Tanks_Bulldozers",
+"G15-24-M-4 Squeaky Pass By.mp3"
+],
+"tanks": [
+"GOLD_TAPE_15_Tanks_Bulldozers",
+"G15-26-Tanks Close Up.mp3"
+],
+"jeep": [
+"GOLD_TAPE_15_Tanks_Bulldozers",
+"G15-13-Army Jeep Driving Past.mp3"
+],
+"bus": [
+"GOLD_TAPE_14_Trucks",
+"G14-13-Old Bus Complete Sequence.mp3"
+],
+"bike": [
+"Red_Library_Bells_Horns_Whistles",
+"R04-61-Bicycle Bell.mp3"
+],
+"crash_gate": [
+"SSE_Library_DESTRUCTION",
+"CRASH & DEBRIS/DESTRCrsh_Car crashes into big metal gate; moves away_CS_USC.mp3"
+],
+"rubble": [
+"SSE_Library_NATURAL_DISASTER",
+"AVALANCHE/NATDAval_Boulders fall down mountain and crash explosively_CS_USC.mp3"
+],
+"collapse": [
+"Red_Library_Crashes",
+"R29-04-Crashing Collapse of Wood Building.mp3"
+],
+"glass": [
+"Red_Library_Crashes",
+"R28-13-Glass Windows Smashed.mp3"
+],
+"wall_boom": [
+"SSE_Library_EXPLOSIONS",
+"REAL/EXPLReal_Violent explosion and debris; 2 takes_CHS_USC.mp3"
+],
+"cement": [
+"GOLD_TAPE_26_Crashes",
+"G26-06-Cement Crashes.mp3"
+],
+"riot_chant": [
+"SSE_Library_AMBIENCE",
+"PROTEST/AMBPrtst-CAMPUS_Campus riot ; chanting; sirens ; booing_CS_USC.mp3"
+],
+"crowd_out": [
+"Red_Library_Crowds_Outdoor",
+"R08-08-Large Crowd Talking and Shouting.mp3"
+],
+"crowd_mad": [
+"Red_Library_Crowds_Outdoor",
+"R28-26-Angry Foreign Crowd on Street.mp3"
+],
+"crowd_big": [
+"Red_Library_Crowds_Outdoor",
+"R08-09-Large Unhappy Crowd.mp3"
+],
+"crowd_agit": [
+"Red_Library_Crowds_Outdoor",
+"R26-02-Excited Agitated Crowd Approaches.mp3"
+],
+"scream": [
+"Red_Library_Crowds_Mixed",
+"R07-53-Mixed Group Yelling and Screaming.mp3"
+],
+"murmur": [
+"Red_Library_Crowds_Men",
+"R16-17-Men Murmuring.mp3"
+],
+"court": [
+"SSE_Library_AMBIENCE",
+"PUBLIC PLACE/AMBPubl_Courtroom murmur and mild surprise; multiple_CS_USC.mp3"
+],
+"laugh": [
+"Red_Library_Crowds_Mixed",
+"R07-48-Men and Women Laughing in Waves.mp3"
+],
+"cheer": [
+"Red_Library_Crowds_Applause",
+"R07-07-Applause and Cheers.mp3"
+],
+"applause": [
+"Red_Library_Crowds_Applause",
+"R02-04-Steady Applause.mp3"
+],
+"giant": [
+"GOLD_TAPE_28_29_30_Crowds",
+"G29-38-Giant Crowd Cheering.mp3"
+],
+"ringbell": [
+"GOLD_TAPE_39_Miscellaneous",
+"G39-09-Boxing Fight Bell.mp3"
+],
+"boo": [
+"Red_Library_Crowds_Men",
+"R08-34-Men Booing.mp3"
+],
+"baby": [
+"Red_Library_Voices_Children",
+"R15-26-Long Baby Cries.mp3"
+],
+"kids": [
+"GOLD_TAPE_28_29_30_Crowds",
+"G29-61-Children Cheering.mp3"
+],
+"capsules": [
+"Red_Library_Foley_Props_3",
+"R23-03-Wood and Crickets.mp3"
+],
+"marbles": [
+"SSE_Library_GLASS",
+"CRASH & DEBRIS/GLASCrsh_Small glass breaks_CS_USC.mp3"
+],
+"churchbell": [
+"Red_Library_Bells_Horns_Whistles",
+"R04-42-Deep Bell.mp3"
+],
+"siren": [
+"SSE_Library_ALARMS",
+"SIREN/ALRMSirn_Hand Cranked siren_CS_USC.mp3"
+],
+"airraid": [
+"GOLD_TAPE_44_Sirens",
+"G44-02-Air Raid Siren.mp3"
+],
+"geardrop": [
+"GOLD_TAPE_31_Doors",
+"G31-03-Huge Metal Door.mp3"
+],
+"metaldoor": [
+"Red_Library_Doors",
+"R09-01-Metal Door Slam.mp3"
+],
+"jail": [
+"SSE_Library_DOORS",
+"PRISON/DOORPrisn_Jail door squeak; could be other large door_CS_USC.mp3"
+],
+"dinner": [
+"Red_Library_Crowds_Indoor_2",
+"R07-23-Small Dinner Party.mp3"
+],
+"swoosh": [
+"SSE_Library_SWOOSHES",
+"SWISH/SWSH_Processed swishes_CS_USC.mp3"
+],
+"stairs": [
+"Red_Library_Footsteps_2",
+"R10-56-Footsteps on Metal Staircase.mp3"
+],
+"children": [
+"Red_Library_Crowds_Children",
+"R07-30-Children Playing.mp3"
+],
+"flag": [
+"Red_Library_Foley_Props_3",
+"R24-18-Tent or Tarp Whoosh.mp3"
+],
+"airport": [
+"GOLD_TAPE_16_17_18_Ambience",
+"G16-02-Outdoor Airport Ambience.mp3"
+]
+}

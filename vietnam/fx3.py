@@ -1,0 +1,35 @@
+from fxkit import *
+def cues(P, SH, T0, off, st, mo):
+    S = {n: d for n, t, d in SH}; b1 = 2.15 if 2.15 < S['B1'] - .5 else S['B1'] * .62; X = [.5 + i * .19 for i in range(14)]; dig = every(.3, .72, 8); ham = every(.18, .46, 9); hi = 1.0
+    c2 = __import__('render').tm(7, st.LINES[7][0].index('Or a person')) - __import__('render').tm(7, st.LINES[7][0].index('Or a spike')) if hasattr(__import__('render'), 'tm') else 1.4
+    run(P, SH, T0, off, dict(
+        A1=[('heli_by', None, 0, -7, 'l', -.2), ('heli_hover', None, 0, -13), ('birds', None, 0, -24)],
+        A2=[('ptgun', [.33, 1.48], .5, -6, 'h0', .7), ('rico', [.42, .58, 1.6], .7, -11, 'h0', -.4), ('leaves', None, 0, -16), ('gear', .38, .7, -10), ('rifles', .8, 1.2, -10, 'h0', -.3)],
+        A3=[('jungle', None, 0, -12), ('leaves', [.55, 1.25, 1.9], .5, -13), ('breath', None, 0, -18), ('exotic', .9, 1.4, -15, 'h0', .6)],
+        B1=[('steps_dirt', .05, .8, -14), ('leaves', b1 - 1.08, .8, -9), ('thud', b1 - 1.05, .4, -10), ('whoosh', b1 - .35, .8, -12), ('thud', b1 + .34, .4, -7), ('impact', b1, 1.4, -10), ('gear', b1, .8, -9)],
+        B2=[('rattle', None, 0, -7), ('impact', .02, 1.4, -8), ('sub', .02, .8, -8)],
+        B3=[('leaves', .1, .8, -7), ('ring', .12, 1.4, -21), ('woodcreak', S['B3'] * .6, 1.2, -4), ('thud', S['B3'] * .62 + .26, .5, -8), ('sub', S['B3'] * .62, 1.2, -8)],
+        C1=[('march', None, 0, -19), ('dirt', .1, 1.4, -13), ('murmur', None, 0, -19), ('whoosh', .6, 2.4, -16, 0, 0), ('dig', None, 0, -20)],
+        C2=[('tick', every(.05, .11, 22), .05, -15, 0, .3), ('dig', None, 0, -16), ('impact', S['C2'] * .66, 1.4, -13)],
+        C3=[('pick', dig, .5, -7, 'h0', .35), ('dig', dig, .5, -8, 'h1', .3), ('thud', dig, .3, -11), ('dirt', [x + .15 for x in dig], .5, -14), ('steps_dirt', None, 0, -21)],
+        D1=[('fire', None, 0, -9), ('cook', None, 0, -12, 'l', .3), ('dishes', .5, .8, -16, 'h0', -.4)],
+        D2=[('drip', [.1, .7, 1.3], .4, -13), ('metaldoor', .2, .4, -23), ('hum', None, 0, -30, 0), ('heart', None, 0, -16)],
+        D3=[('pick', ham, .4, -5, 'h1', .1), ('ring', ham, .4, -16), ('thud', ham, .25, -10)],
+        D4=[('woodcreak', None, 0, -15), ('breath', None, 0, -14, 'l', .3, dict(rate=.8)), ('crickets', None, 0, -24)],
+        D5=[('birds', None, 0, -12), ('wind_soft', None, 0, -18), ('churchbell', .4, 2.4, -26)],
+        E1=[('breath', None, 0, -9), ('fire_soft', None, 0, -17), ('drip', [.5, 1.2, 1.9], .4, -15), ('heart', None, 0, -15)],
+        E2=[('snake', None, 0, -6), ('rattle', None, 0, -16), ('crickets', None, 0, -22)],
+        E3=[('drip', every(.2, .9, 5), .5, -13, 'h0', .3), ('wind_eerie', None, 0, -18), ('birds', None, 0, -27)],
+        F1=[('dogs', .05, 1.4, -7, 'h0', .2), ('dog', .5, .8, -10, 'h0', .2), ('gas', .75, 2., -7, 'l', .4), ('jungle', None, 0, -20)],
+        F2=[('jet_by', .0, 1.6, -7, 'l', .2), ('whine', [.1, .5], .5, -15), ('booms', .3, 2., -6, 'h0'), ('boom_deb', [.3, .74, 1.18], 1.6, -4, 'h0', -.3), ('grenade', [.52, .96, 1.4], 1.4, -6, 'h0', .4), ('sub', [.3, .74, 1.18], .9, -6)],
+        F3=[('gear', .1, 1., -10), ('creak', None, 0, -12), ('dirt', [.4, 1.3, 2.1], .8, -12), ('breath', None, 0, -17), ('sub', .05, 1.2, -10)],
+        G1=[('heart', None, 0, -11), ('breath', None, 0, -12), ('switch', .06, .2, -8), ('crawl', None, 0, -15), ('drip', [.8, 2.], .5, -16, 'h0', .5)],
+        G2=[('bolt', .0, .6, -5), ('thud', [.02, .77, 1.42], .35, -8), ('ring', .76, .9, -15), ('switch', 1.6, .2, -5)],
+        G3=[('crawl', None, 0, -9), ('heart_fast', None, 0, -11), ('breath', None, 0, -12), ('switch', S['G3'] - .5, .2, -4), ('sub', S['G3'] - .48, .9, -7)],
+        H1=[('heart_fast', None, 0, -11), ('breath', .2, 1.6, -13), ('ring', S['H1'] * .6, 1.6, -7), ('click', S['H1'] * .6, .15, -5), ('impact', S['H1'] * .6, 1.6, -12)],
+        H2=[('woodcreak', .02, .8, -7), ('thud', .1, .4, -5), ('dirt', .15, .9, -9), ('impact', c2, 1.6, -4), ('sub', c2, 1., -5), ('heart_fast', c2 + .1, 1., -11)],
+        H3=[('birds', None, 0, -18), ('ring', .1, 3., -22), ('breath', None, 0, -12), ('dirt', .1, .9, -12), ('heli_away', None, 0, -20, 'l', -.4)],
+        I1=[('b52', None, 0, -9), ('whine', [.1, .3], .7, -15), ('bombs_far', .45, 3., -7, 'h0'), ('boom_deb', X[::3], 1.5, -7, 'h0', -.3), ('booms', X[1::4], 1.4, -8, 'h1', .3), ('sub', X[::4], .8, -8)],
+        I2=[('dig', None, 0, -15), ('steps_run', None, 0, -15), ('heart_fast', None, 0, -15), ('riser', max(0, S['I2'] - 2.2), 2.1, -10)],
+        I3=[('street_asia', None, 0, -12), ('firecrackers', .1, 1.6, -11, 'h0', -.3), ('gong', .02, 2.4, -11), ('bolt', .92, .7, -4), ('sub', .95, 1., -8)],
+    ), [('jungle', 'A1', 'A2', -20), ('jungle', 'B1', 'B1', -15)], quiet=('D2', 'D3', 'D4', 'G2'), riser=('I1', 'F2'))
