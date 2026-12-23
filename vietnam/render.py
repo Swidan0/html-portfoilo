@@ -58,8 +58,9 @@ def frame(t):
     i = max(k for k in range(len(T0)) if t >= T0[k] - 1e-6); q = t - T0[i]; s = new(); c = s.getCanvas()
     if i < len(st.LINES):
         k = max(k for k in range(len(SH)) if t >= SH[k][0] - 1e-6); u = t - SH[k][0]; c.save(); hand(c, t); scene(k).draw(c, u, SH[k][1] - SH[k][0]); c.restore(); s = done(s); c = s.getCanvas(); h = st.LINES[i][1]
-        if h and .3 < q < 3.0:
-            k_ = 1 - snap(q, .3, .16) + snap(q, 2.8, .16); size = 100; f = skia.Font(tf('Anton-Regular'), size)
+        fd = next(z[1] - z[0] for z in SH if z[3] == i); hE = fd - .16 if 1.6 < fd < 2.96 else 2.8  # a headline leaves with its own picture
+        if h and .3 < q < hE + .2:
+            k_ = 1 - snap(q, .3, .16) + snap(q, hE, .16); size = 100; f = skia.Font(tf('Anton-Regular'), size)
             while f.measureText(h) + 4 * len(h) > 900: size -= 2; f.setSize(size)
             w = (f.measureText(h) + 4 * len(h)) / 2 + 36; x = 540 - 1300 * k_; shape(c, [(x - w, 240), (x + w + 10, 230), (x + w, 358), (x - w - 10, 368)], '#0d0b14', .88); shape(c, [(x - w - 10, 368), (x - w, 240), (x - w + 12, 239), (x - w + 2, 367)], '#ffcf5a'); text(c, h, x, 336, size, '#fff4d6', track=4, maxw=960)
         brand(c)
@@ -88,8 +89,10 @@ if __name__ == '__main__':
     for a, b in zip(cuts, cuts[1:]): m = (a + b) // 2; jobs += [(a, m), (m, b)] if b - a > 110 else [(a, b)]
     jobs = [(k, a, b) for k, (a, b) in enumerate(jobs)]
     if 'mix' in sys.argv: import sound; sys.modules['render'] = sys.modules['__main__']; sound.make(n, st, T0, SD, D, LEAD, TOTAL, CF / FPS, SH, mo); sys.exit()
+    if 'part' in sys.argv: A_, B_ = map(float, sys.argv[3:5]); jobs_ = [j for j in jobs if j[2] > A_ * FPS + CF and j[1] < B_ * FPS + CF]
+    else: jobs_ = jobs
     if 'mux' not in sys.argv:
-      with Pool(4) as p: [print('seg', k, flush=True) for k in p.imap_unordered(work, sorted(jobs, key=lambda j: j[1] - j[2]), 1)]
+      with Pool(4) as p: [print('seg', k, flush=True) for k in p.imap_unordered(work, sorted(jobs_, key=lambda j: j[1] - j[2]), 1)]
     open(f'/root/fn/list{n}.txt', 'w').write(''.join(f"file 'seg{n}_{k:02d}.mp4'\n" for k, _, _ in jobs)); import sound; sys.modules['render'] = sys.modules['__main__']; sound.make(n, st, T0, SD, D, LEAD, TOTAL, CF / FPS, SH, mo)
     surf(cover).save(f'/root/fn/cover{n}.png'); subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', f'/root/fn/cover{n}.png', '-q:v', '2', f'out/{st.NAME}-cover.jpg'], check=True)
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', f'/root/fn/list{n}.txt', '-i', f'/root/fn/mix{n}.wav', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-shortest', '-movflags', '+faststart', f'out/{st.NAME}-tiktok.mp4'], check=True); print('DONE')
