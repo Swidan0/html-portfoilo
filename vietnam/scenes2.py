@@ -107,7 +107,7 @@ class C3:  # the sonar man
         def pan(c): gshape(c, [(-90, 1400), (1170, 1400), (1170, 2010), (-90, 2010)], '#123a30', '#041410'); rect(c, -90, 1396, 1170, 1410, '#6affb8'); rect(c, 130, 1440, 950, 1900, '#03140f'); [line(c, 130, 1440 + i * 58, 950, 1440 + i * 58, 1.5, '#1c6a4c', .6) for i in range(9)]; [line(c, 130 + i * 82, 1440, 130 + i * 82, 1900, 1.5, '#1c6a4c', .6) for i in range(11)]; [oval(c, x, 1660, 40, 40, '#0c2a22') or line(c, x, 1660, x + 24, 1636, 7, '#6affb8') for x in (30, 1040)]
         s.p = drawn(pan)
     def draw(s, c, t, d):
-        z = 1.02 + .12 * ease(t, d * .3, d); hit = d * .62; cam(c, s.sky, .1); cam(c, s.bk, .5, 0, 0, z); im = s.F.play(t, [(0, (-.3, .6), -.2, -.1), (hit - .2, (0, .2), 0, -.5)], (.5,)); cam(c, im, 1, 0, 0, z); cam(c, s.p, 1, 0, 0, 1); P_ = []
+        z = 1.02 + .12 * ease(t, d * .3, d); hit = s.cut or d * .62; cam(c, s.sky, .1); cam(c, s.bk, .5, 0, 0, z); im = s.F.play(t, [(0, (-.3, .6), -.2, -.1), (hit - .2, (0, .2), 0, -.5)], (.5,)); cam(c, im, 1, 0, 0, z); cam(c, s.p, 1, 0, 0, 1); P_ = []
         for i in range(140): x = 130 + i * 820 / 139; u = i / 139 * 3 + t * 1.6; a = 12 * math.sin(u * 9) + 6 * math.sin(u * 23 + t * 20) + (150 * math.exp(-((x - 700) / 26) ** 2) * math.sin(t * 34 + i) if t > hit else 0) + 60 * math.exp(-(((x - 130 - (t * 700) % 900)) / 18) ** 2); P_.append((x, 1670 - a))
         stroke(c, P_, 12, '#2ee08a', .3); stroke(c, P_, 5, '#b4ffd8'); glow(c, 540, 1560, 1000, '#2ee08a', .2 + (.18 if t > hit else 0) + .03 * math.sin(t * 13))
 class C4:  # what he thinks he hears: a torpedo made of echoes
@@ -300,7 +300,7 @@ class I1:  # the file opens, forty years later
             else: shape(c, [(-300, -210), (300, -236), (330, 220), (-320, 250)], '#d8ae6c'); shape(c, [(-300, -210), (-150, -216), (-140, -260), (-290, -254)], '#d8ae6c'); text(c, 'GULF OF TONKIN', -230, -60, 80, '#4a3420', align='l', maxw=480); text(c, 'TOP SECRET', -230, 70, 100, '#b8282a', align='l', maxw=480)
         s.f = [drawn(lambda c, o=o: fo(c, o), 1300, 620, 900, 310, rim=(-3, 4, '#fff4d4')) for o in (0, 1)]; s.st = drawn(lambda c: (c.rotate(-9), c.drawRect(skia.Rect.MakeLTRB(-300, -80, 300, 80), skia.Paint(AntiAlias=True, Color=col('#c42a28'), Style=skia.Paint.kStroke_Style, StrokeWidth=14)), text(c, 'NO ATTACK', 0, 50, 140, '#c42a28', maxw=560)), 760, 360, 380, 180)
     def draw(s, c, t, d):
-        z = 1.02 + .1 * ease(t, 0, d); o = t > .9; h = shake(t, [d * .62], 12); c.save(); c.translate(h, h); cam(c, s.r, .5, 0, 0, z); cam(c, s.tb, 1, 0, 0, z); c.save(); c.translate(560 + (60 if o else 0), 1330 - 40 * (1 - snap(t, 0, .2))); c.rotate(-4); c.scale(1.02, .86); c.drawImage(s.f[o], -900, -310, S_LIN); q = snap(t, d * .62 - .12, .12); q and (c.save(), c.translate(10, 60), c.scale(1 + 1.2 * (1 - q), 1 + 1.2 * (1 - q)), c.drawImage(s.st, -380, -180, S_LIN, skia.Paint(Alphaf=q)), c.restore()); c.restore(); shape(c, [(430, -60), (650, -60), (1080, 1420), (0, 1420)], '#fff0c8', .1); glow(c, 540, 1250, 900, '#ffe0a0', .3); c.restore(); embers(c, t, 40, 6, '#fff4d8', up=10, size=3)
+        z = 1.02 + .1 * ease(t, 0, d); o = t > .9; h = shake(t, [s.cut or d * .62], 12); c.save(); c.translate(h, h); cam(c, s.r, .5, 0, 0, z); cam(c, s.tb, 1, 0, 0, z); c.save(); c.translate(560 + (60 if o else 0), 1330 - 40 * (1 - snap(t, 0, .2))); c.rotate(-4); c.scale(1.02, .86); c.drawImage(s.f[o], -900, -310, S_LIN); q = snap(t, s.cut or d * .62 - .12, .12); q and (c.save(), c.translate(10, 60), c.scale(1 + 1.2 * (1 - q), 1 + 1.2 * (1 - q)), c.drawImage(s.st, -380, -180, S_LIN, skia.Paint(Alphaf=q)), c.restore()); c.restore(); shape(c, [(430, -60), (650, -60), (1080, 1420), (0, 1420)], '#fff0c8', .1); glow(c, 540, 1250, 900, '#ffe0a0', .3); c.restore(); embers(c, t, 40, 6, '#fff4d8', up=10, size=3)
 class I2:  # it never happened: an empty sea
     def __init__(s):
         s.sky = sky([(0, '#8aa8b0'), (600, '#e4cdbc'), (1000, '#fff0dc')], glow=(540, 960, 460, '#ffffff', .95), streak=.35, streakcol='#fffaf0'); s.fl = drawn(lambda c: (gshape(c, [(-90, 1010), (1170, 1010), (1170, 2010), (-90, 2010)], '#fbe8d4', '#5f8a94', 1010, 1800), [line(c, x - w, y, x + w, y, 2.5, '#ffffff', .6) for x, y, w in zip(rng(3).uniform(0, 1080, 60), 1030 + rng(4).random(60) ** 1.6 * 800, rng(5).uniform(20, 150, 60))])); s.sh = ship_im((0, 5, '#ffffff'), ('#8a9aa0', '#6a7c86', '#44545e', '#c4ccca')); s.gull = [(0, 0)]
@@ -317,5 +317,40 @@ class I3:  # and under the ground, somebody waits
         s.bt = drawn(lambda c: [(shape(c, [(x - 60, -900), (x + 70, -900), (x + 56, -120), (x - 50, -120)], '#4a5638'), shape(c, [(x + 10, -900), (x + 70, -900), (x + 56, -120), (x + 10, -120)], '#333c28'), shape(c, [(x - 56, -190), (x + 60, -190), (x + 70, -70), (x + 170, -40), (x + 178, 0), (x - 64, 0)], '#1c1814'), rect(c, x - 64, -14, x + 178, 4, '#0c0a08'), [line(c, x + 60, -170 + i * 26, x + 92, -160 + i * 26, 5, '#8a7a5a') for i in range(4)]) for x in (0, 210)], 640, 940, 120, 920, rim=(-4, 4, '#e8e49a'))
     def draw(s, c, t, d):
         z = 1.0 + .3 * ease(t, .5, d + 1); c.save(); c.translate(550, 1240); c.scale(z, z); c.translate(-550, -1240); put(c, s.sky); put(c, s.j); put(c, s.g); st = int(t > .55); x = 330 + 150 * st; at(c, s.bt, x, 850 - (22 if .4 < t < .55 else 0), .8, 120, 920); [c.drawCircle(500 + (i * 37) % 130, 890 + ((t - .55) * 420 + i * 61) % 380, 3 + i % 3, fill('#b07a4a', .8)) for i in range(12)] if t > .55 else None; put(c, s.F.im((0, -1), int(.9 < t < 1.0 or 2.2 < t < 2.3), 0, 0)); glow(c, 550, 1470, 420, '#ff9a4a', .3 + .04 * math.sin(t * 15)); c.restore()
-SHOTS = [(1, '', A1), (1, 'An American', A2), (1, 'close to', A3), (2, '', B1), (2, 'The Maddox', B2), (2, 'In the whole', B3), (3, '', C1), (3, 'No moon', C2), (3, 'And then the', C3), (3, 'Torpedoes', C4), (4, '', D1), (4, 'Planes', D2), (4, 'The pilots', D3), (5, '', E1), (5, 'He cables', E2), (6, '', F1), (6, 'That same', F2), (6, 'And American', F3), (7, '', G1), (7, 'The House', G2), (7, 'The Senate', G3), (8, '', H1), (8, 'Seven months', H2), (8, 'By nineteen', H3), (9, '', I1), (9, 'It never', I2), (9, 'Part three', I3)]
-CUTS = {}
+from scenes3 import A1 as Hueys
+class Scope:  # the green screen: one sweep, and maybe nothing at all
+    n = 0
+    def __init__(s): s.sky = sky([(0, '#010b09'), (1920, '#02100d')], glow=(540, 880, 700, '#0b4a38', .7)); r = rng(9); s.p = [(a, q) for a, q in zip(r.uniform(0, 6.28, 40), r.uniform(.25, .95, 40))]; s.hd = drawn(lambda c: ([c.drawPath(ringc(540, 880, R), skia.Paint(AntiAlias=True, Color=col('#2ee08a', .5), Style=skia.Paint.kStroke_Style, StrokeWidth=4)) for R in (110, 230, 350, 470)], line(c, 70, 880, 1010, 880, 3, '#2ee08a', .4), line(c, 540, 410, 540, 1350, 3, '#2ee08a', .4), [line(c, 540 + math.cos(a) * 470, 880 + math.sin(a) * 470, 540 + math.cos(a) * 500, 880 + math.sin(a) * 500, 6, '#8affcc', .8) for a in np.arange(36) * .1745]))
+    def draw(s, c, t, d):
+        cam(c, s.sky, .1); put(c, s.hd); a = t * 2.6 - 1.2
+        for i in range(26): b = a - i * .035; shape(c, [(540, 880), (540 + 470 * math.cos(b), 880 + 470 * math.sin(b)), (540 + 470 * math.cos(b - .04), 880 + 470 * math.sin(b - .04))], '#3affa0', .5 * (1 - i / 26) ** 2)
+        k = int(s.n * min(1, t / (d * .85)) ** 1.5 + .5)
+        for i, (b, q) in enumerate(s.p[:k]): w = (t * 1.3 + i * .37) % 1; x, y = 540 + 470 * q * math.cos(b), 880 + 470 * q * math.sin(b); glow(c, x, y, 90, '#ff6a4a', .7); oval(c, x, y, 15, 15, '#ffd0b0'); c.drawPath(ringc(x, y, 18 + 60 * w), skia.Paint(AntiAlias=True, Color=col('#ff6a4a', .8 * (1 - w)), Style=skia.Paint.kStroke_Style, StrokeWidth=5))
+        if not s.n: text(c, '?', 540, 1010, 380, '#8affcc', a=.25 + .75 * snap(t, .15, .12))
+class Many(Scope): n = 24
+class C3b(C3): pass
+class Rew:  # the tape runs backwards
+    word = ('AUG 4', 'AUG 3', 'AUG 2')
+    def __init__(s): s.sky = sky([(0, '#0d1420'), (1920, '#1c2c40')], glow=(540, 860, 640, '#3a6a8a', .7))
+    def draw(s, c, t, d):
+        cam(c, s.sky, .1); u = t / d * len(s.word); i = min(len(s.word) - 1, int(u)); f = u - i; r = rng(int(t * 24)); X = 34 * math.sin(t * 60) * (1 - ease(f, .2, .6))
+        c.save(); c.translate(540 + X, 880); c.rotate(-3); [shape(c, [(-330 + j * 9, -300 + j * 9), (330 + j * 9, -300 + j * 9), (330 + j * 9, 300 + j * 9), (-330 + j * 9, 300 + j * 9)], h) for j, h in ((2, '#8a7a64'), (1, '#c4b498'), (0, '#f4ead2'))]; rect(c, -330, -300, 330, -150, '#c4382c'); text(c, '1964' if 'AUG' in s.word[0] else '1968', 0, -186, 110, '#fff4d6'); text(c, s.word[i], 0, 130, 230, '#1c1620', maxw=600); [oval(c, x, -300, 16, 26, '#2a2430') for x in (-220, 220)]; c.restore()
+        [rect(c, 0, y, 1080, y + h, '#ffffff', .16) for y, h in zip(r.uniform(250, 1600, 7), r.uniform(4, 40, 7))]; b = int(t * 6) % 2; [shape(c, [(400 + q * 130, 1320), (520 + q * 130, 1250), (520 + q * 130, 1390)], '#fff4d6', 1 - .5 * b) for q in (0, 1)]
+class Black:  # the most wanted enemy in the world: one fish
+    def __init__(s):
+        s.sky = sky([(0, '#04050f'), (1100, '#1a1c42'), (1920, '#05060f')], glow=(800, 460, 300, '#9aa0d8', .5)); s.sea = Sea([('#1c1f4c', '#0a0c22', '#7a7cc4'), ('#12143a', '#05061a', '#5a5ca0')], 1080, 190, 50, w=230)
+        def fish(c, k): shape(c, [(-90, 0), (-20, -58, 70, -40), (110, -6), (70, 40, -20, 46)], '#8a9ad8'); shape(c, [(-80, 0), (-150, -52), (-136, 0), (-150, 50)], '#5c6cb0'); shape(c, [(-20, -46), (10, -88), (44, -44)], '#5c6cb0'); oval(c, 62, -12, 17, 18, '#fffdf0'); oval(c, 66 if k else 58, -10, 8, 9, '#0a0a18'); stroke(c, [(108, 6), (84, 12), (72, 22 if k else 6)], 5, '#2c3468')
+        s.f = [drawn(lambda c, k=k: fish(c, k), 320, 200, 170, 110, rim=(-4, 5, '#dce2ff')) for k in (0, 1)]
+    def draw(s, c, t, d):
+        cam(c, s.sky, .1); c.drawCircle(800, 460, 60, fill('#e4e6ff')); s.sea.draw(c, t, 0, 1.03); u = (t - .35) / 1.15
+        if 0 < u < 1: at(c, s.f[int(u > .4)], 360 + 330 * u, 1270 - 560 * 4 * u * (1 - u) * .8, 1.25, 170, 110, -50 + 100 * u)
+        for q in (.35, 1.5):
+            v = t - q
+            if 0 < v < .7: [c.drawCircle(360 + 330 * (q > 1) + (i - 6) * 22 * (1 + v * 2), 1270 - 420 * v * (1 + i % 3 * .4) + 900 * v * v, 11 - i % 4 * 2, fill('#c4caff', .8)) for i in range(13)]
+        s.sea.draw(c, t, 1, 1.03, a=30); glitter(c, t, 800, 1180, 1500, 16, 20, 140, '#c4caff', .5)
+class Away(B1):  # the same boats, running home
+    def __init__(s): global ptboat; o = ptboat; ptboat = lambda c, A, B, D, L, n='', **k: o(c, A, B, D, L, '808', **k); super().__init__(); ptboat = o
+    def draw(s, c, t, d): c.save(); c.translate(1080, 0); c.scale(-1, 1); super().draw(c, t, d); c.restore()
+class War(Hueys): pass
+SHOTS = [(1, '', C3), (1, 'Because', C4), (1, 'That might', Scope), (2, '', Rew), (2, 'August second', A1), (2, 'The destroyer', A2), (2, 'when three', B1), (3, '', B2), (3, 'The boats', Away), (3, 'And the damage', B3), (4, '', C1), (4, 'No moon', C2), (4, 'And the sonar', C3b), (4, 'Then another', Many), (5, '', D1), (5, 'Planes fly', D2), (5, 'And the pilots', D3), (5, 'No boats', Black), (6, '', E1), (6, 'He cables', E2), (7, '', F1), (7, 'That night', F2), (7, 'And the jets', F3), (8, '', G1), (8, 'a blank check', H1), (8, 'The House', G2), (8, 'The Senate', G3), (9, '', H2), (9, 'Then more', H3), (10, '', I1), (10, 'But there was', War), (10, 'Part three', I3)]
+CUTS = {C3b: 'torpedoes', I1: 'There was no', C3: 'start a war'}

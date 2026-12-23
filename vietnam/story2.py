@@ -1,18 +1,24 @@
-# Chalk & Chaos · Vietnam — Episode 2: (narration, headline)
+# Chalk & Chaos · Vietnam — Episode 2: (narration, headline, speed)
 LINES = [
- ("August second, nineteen sixty four. The Gulf of Tonkin. An American destroyer is sailing alone, close to the coast of North Vietnam.", "GULF OF TONKIN"),
- ("Three torpedo boats come racing at her. The Maddox opens fire. In the whole fight, one single bullet hits the ship. That attack was real.", "AUGUST 2"),
- ("Two nights later, she is back, with a second ship. No moon. Rain. Black water. And then the sonar man hears it. Torpedoes.", "AUGUST 4"),
- ("For hours, two warships fire into the dark. Planes search from above. The pilots see no boats. No wakes. Nothing but black sea.", "FIRE!"),
- ("And the captain in charge starts to doubt it. He cables Washington. Freak weather. Overeager sonar men. Check everything first, before you act.", "THE DOUBT"),
- ("But Washington was already moving. That same night, President Johnson went on television. And American jets took off for North Vietnam.", "11:36 PM"),
- ("Three days later, Congress voted on war powers. The House: four hundred sixteen to zero. The Senate: eighty eight, to two.", "THE VOTE"),
- ("It was not a declaration of war. It was a blank check. Seven months later, the Marines landed. By nineteen sixty eight, half a million Americans were there.", "THE BLANK CHECK"),
- ("And the second attack? Years later, the government's own historians agreed. It never happened. Part three: the enemy under the ground.", "AND THE TRUTH?"),
+ ('This sonar man is about to start a war. Because of a sound. | That might be nothing.', 'THE SOUND', 1.0),
+ ('Rewind, two days. August second, nineteen sixty four. The destroyer Maddox sails off North Vietnam, when three torpedo boats come racing straight at her.', '2 DAYS EARLIER', 1.06),
+ ('The Maddox opens fire. The boats turn back. And the damage to the ship? | One bullet hole. One.', 'AUGUST 2', 1.03),
+ ('But now, everybody is nervous. Two nights later. Storm. No moon. And the sonar man shouts: torpedoes! Then another one. And another. More than twenty.', 'AUGUST 4', 1.07),
+ ('So two warships fire into the dark, for hours. Planes fly in to help. And the pilots see, | nothing. No boats. Just black water.', 'FIRE!', 1.04),
+ ('Now the captain gets a bad feeling. He cables Washington. It says, basically: bad weather, nervous sonar men, please wait.', 'THE DOUBT', 1.02),
+ ('Washington does not wait. That night, the president is on television. And the jets are already on their way.', '11:36 PM', 1.05),
+ ('Three days later, Congress hands him a blank check for war. The House: four hundred sixteen, to zero. The Senate: eighty eight, to two.', 'THE BLANK CHECK', 1.05),
+ ('And that check gets used. First, the Marines land. Then more. Then half a million Americans.', 'HALF A MILLION', 1.03),
+ ("So, what about those twenty torpedoes? Decades later, the government's own secret study came out. There was no attack. | But there was a war. Part three: the enemy under the ground.", 'THE ANSWER', 0.98),
 ]
-END = "Follow Chalk and Chaos, so you don't miss the next part."
+END = 'Follow Chalk and Chaos. You do not want to step on this one.'
+GAP = .2; LEAD = .22
 NAME = 'vietnam-part2'; PART = 'VIETNAM · PART 2'; NEXT = ("PART 3", "THE ENEMY UNDERGROUND")
-COVER = (8, 1.15, ['THE ATTACK', "THAT WASN'T"], 'VIETNAM · 1964')
-NUM = (('August second, nineteen sixty four', 'August 2, 1964'), ('four hundred sixteen', '416'), ('eighty eight', '88'), ('to zero', 'to 0'), ('to two', 'to 2'), ('nineteen sixty eight', '1968'))
-SCORE = [('sea', 0), ('chase', 0), ('dread', 0), ('panic', 0), ('doubt', .5), ('march', 0), ('vote', 0), ('rise', 0), ('elegy', .3), ('end', 0)]
 TH = [[(0, 1, 62), (1, 1, 65), (2, 2, 69)], [(0, 1.5, 70), (1.5, 0.5, 69), (2, 2, 65)], [(0, 1, 67), (1, 1, 65), (2, 1, 64), (3, 1, 60)], [(0, 3, 62), (3, 1, 57)]]; KEY = 0
+COVER = (2, .9, ['THE ATTACK', "THAT WASN'T"], 'VIETNAM · 1964')
+NUM = (('August second, nineteen sixty four', 'August 2, 1964'), ('four hundred sixteen', '416'), ('eighty eight', '88'), ('to zero', 'to 0'), ('to two', 'to 2'), ('than twenty', 'than 20'), ('those twenty', 'those 20'))
+SCORE = [('dread', 0), ('chase', 0), ('chase', 0), ('panic', 0), ('panic', 0), ('doubt', 0), ('march', 0), ('march', 0), ('rise', 0), ('elegy', 0), ('end', 0)]
+HUD = [(3, '', 'BULLET HOLES', (0, 1, .1, '')), (4, '', 'TORPEDOES', '0'), (4, 'torpedoes', 'TORPEDOES', '1', '#ff6a4a'), (4, 'Then another', 'TORPEDOES', (2, 22, 2.2, ''), '#ff6a4a'), (5, 'And the pilots', 'BOATS SEEN', '0'), (6, '', None), (9, '', 'U.S. TROOPS', (23000, 184000, 2.2, '')), (9, 'Then more', 'U.S. TROOPS', (184000, 536000, 2.4, ''), '#ff6a4a'), (10, '', 'TORPEDOES', '22?'), (10, 'There was no', 'TORPEDOES', '0', '#ff6a4a'), (10, 'But there was', None)]
+BEATS = [(1, 'start a war', 'punch', (540, 760)), (2, 'racing', 'shake'), (3, 'opens fire', 'shake'), (3, 'One. ' if 0 else 'One bullet', 'punch', (500, 860)), (4, 'torpedoes', 'slam', 'TORPEDO!', 420), (4, 'More than', 'punch'), (5, 'fire into', 'shake'), (5, 'nothing', 'punch', (540, 760)), (6, 'please wait', 'punch'), (7, 'does not', 'punch'), (8, 'a blank check', 'punch'), (8, 'to zero', 'shake'), (9, 'half a million', 'punch'), (10, 'There was no', 'shake')]
+CALM = ('A1', 'D3', 'I3', 'War')
+HUSH = [(1, 'Because', .35), (3, 'One bullet', .5), (4, 'torpedoes', .3), (5, 'nothing', .5), (10, 'There was no', .5), (10, 'But there was', .45)]

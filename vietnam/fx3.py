@@ -1,7 +1,8 @@
 from fxkit import *
 def cues(P, SH, T0, off, st, mo):
+    K = lambda n, e=.5: CTX.get('CUT', {}).get(n, e)
     S = {n: d for n, t, d in SH}; b1 = 2.15 if 2.15 < S['B1'] - .5 else S['B1'] * .62; X = [.5 + i * .19 for i in range(14)]; dig = every(.3, .72, 8); ham = every(.18, .46, 9); hi = 1.0
-    c2 = __import__('render').tm(7, st.LINES[7][0].index('Or a person')) - __import__('render').tm(7, st.LINES[7][0].index('Or a spike')) if hasattr(__import__('render'), 'tm') else 1.4
+    c2 = K('H2', 1.)
     run(P, SH, T0, off, dict(
         A1=[('heli_by', None, 0, -7, 'l', -.2), ('heli_hover', None, 0, -13), ('birds', None, 0, -24)],
         A2=[('ptgun', [.33, 1.48], .5, -6, 'h0', .7), ('rico', [.42, .58, 1.6], .7, -11, 'h0', -.4), ('leaves', None, 0, -16), ('gear', .38, .7, -10), ('rifles', .8, 1.2, -10, 'h0', -.3)],
@@ -32,4 +33,10 @@ def cues(P, SH, T0, off, st, mo):
         I1=[('b52', None, 0, -9), ('whine', [.1, .3], .7, -15), ('bombs_far', .45, 3., -7, 'h0'), ('boom_deb', X[::3], 1.5, -7, 'h0', -.3), ('booms', X[1::4], 1.4, -8, 'h1', .3), ('sub', X[::4], .8, -8)],
         I2=[('dig', None, 0, -15), ('steps_run', None, 0, -15), ('heart_fast', None, 0, -15), ('riser', max(0, S['I2'] - 2.2), 2.1, -10)],
         I3=[('street_asia', None, 0, -12), ('firecrackers', .1, 1.6, -11, 'h0', -.3), ('gong', .02, 2.4, -11), ('bolt', .92, .7, -4), ('sub', .95, 1., -8)],
+        NailHero=[('gong', .05, 3., -11), ('ring', [.4, 1.7], 1.4, -17), ('wind_soft', None, 0, -18)],
+        Trees=[('leaves', None, 0, -11), ('jungle', None, 0, -13), ('rifles', [S['Trees'] * .45 + i * .17 for i in range(5)], .35, -5, 'h0', -.4)],
+        Soap=[('drip', every(.1, .3, 6), .4, -12, 'h0', .5), ('dog', [K('Soap', 1.) + .1, K('Soap', 1.) + .8], .6, -5, 'h0', -.3), ('birds', None, 0, -13)],
+        Gas=[('gas', None, 0, -5)], Flood=[('splash', None, 0, -1), ('bigwave', None, 0, -8)],
+        Still=[('cook', None, 0, -7), ('far_booms', None, 0, -12), ('dirt', .1, .9, -12)],
+        Eyes=[('leaves', K('Eyes'), .5, -6, 'h0', .4), ('snake', K('Eyes') + .3, 1., -10, 'h0', .3), ('heart', None, 0, -8)],
     ), [('jungle', 'A1', 'A2', -20), ('jungle', 'B1', 'B1', -15)], quiet=('D2', 'D3', 'D4', 'G2'), riser=('I1', 'F2'))

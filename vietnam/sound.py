@@ -2,7 +2,7 @@
 frame they are seen (fxN.py; the recordings live outside the repo because each is licensed per video), a little synthesis, and the narration on top."""
 import numpy as np, soundfile as sf, mido, subprocess, importlib, os, moods
 from scipy.signal import butter, sosfilt, fftconvolve
-from pedalboard import Pedalboard, Limiter, Compressor, HighpassFilter, PeakFilter, Reverb
+from pedalboard import Pedalboard, Limiter, Compressor, HighpassFilter, LowShelfFilter, HighShelfFilter, PeakFilter, Reverb
 SR = 44100; SF2 = '/usr/share/sounds/sf2/FluidR3_GM.sf2'
 def filt(x, f, k): return sosfilt(butter(2, f, k, fs=SR, output='sos'), x, axis=0)
 # ---------- score ----------
@@ -115,13 +115,28 @@ def place(bus, n, k, t, d, g=0, src=0, pan=0., bed=False, fi=.004, fo=.08, rate=
     e = min(len(bus), i + len(x)); 
     if e > i: bus[i:e] += x[:e - i]
 def follow(x, ms): a = np.abs(x) if x.ndim == 1 else np.abs(x).max(1); return np.maximum(filt(a, 1000 / ms / 6, 'low'), 0)
+def finish2(n, N, vo, fx, mu, hush, st):
+    """Parts 2-6. The voice leads, the music carries the feeling, effects are short and loud with air between them; before a big moment everything goes quiet."""
+    B = lambda x, *q: Pedalboard(list(q))(x.T.astype(np.float32), SR).T
+    fx = B(fx, HighpassFilter(30), LowShelfFilter(cutoff_frequency_hz=110, gain_db=3), Compressor(threshold_db=-17, ratio=2.4, attack_ms=9, release_ms=150)); fx *= 10 ** (4.5 / 20)
+    ir = np.random.default_rng(5).normal(0, 1, (int(SR * .9), 2)) * np.exp(-np.arange(int(SR * .9)) / SR * 6)[:, None]; ir = np.column_stack([filt(ir[:, c], 3000, 'low') for c in (0, 1)]); wet = np.column_stack([fftconvolve(fx[:, c], ir[:, c])[:N] for c in (0, 1)]); fx = fx + .16 * wet * np.sqrt((fx ** 2).mean() / ((wet ** 2).mean() + 1e-12))  # one shared room
+    mu = B(mu, LowShelfFilter(cutoff_frequency_hz=120, gain_db=2.5), PeakFilter(cutoff_frequency_hz=2200, gain_db=-4, q=.7), HighShelfFilter(cutoff_frequency_hz=7000, gain_db=-2)); m_ = mu.mean(1, keepdims=True); mu = m_ + (mu - m_) * 1.5
+    e = np.clip(follow(vo, 60) / .05, 0, 1)[:, None]; h = np.clip(follow(fx, 40) / .35, 0, 1)[:, None]; mu = mu * (1 - .45 * e) * (1 - .35 * h); fx = fx * (1 - .4 * e)
+    g = np.ones(N); t = np.arange(N) / SR
+    for b, s_ in hush: g = np.minimum(g, np.interp(t, [b - s_ - .18, b - s_, b - .015, b], [1, .05, .05, 1], left=1, right=1))
+    fx = fx * (.12 + .88 * g[:, None]); mu = mu * g[:, None]; f = int(SR * 1.6); mu[-f:] *= np.linspace(1, 0, f)[:, None]
+    fx, mu = fx * getattr(st, 'FXG', 1.), mu * 1.45 * getattr(st, 'MUG', 1.); mix = B(vo[:, None] * 1.06 + fx + mu, HighpassFilter(26), Compressor(threshold_db=-7, ratio=1.5, attack_ms=15, release_ms=180), Limiter(threshold_db=-1.6, release_ms=120)); mix *= .8 / np.abs(mix).max(); sf.write(f'/root/fn/mix{n}.wav', mix, SR); dB = lambda x: round(20 * np.log10(np.sqrt((x ** 2).mean()) + 1e-9), 1)
+    [sf.write(f'/root/fn/stem_{k}{n}.wav', x, SR) for k, x in (('fx', fx), ('mu', mu))]; v = e[:, 0] > .6; print('while speaking, dB: voice', dB(vo[v]), 'effects', dB(fx[v]), 'music', dB(mu[v]), '| in the gaps: effects', dB(fx[~v]), 'music', dB(mu[~v]))
 def make(n, st, T0, SD, D, LEAD, TOTAL, off, SH, mo):
     N = int((TOTAL + off) * SR); vo = np.zeros(N); fx = np.zeros((N, 2))
     for i, t in enumerate(T0): x = sf.read(f'vo/e{n}_{i + 1}.wav')[0]; k = int((t + LEAD + off) * SR); x = x[:N - k]; vo[k:k + len(x)] += x
     sc = Score(st)
     for (m, skip), t, d in zip(st.SCORE, T0, SD): sc.section(m, t + off, d, skip)
     stems = sc.render(n, TOTAL + off); mu = stems['s'] * 1.0 + stems['b'] * .9 + stems['p'] * 1.05 + stems['m'] * 1.1; r = np.random.default_rng(1); L = int(SR * 2.2); ir = np.column_stack([filt(r.normal(0, 1, L), 4200, 'low') * np.exp(-np.arange(L) / SR * 2.9) for _ in (0, 1)]); wet = np.column_stack([fftconvolve(mu[:, c], ir[:, c])[:N] for c in (0, 1)]); mu = mu / np.sqrt((mu ** 2).mean()) + .32 * wet / np.sqrt((wet ** 2).mean()); mu *= .1 / np.sqrt((mu ** 2).mean())
+    v2 = hasattr(st, 'BEATS')
+    if v2: import fxkit; fxkit.CTX.update(CUT=mo.CUT_, BE=[(q[0] + off, q[1]) for q in mo.BE_], HU=[q + off for q in mo.HU_])
     P = lambda *a, **k: place(fx, n, *a, **k); importlib.import_module(f'fx{n}').cues(P, [(q[2].__name__, q[0] + off, q[1] - q[0]) for q in SH], T0, off, st, mo)
+    if v2: return finish2(n, N, vo, fx, mu, [(b + off, s_) for b, s_ in mo.HUSH_], st)
     fx = Compressor(threshold_db=-34, ratio=2.2, attack_ms=4, release_ms=220)(fx.T.astype(np.float32), SR).T * 10 ** (14.5 / 20)  # lift the quiet scenes, hold the explosions
     e = np.clip(follow(vo, 60) / .05, 0, 1)[:, None]; h = np.clip(follow(fx, 40) / .35, 0, 1)[:, None]; mu = mu * (1 - .5 * e) * (1 - .3 * h); fx = fx * (1 - .34 * e); f = int(SR * 1.6); mu[-f:] *= np.linspace(1, 0, f)[:, None]
     mu = PeakFilter(cutoff_frequency_hz=2200, gain_db=-3.5, q=.7)(mu.T.astype(np.float32), SR).T; mix = vo[:, None] * 1.0 + fx * .8 + mu * 1.4  # leave room for the voice

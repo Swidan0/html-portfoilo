@@ -1,5 +1,6 @@
 from fxkit import *
 def cues(P, SH, T0, off, st, mo):
+    K = lambda n, e=.5: CTX.get('CUT', {}).get(n, e)
     S = {n: d for n, t, d in SH}; T = S['G1'] * .86
     run(P, SH, T0, off, dict(
         A1=[('studio', None, 0, -15), ('capsules', S['A1'] * .4, S['A1'] * .6, -6), ('murmur', None, 0, -20), ('ring', S['A1'] * .4, 1.2, -22)],
@@ -29,4 +30,9 @@ def cues(P, SH, T0, off, st, mo):
         I1=[('airport', None, 0, -12), ('march', None, 0, -12), ('jet_mil', .2, 3., -19), ('wind', None, 0, -20)],
         I2=[('tanks', None, 0, -7), ('boom_deb', [.2, .8, 1.5], 1.4, -6, 'h0', .4), ('sub', [.2, .8], .8, -8), ('mg_far', None, 0, -15)],
         I3=[('heli_hover', None, 0, -7), ('crowd_agit', None, 0, -15), ('wind', None, 0, -16)],
+        Cake=[('kids', None, 0, -12), ('party', None, 0, -14), ('match', .1, .7, -9), ('wind', K('Cake', 3.) - .1, .8, -7, 'l'), ('march', K('Cake', 3.) + .35, 1., -6), ('thud', K('Cake', 3.) + .35, .5, -5)],
+        Pack=[('gear', [.1, .3, .5, .95], .4, -7, 'h0', .3), ('thud', [.4, .56, .72], .3, -9), ('dog', 1.1, .5, -20)],
+        Last=[('stamp', .45, .5, -4), ('thud', .45, .4, -7), ('murmur', None, 0, -13)],
+        Phew=[('wind_soft', K('Phew', .3), .9, -7, 'l'), ('birds', None, 0, -10)],
+        Trust=[('crowd_agit', None, 0, -9), ('heli_away', None, 0, -11, 'l', .4), ('metaldoor', .5, .8, -8)],
     ), [('murmur', 'E1', 'E3', -22)], quiet=('A3', 'G2', 'G3', 'H3', 'D3'), riser=('G1', 'I2'))

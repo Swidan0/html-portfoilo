@@ -26,14 +26,15 @@ class B1:  # waiting in front of the set
         s.F = young('#d6a582', '#7a5230', ('#5a7a4a', '#3f5a36', '#6c8e5a'), [mop('#7a5230')], (380, 1010), z=1.34, brow=-.7); s.G = young('#8a5a3c', '#1a1210', ('#b8503c', '#8a382c', '#c8644c'), [afro('#1a1210')], (860, 1110), z=1.05, brow=-.8)
     def draw(s, c, t, d): z = 1.02 + .08 * t / d; cam(c, s.b, .5, 0, 0, z); cam(c, s.G.im((-.4, .1), int(1.1 < t < 1.2), 0, -.25), .9, 0, 5 * math.sin(t * 2), z); cam(c, s.F.im((.3, .2), int(.6 < t < .7 or 2.2 < t < 2.3), .15, .1), 1, 0, 0, z); glow(c, 540, 1500, 900, '#a8d8ff', .2 + .06 * math.sin(t * 19) * math.sin(t * 7))
 class B2:  # September 14 goes on the board
+    day = 'SEPT 14'; first = 1
     def __init__(s):
         def bd(c):
             gshape(c, [(-90, -90), (1170, -90), (1170, 2010), (-90, 2010)], '#5a3a2c', '#241418'); rect(c, 60, 400, 1020, 1420, '#e8dcc0'); rect(c, 60, 400, 1020, 500, '#26324a'); text(c, 'RANDOM SELECTION · 1970', 540, 474, 66, '#f4ecd8', maxw=880)
-            for i in range(24): x = 90 + (i % 3) * 310; y = 530 + (i // 3) * 108; rect(c, x, y, x + 290, y + 92, '#d0c2a0'); text(c, f'{i + 1:03d}', x + 14, y + 66, 52, '#8a7a5c', align='l')
+            for i in range(24): x = 90 + (i % 3) * 310; y = 530 + (i // 3) * 108; rect(c, x, y, x + 290, y + 92, '#d0c2a0'); text(c, (f'{i + 1:03d}' if s.first == 1 else '366' if i == 0 else ''), x + 14, y + 66, 52, '#8a7a5c', align='l')
         s.b = drawn(bd, rim=(0, 4, '#ffe8c0')); s.h = drawn(lambda c: (limb(c, [(420, 560), (120, 160)], 170, 110, '#3a3c4a'), shape(c, [(70, 90), (170, 150), (130, 230), (30, 190)], '#f0ece0'), shape(c, [(-30, 40), (60, 20), (150, 130), (80, 210), (-10, 150)], '#c98f6a'), [shape(c, [(-50 + i * 20, 20 + i * 34), (-30 + i * 20, 4 + i * 34), (40 + i * 16, 70 + i * 30), (20 + i * 16, 90 + i * 30)], mix('#c98f6a', '#8a5a44', i * .22)) for i in range(4)]), 640, 700, 120, 60, rim=(-4, -3, '#fff0d0'))
     def draw(s, c, t, d):
         k = snap(t, .45, .14); z = 1.5 - .0 * t + .1 * ease(t, 0, d); c.save(); c.translate(540, 900); c.scale(z, z); c.translate(-330, -620); put(c, s.b); q = 1.6 - .6 * k
-        if t > .4: c.save(); c.translate(276, 576); c.scale(q, q); c.rotate(-3 * k); rect(c, -92, -40, 98, 42, '#ffcf3a'); text(c, 'SEPT 14', 3, 25, 62, '#1c1420', maxw=170); c.restore()
+        if t > .4: c.save(); c.translate(276, 576); c.scale(q, q); c.rotate(-3 * k); rect(c, -92, -40, 98, 42, '#ffcf3a'); text(c, s.day, 3, 25, 62, '#1c1420', maxw=170); c.restore()
         at(c, s.h, 410 + 700 * ease(t, .7, 1.2), 600 + 300 * ease(t, .7, 1.2), .8, 120, 60); c.restore(); glow(c, 460, 800, 700, '#fff0c8', .22)
 class B3:  # every window, the same blue light
     def __init__(s):
@@ -180,5 +181,39 @@ class I3:  # the last helicopter
     def __init__(s):
         s.sky = sky([(0, '#141c34'), (900, '#6a4a5a'), (1300, '#e8a070')], glow=(720, 1100, 480, '#ffd8a0', .75), streak=.4, streakcol='#8a6470'); s.b = drawn(lambda c: ([rect(c, x, y, x + w, 1700, h) for x, y, w, h in ((-60, 1200, 260, '#2c2438'), (840, 1150, 300, '#342a40'))], rect(c, 180, 1240, 820, 2010, '#1a1626'), rect(c, 160, 1220, 840, 1246, '#3a3048'), rect(c, 520, 1080, 740, 1224, '#1a1626'), rect(c, 506, 1066, 756, 1084, '#3a3048'), [line(c, 300 + q, 1220, 516 + q, 1070, 9, '#1a1626') for q in (0, 40)], [line(c, 300 + i * 27, 1220 - i * 19, 340 + i * 27, 1220 - i * 19, 6, '#1a1626') for i in range(8)], [front(c, 300 + i * 29, 1226 - i * 20, .19, dict(skin='#120e1a', top='#120e1a', pants='#120e1a', hair='#120e1a'), 'up' if i % 3 == 0 else 'down', back=1) for i in range(9)], front(c, 600, 1068, .24, dict(skin='#120e1a', top='#120e1a', pants='#120e1a', hair='#120e1a'), 'reach', back=1)), rim=(4, 4, '#ffc890')); s.h = [drawn(lambda c, i=i: huey(c, '#2a3038', '#1c2028', '#0e1014', '#5a6470', i * .037), 1100, 460, 570, 390, rim=(4, 5, '#ffc890')) for i in range(3)]
     def draw(s, c, t, d): z = 1.02 + .1 * t / d; cam(c, s.sky, .2, 0, 0, z); c.save(); c.translate(600, 1000); c.scale(z, z); c.translate(-600, -1000); at(c, s.h[int(t * 24) % 3], 690, 940 + 6 * math.sin(t * 3), .62, 570, 390, 2 * math.sin(t * 2)); at(c, s.b, 0, 0, 1, M, M); c.restore(); embers(c, t, 34, 5, '#ffc890', up=20, size=4)
-SHOTS = [(1, '', A1), (1, 'Three hundred', A2), (1, 'And in every', A3), (2, '', B1), (2, 'The first one', B2), (2, 'Millions of', B3), (3, '', C1), (3, "A doctor's", C2), (3, 'Poor kids', C3), (4, '', D1), (4, 'Muhammad', D2), (4, 'And they', D3), (5, '', E1), (5, 'In one day', E2), (5, 'And some', E3), (6, '', F1), (6, 'Kent State', F2), (6, 'Soldiers of', F3), (7, '', G1), (7, 'Four students', G2), (7, 'Two of', G3), (8, '', H1), (8, 'Hundreds of', H2), (8, 'And at', H3), (9, '', I1), (9, 'But in', I2), (9, 'Part six', I3)]
-CUTS = {}
+from scenes6 import D1 as Gate
+class Cake:  # nineteen candles
+    def __init__(s):
+        s.sky = sky([(0, '#4a1c3c'), (900, '#c4506a'), (1920, '#3a1430')], glow=(540, 760, 620, '#ffc890', .8)); s.bt = drawn(lambda c: [(line(c, x, 260 + 60 * math.sin(x / 200), x + 60, 270 + 60 * math.sin((x + 60) / 200), 6, '#fff0d8'), shape(c, [(x, 262 + 60 * math.sin(x / 200)), (x + 56, 268 + 60 * math.sin((x + 56) / 200)), (x + 28, 350 + 60 * math.sin(x / 200))], ('#ffcf5a', '#5ac0c8', '#f4f0e0')[(x // 60) % 3])) for x in range(-60, 1140, 60)])
+        def ck(c):
+            oval(c, 540, 1330, 460, 60, '#f4ead8'); gshape(c, [(160, 1060), (920, 1060), (900, 1330), (180, 1330)], '#fff4e4', '#e0b8a8'); [shape(c, [(160 + i * 76, 1060), (236 + i * 76, 1060), (232 + i * 76, 1110 + i % 3 * 26), (198 + i * 76, 1140 + i % 3 * 26, 164 + i * 76, 1110 + i % 3 * 26)], '#e2445c') for i in range(10)]; oval(c, 540, 1060, 380, 56, '#f05a70'); gshape(c, [(300, 880), (780, 880), (770, 1050), (310, 1050)], '#fff4e4', '#e8c0b0'); oval(c, 540, 1050, 230, 22, '#e8c0b0'); oval(c, 540, 880, 240, 38, '#f05a70'); text(c, '19', 540, 1030, 150, '#c4304c')
+        s.ck = drawn(ck, rim=(0, 6, '#fff8e0')); s.P = [(330 + i * 46.6, 880 - (10 if i % 2 else -8)) for i in range(10)] + [(230 + i * 77, 1066) for i in range(9) if not 300 < 230 + i * 77 < 780]
+    def draw(s, c, t, d):
+        out = s.cut or d * .6; cam(c, s.sky, .1); put(c, s.bt, 0, 8 * math.sin(t * 2)); put(c, s.ck); r = rng(2)
+        for i, (x, y) in enumerate(s.P):
+            h = 92; rect(c, x - 8, y - h, x + 8, y, ('#5ac0c8', '#ffcf5a', '#fff4e4')[i % 3]); on = t < out + abs(x - 540) / 2400; f = 1 + .15 * math.sin(t * 22 + i * 2)
+            if on: oval(c, x, y - h - 24, 12, 26 * f, '#ff9a3a'); oval(c, x, y - h - 18, 6, 14 * f, '#fff4c0'); glow(c, x, y - h - 24, 130, '#ffc060', .5)
+            else: v = t - out - abs(x - 540) / 2400; [c.drawCircle(x + 16 * math.sin(v * 3 + j + i), y - h - 20 - v * 200 - j * 34, 10 + j * 5, fill('#e8d8e4', max(0, .5 - v * .4) * (1 - j * .16))) for j in range(5)]
+        k = ease(t, out, out + .4); k and c.drawColor(col('#0a0618', .62 * k)); g = snap(t, out + .35, .16)
+        if g: c.save(); c.translate(540, 700 - 420 * (1 - g)); c.scale(1.7, 1.7); c.translate(0, 190); steel_front(c, '#6a7850', '#4a583c'); c.restore()
+class Pack:  # one duffel bag
+    def __init__(s):
+        s.sky = drawn(lambda c: (gshape(c, [(-90, -90), (1170, -90), (1170, 1300), (-90, 1300)], '#3a4a6a', '#5a6484'), gshape(c, [(-90, 1200), (1170, 1200), (1170, 2010), (-90, 2010)], '#c8b8a0', '#6a5a50'), rect(c, 80, 380, 400, 800, '#e8dcc0'), text(c, 'SURF', 240, 640, 150, '#e2643c'), rect(c, -90, 1196, 1170, 1214, '#f0e4cc')), rim=(0, 4, '#fff0d0'))
+        def bag(c): shape(c, [(-300, -90), (-250, -170, 0, -176), (250, -170, 300, -90), (310, 120), (250, 176, 0, 180), (-250, 176, -310, 120)], '#5f6a44'); shape(c, [(-310, 20), (0, 60, 310, 20), (310, 120), (250, 176, 0, 180), (-250, 176, -310, 120)], '#444d30'); [shape(c, [(x, -172), (x + 40, -174), (x + 46, 178), (x - 4, 178)], '#8a8a5a') for x in (-170, 130)]; text(c, 'U.S. ARMY', 0, 40, 86, '#e8e4c0', maxw=230); stroke(c, [(-150, -168), (-120, -280, 0, -286), (120, -280, 150, -168)], 24, '#8a8a5a')
+        s.bg = drawn(bag, 760, 560, 380, 320, rim=(-5, 6, '#fff0c8'))
+        s.it = [drawn(lambda c, h=h: (shape(c, [(-80, -60), (-30, -80), (0, -60, 30, -80), (80, -60), (110, 0), (74, 20), (66, 90), (-66, 90), (-74, 20), (-110, 0)], h), line(c, 0, -60, 0, 90, 3, dk(h))), 260, 220, 130, 110, rim=(-3, 4, '#ffffff')) for h in ('#d9643c', '#f0ead8', '#3f7a8a')]
+    def draw(s, c, t, d):
+        put(c, s.sky)
+        for i, im in enumerate(s.it):
+            u = (t - i * .16) / .4
+            if 0 < u < 1: at(c, im, 950 - 410 * u, 760 + 300 * u - 420 * 4 * u * (1 - u) * .7, 1.1, 130, 110, 260 * u)
+        b = sum(math.exp(-(t - i * .16 - .4) * 9) for i in range(3) if t > i * .16 + .4); at(c, s.bg, 540, 1180 + 20 * b, 1.2, 380, 320, 0, 1)
+class Last(B2): day = 'JUNE 8'; first = 366
+class Phew:  # number 366
+    def __init__(s): s.b = soft(lambda c: (gshape(c, [(-90, -90), (1170, -90), (1170, 2010), (-90, 2010)], '#7ac0b8', '#f4dca0'), [c.drawCircle(x, y, r, fill('#fff8d8', .5)) for x, y, r in ((160, 500, 120), (900, 420, 160), (960, 1000, 110))]), 12); s.F = young('#d6a582', '#5a3a24', ('#e0a83c', '#b8842c', '#f0c060'), [mop('#5a3a24')], (540, 1010), z=1.5, brow=-.8, light=(-330, 330, '#fff8d8', '#3a4a50', .3, .3))
+    def draw(s, c, t, d):
+        T = s.cut or .1; t0 = t; t = t - T; k = snap(t, 0, .3); cam(c, s.b, .4); cam(c, s.F.im((0, -.7 * (1 - k)), int(t > .25), .5 * k, 0, -.8), 1, 0, 34 * k)
+        [c.drawCircle(560 + 60 * math.sin(i) + t * (240 + i * 60), 1170 + (i % 3) * 26 + t * 60, 18 + i * 5 + 60 * t, fill('#ffffff', max(0, .5 - t * .6))) for i in range(6) if t > .05]
+class Trust(Gate): pass
+SHOTS = [(1, '', Cake), (2, '', A1), (2, 'Three hundred', A2), (2, 'A birthday', A3), (2, 'And one hand', B1), (2, 'live on', B3), (3, '', B2), (3, "If that's you", Pack), (3, 'Last one', Last), (3, 'you, breathe', Phew), (4, '', C1), (4, 'Or a doctor', C2), (4, "And if you're", C3), (5, '', D1), (5, 'just said', D2), (5, 'So they', D3), (6, '', E1), (6, 'Two million', E2), (6, 'Even soldiers', E3), (7, '', F1), (7, 'Kent State', F2), (7, 'Soldiers on', F3), (8, '', G1), (8, 'Four students', G2), (8, 'Two of', G3), (9, '', H1), (9, 'Hundreds', H2), (9, 'And at', H3), (10, '', I1), (10, 'But the war', I2), (10, 'And the people', Trust), (10, 'Part six', I3)]
+CUTS = {Phew: 'breathe', Cake: 'could send'}

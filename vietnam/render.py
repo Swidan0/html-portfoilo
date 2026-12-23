@@ -2,13 +2,13 @@
 import sys, os, importlib, subprocess, re, soundfile as sf, skia, numpy as np
 from multiprocessing import Pool
 from film10 import *
-n = sys.argv[1]; st = importlib.import_module(f'story{n}'); FPS, GAP, LEAD, CF = 24, .5, .3, 5
+n = sys.argv[1]; st = importlib.import_module(f'story{n}'); FPS, GAP, LEAD, CF = 24, getattr(st, 'GAP', .5), getattr(st, 'LEAD', .3), 5
 mo = importlib.import_module(f'scenes{n}')
 D = [len(sf.read(f'vo/e{n}_{i}.wav')[0]) / 44100 for i in range(1, len(st.LINES) + 2)]
 T0, x = [], 0.
 for d in D: T0.append(x); x += d + GAP + LEAD
 D[-1] += .7; TOTAL = x + .7; SD = [b - a for a, b in zip(T0, T0[1:] + [TOTAL])]; NF = int(TOTAL * FPS)
-TXT = [l[0] for l in st.LINES] + [st.END]
+TXT = [re.sub(r' *\| *', ' ', l[0]) for l in st.LINES] + [st.END]
 import json
 WD = json.load(open(f'vo/e{n}_words.json'))  # exact spoken time of every word (words.py)
 NUMS = (('nineteen fifty four', '1954'), ('nineteen forty five', '1945'), ('Fifty six', '56'), ('eleven thousand', '11,000'), ('March thirteenth', 'March 13'), ('May seventh', 'May 7')) + getattr(st, 'NUM', ())
@@ -52,18 +52,39 @@ def scene(i):
     if i not in CACHE: CACHE.clear(); CACHE[i] = SH[i][2](); p = getattr(mo, 'CUTS', {}).get(SH[i][2]); CACHE[i].cut = T0[SH[i][3]] + at(SH[i][3], p) - .08 - SH[i][0] if p else 0
     return CACHE[i]
 def hand(c, t): c.translate(540 + 4.5 * math.sin(t * 1.3) + 2.4 * math.sin(t * 2.9 + 1), 960 + 4.5 * math.sin(t * 1.1 + 2) + 2 * math.sin(t * 3.3)); c.rotate(.16 * math.sin(t * .9 + .5)); c.scale(1.018, 1.018); c.translate(-540, -960)  # the camera is held by a person
+def when(ln, ph): return T0[ln - 1] + (at(ln - 1, ph) if ph else 0)
+BE = [(when(l, w), k, *o) for l, w, k, *o in getattr(st, 'BEATS', ())]; HU = [(when(l, w) - (.02 if w else 0), *o) for l, w, *o in getattr(st, 'HUD', ())]; CALM = getattr(st, 'CALM', ()); mo.BE_ = BE; mo.CUT_ = {q[2].__name__: T0[q[3]] + at(q[3], getattr(mo, 'CUTS', {})[q[2]]) - .08 - q[0] for q in SH if q[2] in getattr(mo, 'CUTS', {})}; mo.HU_ = [h[0] for h in HU if h[1]]; mo.HUSH_ = [(when(l, w), q) for l, w, q in getattr(st, 'HUSH', ())]
+def move(c, k, u, d, t):  # every cut lands with a quick settle, every picture keeps pushing in, key words hit the camera
+    calm = SH[k][2].__name__ in CALM; e = 0 if calm or k == 0 else math.exp(-u * 11); dx, dy = ((1, 0), (0, 1), (-1, 0), (0, -1))[k % 4]; z = 1 + (.03 if calm else .055) * u / max(d, 1.5) + .1 * e; x = 52 * e * dx; y = 46 * e * dy; fx, fy = 540, 880
+    for b, kind, *o in BE:
+        v = t - b
+        if not SH[k][0] - .05 <= b < SH[k][1] or v < 0: continue
+        if kind in ('punch', 'slam'): z += .15 * snap(v, 0, .09) - .05 * ease(v, .1, .9); (fx, fy) = o[0] if o and isinstance(o[0], tuple) else (fx, fy)
+        if kind in ('shake', 'slam', 'punch'): q = (34 if kind == 'shake' else 13) * math.exp(-v * 7); x += q * math.sin(v * 71); y += q * math.cos(v * 57)
+    c.translate(fx + x, fy + y); c.scale(z, z); c.translate(-fx, -fy)
+def slam(c, t):  # one giant word on the beat
+    for b, kind, *o in BE:
+        v = t - b
+        if kind != 'slam' or not 0 <= v < .95: continue
+        w = o[0]; q = 1.5 - .5 * snap(v, 0, .1); g = snap(v, .8, .15); Y = o[1] if len(o) > 1 else 760; c.save(); c.translate(540 - 1300 * g, Y); c.rotate(-3); c.scale(q, q); shape(c, [(-700, -150), (700, -150), (700, 130), (-700, 130)], '#0d0b14', .93); shape(c, [(-700, -162), (700, -162), (700, -150), (-700, -150)], '#ffcf5a'); shape(c, [(-700, 130), (700, 130), (700, 142), (-700, 142)], '#ffcf5a'); text(c, w, 0, 78, 250, '#ffcf5a', maxw=900, track=4); c.restore()
+def hud(c, t):  # the running count of the episode, top right
+    H_ = [h for h in HU if h[0] <= t]
+    if not H_ or H_[-1][1] is None: return
+    b, lab, val, *o = H_[-1]; v = t - b; hx = o[0] if o else '#ffcf5a'
+    if isinstance(val, tuple): a_, z_, d_, suf = val; val = f'{int(round(a_ + (z_ - a_) * cl(v / d_))):,}{suf}'
+    f = skia.Font(tf('Anton-Regular'), 62); g = skia.Font(tf('Anton-Regular'), 25); w = max(f.measureText(val), g.measureText(lab) + 2 * len(lab)) + 44; p = 1 + .22 * math.exp(-v * 9); X = 1030; c.save(); c.translate(X, 118); c.scale(p, p); shape(c, [(-w, 0), (8, -5), (0, 106), (-w - 8, 110)], '#0d0b14', .86); shape(c, [(-6, 0), (8, -5), (0, 106), (-12, 106)], hx); text(c, lab, -w / 2 - 6, 33, 25, '#fff4d6', track=2); text(c, val, -w / 2 - 6, 96, 62, hx); c.restore()
 def new(): return skia.Surface.MakeRasterN32Premul(W, H)
 def done(s): o = new(); o.getCanvas().drawImage(skia.Image.fromarray(finish(s), colorType=skia.kBGRA_8888_ColorType, alphaType=skia.kPremul_AlphaType, copy=True), 0, 0); return o
 def frame(t):
     i = max(k for k in range(len(T0)) if t >= T0[k] - 1e-6); q = t - T0[i]; s = new(); c = s.getCanvas()
     if i < len(st.LINES):
-        k = max(k for k in range(len(SH)) if t >= SH[k][0] - 1e-6); u = t - SH[k][0]; c.save(); hand(c, t); scene(k).draw(c, u, SH[k][1] - SH[k][0]); c.restore(); s = done(s); c = s.getCanvas(); h = st.LINES[i][1]
+        k = max(k for k in range(len(SH)) if t >= SH[k][0] - 1e-6); u = t - SH[k][0]; c.save(); hand(c, t); hasattr(st, 'BEATS') and move(c, k, u, SH[k][1] - SH[k][0], t); scene(k).draw(c, u, SH[k][1] - SH[k][0]); c.restore(); s = done(s); c = s.getCanvas(); h = st.LINES[i][1]
         fd = next(z[1] - z[0] for z in SH if z[3] == i); hE = fd - .16 if 1.6 < fd < 2.96 else 2.8  # a headline leaves with its own picture
         if h and .3 < q < hE + .2:
             k_ = 1 - snap(q, .3, .16) + snap(q, hE, .16); size = 100; f = skia.Font(tf('Anton-Regular'), size)
             while f.measureText(h) + 4 * len(h) > 900: size -= 2; f.setSize(size)
             w = (f.measureText(h) + 4 * len(h)) / 2 + 36; x = 540 - 1300 * k_; shape(c, [(x - w, 240), (x + w + 10, 230), (x + w, 358), (x - w - 10, 368)], '#0d0b14', .88); shape(c, [(x - w - 10, 368), (x - w, 240), (x - w + 12, 239), (x - w + 2, 367)], '#ffcf5a'); text(c, h, x, 336, size, '#fff4d6', track=4, maxw=960)
-        brand(c)
+        slam(c, t); brand(c); hud(c, t)
         if t > .3 and u < .17 and SH[k][3] != SH[k - 1][3]: v = u / .17; x = -300 + 1900 * v; shape(c, [(x, -10), (x + 1500, -10), (x + 1240, 1930), (x - 260, 1930)], '#0d0b14'); shape(c, [(x - 60, -10), (x, -10), (x - 260, 1930), (x - 320, 1930)], '#ffcf5a')
     else:
         scene(len(SH) - 1).draw(c, 4 + q, 9); s = done(s); c = s.getCanvas(); c.drawColor(col('#0c0a1e', .74)); z = 430 * snap(q, .1); LG = skia.Image.open('../fight-night/art/logo.png'); c.drawImageRect(LG, skia.Rect.MakeXYWH(540 - z / 2, 640 - z / 2, z, z), skia.SamplingOptions(skia.CubicResampler.Mitchell()))

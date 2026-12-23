@@ -279,5 +279,47 @@ class I3:  # a holiday street, and something under the flowers
         z = 1.02 + .1 * t / d; cam(c, s.sky, .2, 0, 0, z); cam(c, s.b, .6, 0, 0, z)
         for i in range(7): x, y = 80 + i * 155, 640 + 60 * math.sin(i * 1.9) + 6 * math.sin(t * 2 + i); line(c, x, 420, x, y - 50, 3, '#1a0c1c'); oval(c, x, y, 46, 52, '#e2342c'); oval(c, x - 6, y, 24, 52, '#ff7a3a'); rect(c, x - 22, y - 58, x + 22, y - 48, '#ffcf5a'); line(c, x, y + 52, x, y + 90, 5, '#ffcf5a'); glow(c, x, y, 150, '#ff7a3a', .5)
         k = snap(t, .9, .3); at(c, s.gn, 0, -90 * k, 1, M, M) if k > 0 else None; cam(c, s.fl, 1, 0, 0, z); embers(c, t, 40, 6, '#ffd070', up=90, size=5)
-SHOTS = [(1, '', A1), (1, 'Somebody', A2), (1, "And they", A3), (2, '', B1), (2, 'He thinks', B2), (2, "It's a nail", B3), (3, '', C1), (3, 'A hundred', C2), (3, 'Dug by', C3), (4, '', D1), (4, 'Hospitals', D2), (4, 'Workshops', D3), (4, 'Sleeping', D4), (4, 'Even the', D5), (5, '', E1), (5, 'Snakes', E2), (5, 'Almost', E3), (6, '', F1), (6, 'bombs', F2), (6, 'So they', F3), (7, '', G1), (7, 'A pistol', G2), (7, 'And total', G3), (8, '', H1), (8, 'Or a spike', H2), (8, 'Some men', H3), (9, '', I1), (9, 'But the', I2), (9, 'Part four', I3)]
-CUTS = {H2: 'Or a person'}
+class NailHero:  # a nail, lit like a crown jewel
+    def __init__(s):
+        s.sky = sky([(0, '#1c1008'), (1000, '#7a4a1c'), (1920, '#1a0c06')], glow=(540, 800, 560, '#ffcf6a', .9)); s.ray = rays(540, 800, 0, 6.28, 22, 3, '#ffe08a')
+        def nl(c): shape(c, [(-34, -330), (34, -330), (30, 250), (0, 360), (-30, 250)], '#8a8f98'); shape(c, [(-34, -330), (-6, -330), (-6, 330), (0, 360), (-30, 250)], '#c8ced6'); shape(c, [(8, -330), (34, -330), (30, 250), (8, 330)], '#565c68'); shape(c, [(-120, -372), (120, -372), (110, -326), (-110, -326)], '#a8aeb8'); oval(c, 0, -374, 120, 26, '#e4e8ec'); [shape(c, [(-30 + i * 14, -180 + i * 90), (0 + i * 8, -190 + i * 90), (6 + i * 4, -150 + i * 90)], '#a85a30', .7) for i in range(4)]
+        s.n = drawn(nl, 300, 800, 150, 420, rim=(-5, 5, '#fff4c8')); s.pd = drawn(lambda c: (shape(c, [(250, 1290), (830, 1290), (860, 1350), (220, 1350)], '#c99a4a'), gshape(c, [(270, 1350), (810, 1350), (850, 2010), (230, 2010)], '#8a5a2c', '#2a140a'), oval(c, 540, 1290, 290, 34, '#e8c070')), rim=(0, 5, '#ffe8a8'))
+    def draw(s, c, t, d): cam(c, s.sky, .1); c.save(); c.translate(540, 800); c.rotate(t * 14); c.translate(-540, -800); putm(c, s.ray, 0, 0, 1.5, .4); c.restore(); put(c, s.pd); oval(c, 540, 1288, 90, 14, '#5a3414', .6); at(c, s.n, 540, 860 + 14 * math.sin(t * 2), 1.02, 150, 420, 0, 1, math.cos(t * 1.5) * .35 + .75); embers(c, t, 50, 4, '#fff0b0', up=40, size=5)
+class Trees:  # a forest that looks back
+    def __init__(s): s.sky, s.b, s.g = clearing(); s.f = drawn(lambda c: [clump(c, x, y, r, x, ('#1c3a24', '#2c5230', '#48703c'), 12) for x, y, r in ((60, 700, 250), (1020, 640, 270), (540, 520, 230), (250, 1080, 230), (840, 1100, 250), (540, 1500, 300), (60, 1560, 260), (1030, 1560, 270))], rim=(-4, 6, '#d8e07a')); s.e = [(150, 760, .1, 1.1), (930, 700, .35, 1.2), (540, 610, .6, 1.3), (300, 1120, .2, .9), (800, 1160, .5, 1.)]
+    def draw(s, c, t, d):
+        sh = d * .45; H_ = [sh + i * .17 for i in range(9)]; h = shake(t, H_, 10, .15); c.save(); c.translate(h, 0); cam(c, s.sky, .2); cam(c, s.b, .5); cam(c, s.f, 1, 6 * math.sin(t * 1.4), 0, 1.03)
+        for x, y, a, q in s.e:
+            k = snap(t, a, .1) * (0 if a + .9 < t < a + 1. else 1)
+            for z in (-1, 1): X = x + z * 46 * q; shape(c, [(X - 34 * q, y - 4 * z * q), (X, y - 26 * q * k, X + 34 * q, y + 4 * z * q), (X, y + 22 * q * k, X - 34 * q, y - 4 * z * q)], '#fff4b0'); k > .5 and oval(c, X + 7 * math.sin(t * 3), y, 9 * q, 13 * q, '#1c1208')
+        for i, u in enumerate(H_):
+            if 0 < t - u < .08: x, y, _, q = s.e[(i * 2) % 5]; burst(c, x, y + 90, 120, i, ['#ff7a2a', '#ffcf3a', '#fffbe0']); glow(c, x, y + 90, 420, '#ffd060', .8)
+        c.restore()
+class Soap(F1):  # the dog meets the soap
+    def __init__(s):
+        super().__init__(); s.sp = drawn(lambda c: (shape(c, [(-150, -56), (-120, -92), (130, -92), (156, -56), (156, 60), (126, 92), (-122, 92), (-150, 60)], '#f4b8c0'), shape(c, [(-150, 10), (156, 10), (156, 60), (126, 92), (-122, 92), (-150, 60)], '#d88a98'), text(c, 'U.S. SOAP', 2, 26, 66, '#a84a5c', maxw=250)), 360, 220, 180, 110, rim=(-4, 5, '#ffffff'))
+        def heart(c): shape(c, [(0, 60), (-70, -10), (-70, -60, -30, -60), (0, -56, 0, -24), (0, -56, 30, -60), (70, -60, 70, -10)], '#e2443c')
+        s.ht = drawn(heart, 180, 160, 90, 80, rim=(-3, 4, '#ffb0a0'))
+    def draw(s, c, t, d):
+        w = s.cut or d * .5; z = 1.03; cam(c, s.sky, .2, 0, 0, z); cam(c, s.b, .5, 0, 0, z); cam(c, s.g, 1, 0, 0, z); at(c, s.h, 800, 1440, 1, 210, 80); k = int(t * (9 if t > w else 3)) % 2; at(c, s.d[k], 400 + 8 * k, 1470 - (26 * abs(math.sin((t - w) * 11)) if t > w else 0), 1.0, 340, 420)
+        q = snap(t, .1, .2); at(c, s.sp, 760, 820 + 16 * math.sin(t * 3), 1.15 * q + .01, 180, 110, -10 + 6 * math.sin(t * 2.5)); r = rng(6)
+        for x, v, R, p in zip(r.uniform(540, 1000, 26), r.uniform(90, 240, 26), r.uniform(12, 44, 26), r.uniform(0, 1, 26)): u = (t * v / 700 + p) % 1; X, Y = x + 30 * math.sin(t * 2 + p * 9), 1300 - 900 * u; oval(c, X, Y, R, R, '#fff0f8', .35 * q); c.drawPath(ringc(X, Y, R), skia.Paint(AntiAlias=True, Color=col('#ffffff', .8 * q), Style=skia.Paint.kStroke_Style, StrokeWidth=3)); oval(c, X - R * .35, Y - R * .4, R * .2, R * .14, '#ffffff', q)
+        if t > w: [at(c, s.ht, 600 + i * 70, 1120 - ((t - w) * 260 + i * 110) % 420, .5 + .2 * i, 90, 80, -14 + 14 * i) for i in range(3)]
+class Gas(F1):
+    def draw(s, c, t, d): super().draw(c, t + .8, d)
+class Flood:  # water down the hole
+    def __init__(s): s.sky, s.b, s.g = clearing(); s.h = drawn(lambda c: (oval(c, 540, 1400, 330, 84, '#120806'), stroke(c, [(210, 1400), (250, 1310, 540, 1306), (830, 1310, 870, 1400)], 24, '#5a4422')), rim=(0, 5, '#fff2ac'))
+    def draw(s, c, t, d):
+        cam(c, s.sky, .2); cam(c, s.b, .5); cam(c, s.g, 1); put(c, s.h); k = snap(t, 0, .25)
+        P_ = [(1200, 500), (900, 520, 700, 760), (560, 1000, 540, 1400 - 700 * (1 - k))]; stroke(c, P_, 120, '#3a8a9a'); stroke(c, P_, 80, '#7cc8d0'); stroke(c, P_, 26, '#e0fbff'); r = rng(int(t * 12)); [oval(c, x, y, q, q, '#e0fbff', .8) for x, y, q in zip(r.uniform(300, 780, 26), r.uniform(1240, 1440, 26), r.uniform(6, 22, 26))]
+class Still(D1):  # ...and downstairs, dinner is still on
+    def draw(s, c, t, d):
+        super().draw(c, t, d); r = rng(8); [shape(c, [(x, y), (x + q, y - q * .4), (x + q * 1.3, y + q * .5)], '#9a6238', .9) for x, y0, q in zip(r.uniform(60, 1020, 34), r.uniform(0, 1300, 34), r.uniform(8, 26, 34)) for y in [360 + (y0 + t * 900) % 1300]]
+class Hot(G1): pass
+class Eyes:  # something moved
+    def __init__(s): s.sky = sky([(0, '#050302'), (1920, '#0a0503')], glow=(540, 900, 380, '#3a2010', .6)); s.w = soft(lambda c: [c.drawPath(ringc(540, 900, 380 + i * 90), skia.Paint(AntiAlias=True, Color=col('#1c100a', .9), Style=skia.Paint.kStroke_Style, StrokeWidth=70)) for i in range(5)], 10)
+    def draw(s, c, t, d):
+        cam(c, s.sky, .1); put(c, s.w, 0, 0, 1 + .06 * t); m = s.cut or d * .4; k = snap(t, m, .08) * (0 if m + .75 < t < m + .87 else 1); x = 540 + 46 * snap(t, m + .5, .12)
+        if k > 0: glow(c, x, 880, 380, '#ffb040', .35 * k); [(shape(c, [(x + q * 80 - 52, 880 - q * 8), (x + q * 80, 880 - 40 * k, x + q * 80 + 52, 880 + q * 8), (x + q * 80, 880 + 34 * k, x + q * 80 - 52, 880 - q * 8)], '#ffd870'), oval(c, x + q * 80, 880, 11, 24 * k, '#120804')) for q in (-1, 1)]
+SHOTS = [(1, '', NailHero), (1, 'who sat', B1), (2, '', B2), (2, 'But it was', B3), (3, '', A1), (3, 'were being', A2), (3, 'No camp', A3), (3, 'Trees that', Trees), (4, '', C1), (4, 'A hundred', C2), (4, 'Dug by', C3), (5, '', D1), (5, 'Hospitals', D2), (5, 'Workshops', D3), (5, 'Even the', D5), (6, '', F1), (6, 'But the tunnel', Soap), (6, 'gas', Gas), (6, 'Water', Flood), (6, 'Bombs', F2), (6, 'The tunnels', Still), (7, '', F3), (7, 'With a pistol', G2), (8, '', G1), (8, "It's black", G3), (8, 'And something', Eyes), (9, '', E2), (9, 'Is it a wire', H1), (9, 'A spike', H2), (10, '', H3), (10, 'And the people', E1), (10, 'Some did not', E3), (11, '', I1), (11, 'But it was', I2), (11, 'Part four', I3)]
+CUTS = {H2: 'Or a person', Soap: 'Now, they', Eyes: 'just moved'}

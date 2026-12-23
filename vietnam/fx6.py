@@ -1,6 +1,7 @@
 from fxkit import *
 def cues(P, SH, T0, off, st, mo):
-    S = {n: d for n, t, d in SH}; T = S['E3'] * .42; F = S['F1'] * .42; hit = T + .59; n1 = S['B2'] * .55
+    K = lambda n, e=.5: CTX.get('CUT', {}).get(n, e)
+    S = {n: d for n, t, d in SH}; T = K('E3'); F = K('F1'); hit = T + .59; n1 = S['B2'] * .55
     run(P, SH, T0, off, dict(
         A1=[('far_booms', None, 0, -9), ('siren', None, 0, -18), ('heli_away', None, 0, -13, 'l', -.4), ('fire', None, 0, -20)],
         A2=[('tuning', .02, .9, -8), ('shortwave', None, 0, -14), ('hum', None, 0, -30, 0), ('tick', every(.1, .16, 9), .05, -15, 0, .4)],
@@ -23,9 +24,13 @@ def cues(P, SH, T0, off, st, mo):
         G1=[('wind', None, 0, -12), ('gear', [.2, 1.1], .7, -12), ('far_booms', None, 0, -16), ('tick', every(.05, S['G1'] * .6 / 11, 11), .05, -13, 0, 0)],
         G2=[('heli_int', None, 0, -7), ('steps_run', None, 0, -8), ('gear', None, 0, -15), ('metaldoor', S['G2'] * .8, .7, -9)],
         G3=[('heli_away', None, 0, -5, 'l', .2), ('wind_eerie', None, 0, -16), ('birds', S['G3'] * .5, S['G3'] * .5, -22)],
-        H1=[('tank', None, 0, -8), ('crash_gate', .5, 2., -2, 'h0'), ('impact', .5, 1.6, -5), ('sub', .5, 1.2, -5), ('metalcreak', .8, 1.2, -11)],
+        H1=[('tank', None, 0, -8), ('crash_gate', max(.5, K('H1')), 2., -2, 'h0'), ('impact', .5, 1.6, -5), ('sub', max(.5, K('H1')), 1.2, -5), ('metalcreak', .8, 1.2, -11)],
         H2=[('flag', None, 0, -9), ('crowd_big', None, 0, -15), ('birds', None, 0, -19), ('tick', every(.05, .06, 26, 0), .04, -17, 0, .3)],
         I1=[('drip', every(.3, .8, 4), .5, -17, 'h0', .5), ('wind_soft', None, 0, -15), ('churchbell' if 0 else 'gong', .1, 3., -16), ('crickets', None, 0, -22)],
         I2=[('wind_soft', None, 0, -15), ('churchbell', .1, 2.8, -15), ('steps_hall', .1, .7, -18)],
         I3=[('birds', None, 0, -11), ('kids', .5, 2.5, -13, 'l', .2), ('flag', None, 0, -18), ('leaves', None, 0, -19)],
+        A3b=[('ring', [.05, .5], 1., -18), ('wind_soft', None, 0, -14)],
+        Never=[('wind_eerie', None, 0, -11), ('heli_away', .0, 1.2, -13, 'l', .7)],
+        Forgot=[('tick', every(.1, .5, 7), .06, -7, 0, -.2), ('wind', None, 0, -12), ('birds', None, 0, -18)],
+        Come=[('heli_in', None, 0, -5, 'l', .3)],
     ), [('crowd_agit', 'D1', 'D4', -22), ('heli_away', 'A1', 'B2', -26)], quiet=('A3', 'F3', 'G3', 'I1', 'I2'), riser=('C1', 'H1'))
