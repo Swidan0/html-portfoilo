@@ -118,14 +118,14 @@ def follow(x, ms): a = np.abs(x) if x.ndim == 1 else np.abs(x).max(1); return np
 def finish2(n, N, vo, fx, mu, hush, st):
     """Parts 2-6. The voice leads, the music carries the feeling, effects are short and loud with air between them; before a big moment everything goes quiet."""
     B = lambda x, *q: Pedalboard(list(q))(x.T.astype(np.float32), SR).T
-    fx = B(fx, HighpassFilter(30), LowShelfFilter(cutoff_frequency_hz=110, gain_db=3), Compressor(threshold_db=-17, ratio=2.4, attack_ms=9, release_ms=150)); fx *= 10 ** (4.5 / 20)
+    fx = B(fx, HighpassFilter(30), LowShelfFilter(cutoff_frequency_hz=110, gain_db=3), HighShelfFilter(cutoff_frequency_hz=3200, gain_db=-3), Compressor(threshold_db=-17, ratio=2.4, attack_ms=9, release_ms=150)); fx *= 10 ** (4.5 / 20)
     ir = np.random.default_rng(5).normal(0, 1, (int(SR * .9), 2)) * np.exp(-np.arange(int(SR * .9)) / SR * 6)[:, None]; ir = np.column_stack([filt(ir[:, c], 3000, 'low') for c in (0, 1)]); wet = np.column_stack([fftconvolve(fx[:, c], ir[:, c])[:N] for c in (0, 1)]); fx = fx + .16 * wet * np.sqrt((fx ** 2).mean() / ((wet ** 2).mean() + 1e-12))  # one shared room
     mu = B(mu, LowShelfFilter(cutoff_frequency_hz=120, gain_db=2.5), PeakFilter(cutoff_frequency_hz=2200, gain_db=-4, q=.7), HighShelfFilter(cutoff_frequency_hz=7000, gain_db=-2)); m_ = mu.mean(1, keepdims=True); mu = m_ + (mu - m_) * 1.5
     e = np.clip(follow(vo, 60) / .05, 0, 1)[:, None]; h = np.clip(follow(fx, 40) / .35, 0, 1)[:, None]; mu = mu * (1 - .45 * e) * (1 - .35 * h); fx = fx * (1 - .4 * e)
     g = np.ones(N); t = np.arange(N) / SR
     for b, s_ in hush: g = np.minimum(g, np.interp(t, [b - s_ - .18, b - s_, b - .015, b], [1, .05, .05, 1], left=1, right=1))
     fx = fx * (.12 + .88 * g[:, None]); mu = mu * g[:, None]; f = int(SR * 1.6); mu[-f:] *= np.linspace(1, 0, f)[:, None]
-    fx, mu = fx * getattr(st, 'FXG', 1.), mu * 1.45 * getattr(st, 'MUG', 1.); mix = B(vo[:, None] * 1.06 + fx + mu, HighpassFilter(26), Compressor(threshold_db=-7, ratio=1.5, attack_ms=15, release_ms=180), Limiter(threshold_db=-1.6, release_ms=120)); mix *= .8 / np.abs(mix).max(); sf.write(f'/root/fn/mix{n}.wav', mix, SR); dB = lambda x: round(20 * np.log10(np.sqrt((x ** 2).mean()) + 1e-9), 1)
+    fx, mu = fx * getattr(st, 'FXG', 1.), mu * 1.45 * getattr(st, 'MUG', 1.); mix = B(vo[:, None] * 1.06 + fx + mu, HighpassFilter(26), Compressor(threshold_db=-7, ratio=1.5, attack_ms=15, release_ms=180), Limiter(threshold_db=-1.6, release_ms=120)); mix *= .72 / np.abs(mix).max(); sf.write(f'/root/fn/mix{n}.wav', mix, SR); dB = lambda x: round(20 * np.log10(np.sqrt((x ** 2).mean()) + 1e-9), 1)
     [sf.write(f'/root/fn/stem_{k}{n}.wav', x, SR) for k, x in (('fx', fx), ('mu', mu))]; v = e[:, 0] > .6; print('while speaking, dB: voice', dB(vo[v]), 'effects', dB(fx[v]), 'music', dB(mu[v]), '| in the gaps: effects', dB(fx[~v]), 'music', dB(mu[~v]))
 def make(n, st, T0, SD, D, LEAD, TOTAL, off, SH, mo):
     N = int((TOTAL + off) * SR); vo = np.zeros(N); fx = np.zeros((N, 2))

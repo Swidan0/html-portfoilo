@@ -1,6 +1,6 @@
 # Chalk & Chaos · Vietnam — Episode 4: (narration, headline, speed)
 LINES = [
- ("It's almost three in the morning, in Saigon. Nineteen men stop outside the American embassy. | In one minute, this war changes forever.", '2:47 AM', 1.0),
+ ("It's almost three in the morning, in Saigon. Nineteen men stop outside the American embassy. | In one minute, this war changes forever.", 'SAIGON, 1968', 1.0),
  ("But first, go back a few hours. It's Tet, the new year. There's a party on every street, and a ceasefire. Even the soldiers are home.", 'HOURS EARLIER', 1.06),
  ('Now look closer. Those travelers? | Not travelers. Those flowers? | Not just flowers. And those firecrackers? | Not firecrackers.', 'LOOK CLOSER', 1.03),
  ('More than a hundred cities and towns are hit, almost at once.', 'JANUARY 31, 1968', 1.06),
@@ -18,7 +18,7 @@ TH = [[(0, 0.5, 69), (0.5, 0.5, 72), (1, 1, 74), (2, 1, 72), (3, 1, 69)], [(0, 1
 COVER = (10, 2.25, ['THE NIGHT', 'OF TET'], 'VIETNAM · 1968')
 NUM = (('Nineteen men', '19 men'), ('More than a hundred', 'More than 100'), ('six hours', '6 hours'))
 SCORE = [('dread', 0), ('feast', 0), ('feast', 0), ('panic', 0), ('panic', 0), ('hunt', 0), ('elegy', 0), ('tv', 0), ('tv', 0), ('doubt', 0), ('end', 0)]
-HUD = [(1, '', 'SAIGON', '2:46 AM'), (1, 'In one', 'SAIGON', '2:47 AM', '#ff6a4a'), (2, "It's Tet", 'NEW YEAR', 'PARTY'), (3, '', 'FAKE', '0'), (3, 'Not travelers', 'FAKE', '1', '#ff6a4a'), (3, 'Not just', 'FAKE', '2', '#ff6a4a'), (3, 'Not firecrackers', 'FAKE', '3', '#ff6a4a'), (4, '', None), (5, '', 'EMBASSY', '2:47 AM'), (5, 'And for six', 'EMBASSY', '9:00 AM'), (6, '', 'HUE', 'DAY 1'), (6, 'Street', 'HUE', 'DAY 9'), (6, 'Wall', 'HUE', 'DAY 17'), (6, 'Until', 'HUE', 'DAY 26', '#ff6a4a'), (7, '', None)]
+HUD = [(1, '', 'SAIGON', '2:46 AM'), (1, 'In one', 'SAIGON', '2:47 AM', '#ff6a4a'), (2, "It's Tet", 'NEW YEAR', 'PARTY'), (3, '', 'FAKE', '0'), (3, 'Not travelers', 'FAKE', '1', '#ff6a4a'), (3, 'Not just', 'FAKE', '2', '#ff6a4a'), (3, 'Not firecrackers', 'FAKE', '3', '#ff6a4a'), (4, '', None), (6, '', 'HUE', 'DAY 1'), (6, 'Street', 'HUE', 'DAY 9'), (6, 'Wall', 'HUE', 'DAY 17'), (6, 'Until', 'HUE', 'DAY 26', '#ff6a4a'), (7, '', None)]
 BEATS = [(1, 'Nineteen', 'punch'), (1, 'forever', 'shake'), (3, 'Not travelers', 'punch'), (3, 'Not just', 'punch'), (3, 'Not firecrackers', 'shake'), (5, 'blows open', 'shake'), (6, 'Street', 'shake'), (6, 'Wall', 'shake'), (7, 'lost', 'punch'), (8, 'we are winning', 'punch'), (9, 'Stalemate', 'slam', 'STALEMATE', 700), (10, 'quit', 'punch'), (10, 'And it had', 'punch')]
 CALM = ('E4', 'F1', 'F2', 'I3', 'G3')
 HUSH = [(1, 'In one', .4), (3, 'Not travelers', .3), (3, 'Not just', .3), (3, 'Not firecrackers', .35), (5, 'blows open', .5), (9, 'Stalemate', .5), (10, 'And it had', .4)]
