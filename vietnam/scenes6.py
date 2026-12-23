@@ -91,6 +91,12 @@ def carrier(c, A='#7a828c', B='#4a525e', D='#1c222c', L='#c8d0d4'):
 class E2(SeaE):  # ships crowded with helicopters
     def __init__(s): super().__init__([('#5a8a9a', '#3a6478', '#c8e4e0'), ('#3a6a80', '#24485c', '#a8d0d4'), ('#1c4054', '#0c2030', '#7ab0bc')], 1330, [(0, '#3a5a74'), (800, '#c4b8a4'), (1260, '#ffe8c0')], (320, 1080, 420, '#fffbe8', .9)); s.c = drawn(lambda c: (carrier(c), [(c.save(), c.translate(x, -222), c.scale(.16, .16), huey(c, '#5a6448', '#3a4232', '#1a1c18', '#a8b07c', i * .1), c.restore()) for i, x in enumerate((-520, -410, -300, -190, -80, 30, 400, 510))]), 1340, 760, 670, 700, tint=('#fff6e4', '#8a8a98'), rim=(-4, 5, '#fff0d0')); s.h = ch(2)
     def draw(s, c, t, d): z = 1.02 + .06 * t / d; cam(c, s.sky, .2, 0, 0, z); s.sea.draw(c, t, 0, z) ; at(c, s.c, 580 - 10 * t, 1400 + 5 * math.sin(t * 1.6), .92, 670, 700, .6 * math.sin(t * 1.3)); s.sea.draw(c, t, 1, z); s.sea.draw(c, t, 2, z); k = int(t * 24) % 2; [at(c, s.h[k], x + 80 * t, y, q, 650, 520, 3) for x, y, q in ((100, 640, .26), (300, 780, .2), (620, 560, .16))]
+def foam(c, x, y, v):  # a round, heavy splash: arcs of water that break into foam
+    W_ = ('#8fc0d2', '#c4e4ec', '#f6fcff'); r = rng(4)
+    for i in range(34):
+        a = r.uniform(-1, 1); sp = r.uniform(.45, 1) * (1.15 - .55 * abs(a)); X = x + a * (120 + 520 * v); h = 1500 * sp * v - 1500 * v * v; q = r.uniform(34, 74) * (1 - .5 * cl(v / .9)) * (1.1 - .4 * abs(a))
+        if h > -40: stroke(c, [(x + a * 110, y + 20), (x + a * (110 + 200 * v), y - h * .6), (X, y - h)], q * .9, '#c4e4ec'); toon(c, X, y - h, q, i, W_, 7)
+    for i in range(9): toon(c, x + (i - 4) * (56 + 60 * v), y + 6, 62 * (1 - .4 * cl(v)), i + 50, W_, 7)
 class E3(SeaE):  # over the side
     def __init__(s):
         super().__init__([('#4a7a94', '#2c5468', '#c8e4e0'), ('#2c5c74', '#143448', '#a8d8dc')], 1440, [(0, '#4a6a84'), (900, '#d8c8ac'), (1400, '#ffe8c0')], (820, 900, 400, '#fffbe8', .9)); s.dk = drawn(lambda c: (shape(c, [(-90, 1090), (560, 1090), (590, 1130), (520, 1700), (-90, 1700)], '#5a626e'), shape(c, [(-90, 1090), (560, 1090), (590, 1130), (-90, 1130)], '#c8d0d4'), rect(c, -90, 1128, 580, 1142, '#2a303c'), [oval(c, x, 1260, 13, 13, '#1c222c') for x in range(-40, 500, 90)], text(c, 'U.S.S. MIDWAY', 230, 1400, 74, '#e8ecec', maxw=420)), rim=(4, 4, '#fff0d0')); s.h = drawn(lambda c: huey(c, '#66704a', '#434a34', '#1a1c18', '#a8b07c', .02), 1100, 460, 570, 390, tint=('#fff6e4', '#9a9a98'), rim=(4, 5, '#fff0d0')); W_ = dict(GI, hat=('cap', '#3a5a8a', '#26406a'), shirt='#8aa0b8', shirt2='#5a708a', pants='#2c3a54', pack=None, belt=None)
@@ -99,11 +105,11 @@ class E3(SeaE):  # over the side
         z = 1.02; cam(c, s.sky, .2, 0, 0, z); s.sea.draw(c, t, 0, z); T = d * .42; u = max(0, t - T); p = ease(t, 0, T); X = 330 + 210 * p + 210 * u; Y = 1096 + 30 * max(0, p - .7) + 1150 * u * u; a = 14 * max(0, p - .6) * 2.5 + 130 * u; hit = (1500 - 1096) / 1150; hit = hit ** .5
         if u < hit + .12: at(c, s.h, X, Y, .74, 570, 390, a)
         cam(c, s.dk, 1, 0, 0, 1); [at(c, s.w[int(t * 6 + i) % 2 if t < T else 0], 20 + i * 88 + (190 * p), 1098, .56, 280, 740) for i in range(3)]
-        if u > hit: v = u - hit; [plume(c, 760 + j * 90, 1520, 1.3 - abs(j) * .3, v - abs(j) * .05, seed=j + 5) for j in (-2, 2, -1, 1, 0)]; [c.drawCircle(760 + math.cos(b) * v * 620, 1480 + math.sin(b) * v * 700 + 900 * v * v, 11 * max(0, 1 - v), fill('#f4fbff')) for b in np.linspace(-3, -.1, 22)]
+        if u > hit: v = u - hit; foam(c, 770, 1520, v); [c.drawCircle(760 + math.cos(b) * v * 620, 1480 + math.sin(b) * v * 700 + 900 * v * v, 11 * max(0, 1 - v), fill('#f4fbff')) for b in np.linspace(-3, -.1, 22)]
         s.sea.draw(c, t, 1, z)
 class F1:  # Americans only
     def __init__(s): s.sky = sky([(0, '#141c30'), (1920, '#0a0c18')], glow=(540, 860, 560, '#5a6a8a', .7)); s.b = drawn(lambda c: (rect(c, 170, 540, 910, 1300, '#f0e8d0'), rect(c, 870, 540, 910, 1300, '#c8bc9c'), rect(c, 170, 540, 910, 620, '#26324a'), text(c, 'FROM: THE WHITE HOUSE', 540, 600, 60, '#f0e8d0', maxw=660), text(c, 'APRIL 30, 1975 · 03:45', 230, 720, 54, '#5a5040', align='l', maxw=600), [rect(c, 230, 770 + i * 44, 830 - (i * 71) % 180, 780 + i * 44, '#b8ac90') for i in range(4)]), rim=(-4, 5, '#ffffff'))
-    def draw(s, c, t, d): z = 1.02 + .08 * t / d; T = d * .42; h = shake(t, [T], 18, .25); c.save(); c.translate(h, 0); cam(c, s.sky, .1); cam(c, s.b, 1, 0, 0, z); k = snap(t, T, .1); k and (c.save() or c.translate(540, 1090) or c.rotate(-6) or c.scale(2 - k, 2 - k) or (rect(c, -330, -90, 330, 110, '#c4241c'), text(c, 'AMERICANS ONLY', 0, 54, 130, '#fff6e4', maxw=610)) and c.restore()); c.restore()
+    def draw(s, c, t, d): z = 1.02 + .08 * t / d; T = d * .42; h = shake(t, [T], 18, .25); c.save(); c.translate(h, 0); cam(c, s.sky, .1); cam(c, s.b, 1, 0, 0, z); k = snap(t, T, .1); k and (c.save(), c.translate(540, 1090), c.rotate(-6), c.scale(2 - k, 2 - k), rect(c, -330, -90, 330, 110, '#c4241c'), text(c, 'AMERICANS ONLY', 0, 54, 130, '#fff6e4', maxw=610), c.restore()); c.restore()
 class F2:  # waiting in rows, with suitcases
     def __init__(s):
         s.sky = sky([(0, '#0c1224'), (900, '#26304e'), (1500, '#4a4a64')]); s.e = drawn(lambda c: (embassy(c, A='#6a6a80', B='#50506a', L='#9a9ab0', D='#1c1e30'),), rim=(0, 4, '#c8d4f0')); r = rng(4); CS = ('#8a4a34', '#5a4030', '#3a5a6a')
