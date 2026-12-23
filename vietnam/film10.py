@@ -51,12 +51,32 @@ def fern(c, x, y, ang, ln, h, n=9, droop=.35):
     for i in range(1, n + 1):
         k = i / n; px, py = x + math.cos(ang) * ln * k, y + math.sin(ang) * ln * k + droop * ln * k * k; a = ang + droop * k * 1.6; s = ln * .3 * (1 - k * .75)
         for sg in (-1, 1): blade(c, px, py, a + sg * .95, s, s * .16, h, .12)
-def clump(c, x, y, r, seed, cols, n=9):  # canopy: overlapping cut discs in three tones, light on top
-    g = rng(seed); P_ = [(x + g.uniform(-1, 1) * r, y + g.uniform(-.5, .5) * r, r * g.uniform(.35, .6)) for _ in range(n)]
+def tuft(c, x, y, q, g, h, k=1.):  # one mass of foliage: a cut shape whose edge is made of leaves
+    n = max(9, min(26, int(q * .32))); p = skia.Path(); a0 = g.uniform(0, 6.28)
+    for i in range(n):
+        a, b = a0 + i * 2 * math.pi / n, a0 + (i + 1) * 2 * math.pi / n; m = (a + b) / 2 + g.uniform(-.05, .12); R = q * g.uniform(1.0, 1.2); r_ = q * .86; P0 = (x + math.cos(a) * r_, y + math.sin(a) * r_ * .86); P1 = (x + math.cos(b) * r_, y + math.sin(b) * r_ * .86); T = (x + math.cos(m) * R, y + math.sin(m) * R * .86 + q * .05)
+        if i == 0: p.moveTo(*P0)
+        p.quadTo(x + math.cos(a + .02) * R * 1.0, y + math.sin(a + .02) * R * .9, *T); p.quadTo(x + math.cos(b) * R * .98, y + math.sin(b) * R * .84, *P1)
+    p.close(); c.drawPath(p, fill(h))
+def clump(c, x, y, r, seed, cols, n=9):  # canopy: overlapping leaf masses in three tones, light on top, loose leaves on the edge
+    g = rng(seed); P_ = [(x + g.uniform(-1, 1) * r, y + g.uniform(-.5, .5) * r, r * g.uniform(.34, .58)) for _ in range(n)]
     for k, h in enumerate(cols):
-        for px, py, q in P_: c.drawCircle(px - k * q * .16, py - k * q * .3, q * (1 - k * .24), fill(h))
+        for px, py, q in P_: tuft(c, px - k * q * .16, py - k * q * .3, q * (1 - k * .26), g, h)
+        if r > 40:
+            for px, py, q in P_:
+                for _ in range(7):
+                    a = g.uniform(0, 6.28); R = q * (1 - k * .26) * g.uniform(.7, 1.25); u, v = px - k * q * .16 + math.cos(a) * R, py - k * q * .3 + math.sin(a) * R * .86; z = min(20, q * g.uniform(.07, .13)); b = g.uniform(-.6, 1.4); ca, sa = math.cos(b), math.sin(b); shape(c, [(u - ca * z, v - sa * z), (u - sa * z * .6, v + ca * z * .6, u + ca * z, v + sa * z), (u + sa * z * .6, v - ca * z * .6, u - ca * z, v - sa * z)], h)
+def bark(c, x0, x1, y0, y1, h, seed, n=10, lean=0):  # long cut strokes that follow the trunk
+    g = rng(seed)
+    for _ in range(n): x = g.uniform(x0, x1); y = g.uniform(y0, y1); ln = g.uniform(.08, .24) * (y1 - y0); w = (x1 - x0) * g.uniform(.03, .075); shape(c, [(x, y), (x + w, y + ln * .4), (x + w * .3 + lean, y + ln), (x - w * .5, y + ln * .5)], h, .55)
 def tree(c, x, y, h, trunk, cols, seed):
-    w = h * .035; shape(c, [(x - w * 2.4, y), (x - w, y - h * .16, x - w * .7, y - h * .75), (x + w * .7, y - h * .75), (x + w, y - h * .16, x + w * 2.6, y)], trunk); limb(c, [(x, y - h * .55), (x + h * .14, y - h * .78)], w * 1.1, w * .5, trunk); limb(c, [(x, y - h * .5), (x - h * .13, y - h * .74)], w * 1.1, w * .5, trunk); clump(c, x, y - h * .84, h * .24, seed, cols)
+    w = h * .035; shape(c, [(x - w * 3.4, y + 6), (x - w * 1.4, y - h * .05), (x - w, y - h * .16, x - w * .7, y - h * .75), (x + w * .7, y - h * .75), (x + w, y - h * .16, x + w * 1.4, y - h * .05), (x + w * 3.6, y + 8), (x + w * 1.2, y - h * .01), (x + w * .2, y + 10), (x - w, y - h * .01)], trunk)
+    for sx, ya, yb, dx in ((1, .52, .8, .15), (-1, .47, .76, .15), (1, .64, .9, .07), (-1, .6, .9, .08)): limb(c, [(x, y - h * ya), (x + sx * h * dx * .6, y - h * (ya + yb) / 2 - h * .02), (x + sx * h * dx, y - h * yb)], w * 1.0, w * .35, trunk)
+    bark(c, x - w * .8, x + w * .5, y - h * .72, y, cols[1], seed, 12); clump(c, x, y - h * .84, h * .24, seed, cols)
+    g = rng(seed + 3)
+    for _ in range(3): vx = x + g.uniform(-.2, .2) * h; vy = y - h * g.uniform(.66, .76); ln = h * g.uniform(.1, .22); [shape(c, [(vx + 5 * math.sin(q * 2.2), vy + q * ln / 7), (vx + 5 * math.sin(q * 2.2) + (9 if q % 2 else -9) * h / 800, vy + (q + .5) * ln / 7), (vx + 5 * math.sin(q * 2.2 + 1), vy + (q + 1) * ln / 7)], cols[0]) for q in range(7)]; line(c, vx, vy, vx, vy + ln, 1.8, cols[0])
+def side(c, x0, x1, light, dark, a=.5, b=.5):  # one soft light across everything already on this layer (inside its cut edge)
+    p = skia.Paint(Dither=True, BlendMode=skia.BlendMode.kSrcATop); p.setShader(skia.GradientShader.MakeLinear([(x0, 0), (x1, 120)], [col(light, a), col(light, 0), col(dark, 0), col(dark, b)], [0, .42, .55, 1])); c.drawPaint(p)
 # ---------- characters ----------
 def ik(a, b, l1, l2, s):  # two-bone joint
     dx, dy = b[0] - a[0], b[1] - a[1]; d = min(math.hypot(dx, dy), l1 + l2 - 1); d = max(d, 1); q = math.acos(cl((l1 * l1 + d * d - l2 * l2) / (2 * l1 * d), -1, 1)); an = math.atan2(dy, dx) + s * q; return a[0] + math.cos(an) * l1, a[1] + math.sin(an) * l1
@@ -96,6 +116,8 @@ def person(c, J, K, mouth='line', blink=0):  # full figure, side view, from join
     if K.get('pack'): a = K['pack']; shape(c, [at(.98, -36), at(.95, -98), at(.4, -104), at(.34, -36)], a); shape(c, [at(.98, -36), at(.95, -98), at(.8, -100), at(.8, -36)], mix(a, '#ffffff', .15)); shape(c, [at(1.06, -28), at(1.08, -92), at(.98, -96), at(.97, -28)], mix(a, '#000000', .25))
     leg(J['nk'], J['na'], J.get('nf', 0), pt)
     shape(c, [at(-.08, -36), at(.3, -38), at(.72, -50), at(.98, -34), at(1.02, 20), at(.8, 48), at(.35, 38), at(-.1, 40)], sh); shape(c, [at(1.02, 20), at(.8, 48), at(.35, 38), at(-.1, 40), at(-.1, 12), at(.5, 10), at(.95, 2)], sd)
+    fd = mix(sd, '#000000', .2); shape(c, [at(.5, -46), at(.42, -14), at(.38, -42)], fd, .7); shape(c, [at(.3, 34), at(.22, 0), at(.17, 36)], fd, .6); shape(c, [at(.62, 14), at(.62, 40), at(.46, 36), at(.46, 12)], mix(sh, '#000000', .12)); line(c, *at(.62, 12), *at(.62, 41), 3, mix(sh, '#ffffff', .14)); shape(c, [at(1.05, -20), at(1.06, 24), at(.95, 34), at(.97, -30)], mix(sh, '#ffffff', .12))
+    for a_, b_ in ((J['nk'], J['na']),): line(c, a_[0] + 8, a_[1] - 14, a_[0] - 18, a_[1] - 2, 2.6, pd); line(c, a_[0] + 10, a_[1] + 4, a_[0] - 14, a_[1] + 12, 2.2, pd); line(c, lerp(a_[0], b_[0], .82) - 15, lerp(a_[1], b_[1], .82), lerp(a_[0], b_[0], .82) + 15, lerp(a_[1], b_[1], .82) + 2, 3, pd)
     if K.get('belt'): shape(c, [at(.06, -39), at(.06, 41), at(.14, 41), at(.14, -39)], K['belt'])
     if K.get('strap'): shape(c, [at(.96, -20), at(.96, -6), at(.2, 34), at(.14, 26)], K['strap'])
     c.save(); c.translate(nk[0] + ux * 4, nk[1] + uy * 4); head_side(c, K, J.get('ha', 0), mouth, blink); c.restore()
@@ -122,18 +144,31 @@ def portrait(c, K, gaze=(0, 0), blink=0, mouth=0., turn=0., brow=0., kind='line'
     sk = K['skin']; d = mix(sk, '#2a1010', .42); hr = K.get('hair', '#17120f'); j = K.get('jaw', 1.); f = turn * 30; ch = K.get('chin', 165)
     if K.get('hairback'): shape(c, K['hairback'], hr)
     for s in (-1, 1):
-        if s * turn < .5: shape(c, [(s * 108 - f * .4, -44), (s * 138 - f * .4, -54), (s * 134 - f * .4, 14), (s * 108 - f * .4, 34)], mix(sk, d, .28)); line(c, s * 128 - f * .4, -38, s * 118 - f * .4, 6, 2.4, d)
+        if s * turn < .5: shape(c, [(s * 108 - f * .4, -44), (s * 138 - f * .4, -54), (s * 134 - f * .4, 14), (s * 108 - f * .4, 34)], mix(sk, d, .28)); line(c, s * 128 - f * .4, -38, s * 118 - f * .4, 6, 2.4, d); shape(c, [(s * 118 - f * .4, -30), (s * 128 - f * .4, -34), (s * 124 - f * .4, -8), (s * 114 - f * .4, 2)], mix(sk, d, .6))
     shape(c, [(-112, -172), (112, -172), (114 - max(0, -f) * .2, 16), (94 * j + f * .2, 104), (48 * j + f * .5, ch), (-48 * j + f * .5, ch), (-94 * j + f * .2, 104), (-114, 16)], sk)
+    if K.get('burn', 1): [shape(c, [(s * 113, -172), (s * 94, -172), (s * 98, -92), (s * 101, -34), (s * 113, -40)], hr, .92) for s in (-1, 1)]
     for s in (-1, 1):
         q = 1 - .16 * max(0, s * turn); ex = s * 53 * q + f; eye(c, ex, -28, .98 * q, K, gaze, blink, s < 0); c.save(); c.translate(ex, -58 + blink * 4); c.scale(s * q, 1); c.rotate(-brow * 14); c.scale(1, K.get('browh', 1)); shape(c, [(-36, -9), (34, -14), (40, -2), (36, 6), (-35, 9)], K.get('browc', hr)); c.restore()
-    nx = 3 + f * 1.35; line(c, nx - 2, -20, nx + 13 + turn * 6, 40, 3.4, d); line(c, nx + 13 + turn * 6, 40, nx - 12, 47, 3.4, d); my = 96; w = 34
+    nx = 3 + f * 1.35; line(c, nx - 2, -20, nx + 13 + turn * 6, 40, 3.4, d); line(c, nx + 13 + turn * 6, 40, nx - 12, 47, 3.4, d); line(c, nx - 24, 40, nx - 19, 48, 2.2, d, .7); [line(c, f + s * 88, 34, f + s * 66, 74, 2, d, .38) for s in (-1, 1)]; my = 96; w = 34
     if kind == 'grit': shape(c, [(f - 40, my - 14), (f + 40, my - 16), (f + 36, my + 14), (f - 36, my + 14)], '#3a1614'); shape(c, [(f - 36, my - 10), (f + 36, my - 12), (f + 33, my + 10), (f - 33, my + 10)], '#f1e6d2'); [line(c, f - 26 + i * 13, my - 11, f - 26 + i * 13, my + 10, 1.6, d) for i in range(5)]; line(c, f - 33, my, f + 33, my - 1, 2, d)
     elif mouth > .08: shape(c, [(f - w, my - 4), (f, my - 10, f + w, my - 5), (f + w * .8, my + 10 + 24 * mouth, f, my + 14 + 30 * mouth), (f - w * .8, my + 10 + 24 * mouth, f - w, my - 4)], '#3a1513'); shape(c, [(f - w * .8, my - 5), (f + w * .8, my - 6), (f + w * .7, my + 3), (f - w * .7, my + 3)], '#f1e6d2')
     elif K.get('lips'): shape(c, [(f - 32, my), (f - 9, my - 11), (f, my - 7), (f + 9, my - 11), (f + 32, my - 1), (f, my + 26, f - 32, my)], K['lips']); line(c, f - 31, my, f + 31, my - 1, 2.6, mix(K['lips'], '#2a1010', .5))
     else: line(c, f - w, my + K.get('smirk', 0), f + w, my - 3 - K.get('smirk', 0), 4, d); line(c, f - 14, my + 17, f + 14, my + 16, 2.4, d, .7)
     for g in K.get('face', ()): g(c, f)
-def bust(c, h, d, collar, sk, y=165, w=430):  # neck and shoulders under a portrait
-    shape(c, [(-86, y - 90), (86, y - 90), (112, y + 90), (0, y + 250), (-112, y + 90)], sk); shape(c, [(-88, y - 60), (88, y - 60), (92, y + 4), (30, y + 40), (-40, y + 40), (-92, y + 4)], mix(sk, '#2a1010', .45)); shape(c, [(-w, y + 900), (-w + 20, y + 330, -w * .72, y + 150), (-100, y + 60), (0, y + 210), (100, y + 60), (w * .72, y + 150), (w - 20, y + 330, w, y + 900)], h); shape(c, [(100, y + 60), (w * .72, y + 150), (w - 20, y + 330, w, y + 900), (w * .4, y + 900), (w * .36, y + 330, 100, y + 60)], d); shape(c, [(-104, y + 50), (-128, y + 96), (-24, y + 260), (0, y + 210)], collar); shape(c, [(104, y + 50), (128, y + 96), (24, y + 260), (0, y + 210)], mix(collar, d, .4))
+def bust(c, h, d, collar, sk, y=165, w=430, det=()):  # neck and shoulders under a portrait
+    shape(c, [(-86, y - 90), (86, y - 90), (112, y + 90), (0, y + 250), (-112, y + 90)], sk); shape(c, [(-88, y - 60), (88, y - 60), (92, y + 4), (30, y + 40), (-40, y + 40), (-92, y + 4)], mix(sk, '#2a1010', .45)); shape(c, [(-w, y + 1400), (-w + 20, y + 330, -w * .72, y + 150), (-100, y + 60), (0, y + 210), (100, y + 60), (w * .72, y + 150), (w - 20, y + 330, w, y + 1400)], h); shape(c, [(100, y + 60), (w * .72, y + 150), (w - 20, y + 330, w, y + 1400), (w * .4, y + 1400), (w * .36, y + 330, 100, y + 60)], d); shape(c, [(-104, y + 50), (-128, y + 96), (-24, y + 260), (0, y + 210)], collar); shape(c, [(104, y + 50), (128, y + 96), (24, y + 260), (0, y + 210)], mix(collar, d, .4))
+    f1, f2 = mix(d, '#000000', .22), mix(h, '#ffffff', .1)
+    for q, (a0, a1, a2) in enumerate((((-w * .62, y + 190), (-w * .5, y + 300), (-w * .56, y + 430)), ((-w * .3, y + 250), (-w * .22, y + 330), (-w * .3, y + 450)), ((w * .5, y + 180), (w * .6, y + 290), (w * .52, y + 440)))): shape(c, [a0, (a1[0] + 9, a1[1], *a2), (a1[0] - 7, a1[1], *a0)], f1, .7)  # folds
+    for sx in (-1, 1): line(c, sx * w * .76, y + 175, sx * w * .7, y + 520, 2.6, f1, .8); line(c, sx * w * .76 - 7, y + 178, sx * w * .7 - 7, y + 520, 1.3, f2, .55)  # sleeve seams
+    line(c, 2, y + 214, 6, y + 1400, 2.6, f1); line(c, -22, y + 236, -18, y + 1400, 1.3, f1, .7)
+    if 'btn' in det: [(c.drawCircle(-8, y + 262 + i * 84, 8, fill(f1)), c.drawCircle(-9, y + 260 + i * 84, 6, fill(mix(h, '#d8c9a0', .4)))) for i in range(6)]
+    if 'pock' in det:
+        for sx in (-1, 1):
+            X = sx * w * .4; a_ = d if sx > 0 else h; shape(c, [(X - 62, y + 290), (X + 62, y + 286), (X + 60, y + 440), (X - 58, y + 444)], mix(a_, '#000000', .1)); shape(c, [(X - 66, y + 282), (X + 66, y + 278), (X + 62, y + 322), (X, y + 344), (X - 62, y + 326)], mix(a_, '#ffffff', .07)); [line(c, X - 56, y + 432, X + 54, y + 429, 1.5, f1), c.drawCircle(X, y + 326, 6, fill(f1))]
+    if 'ep' in det:
+        for sx in (-1, 1): shape(c, [(sx * 128, y + 62), (sx * w * .7, y + 134), (sx * w * .72, y + 162), (sx * w * .66, y + 166), (sx * 116, y + 94)], mix(h if sx < 0 else d, '#ffffff', .12)); c.drawCircle(sx * 146, y + 90, 6, fill(f1))
+    if 'web' in det:
+        for sx in (-1, 1): z = mix('#6b6240', d, .35 if sx > 0 else .1); shape(c, [(sx * 188, y + 104), (sx * 226, y + 118), (sx * 206, y + 1400), (sx * 164, y + 1400)], z); line(c, sx * 194, y + 112, sx * 171, y + 1400, 1.6, mix(z, '#000000', .35)); line(c, sx * 218, y + 120, sx * 199, y + 1400, 1.6, mix(z, '#000000', .35)); shape(c, [(sx * 172, y + 330), (sx * 222, y + 334), (sx * 220, y + 368), (sx * 170, y + 364)], '#8d8a72'); shape(c, [(sx * 180, y + 340), (sx * 213, y + 343), (sx * 212, y + 358), (sx * 179, y + 355)], z)
 def steel_front(c, h, d, net=True):
     shape(c, [(-118, -190), (118, -190), (113, -92), (0, -70), (-113, -92)], '#1a0d10', .42); shape(c, [(-164, -128), (-176, -372, 0, -384), (176, -372, 164, -128), (0, -76, -164, -128)], h); shape(c, [(10, -384), (176, -372, 164, -128), (120, -110, 70, -102), (110, -300, 10, -384)], d); shape(c, [(-182, -138), (0, -84, 182, -138), (188, -116), (0, -56, -188, -116)], mix(d, '#000000', .25))
     if net:
@@ -182,9 +217,9 @@ def cloth(c, x, y, w, h, t, cols, star=None, amp=.1, vertical=True, seg=54):  # 
         P_ = []
         for i in range(10): R = .31 * (1 if i % 2 == 0 else .4); a = i * math.pi / 5; u = .5 + R * math.sin(a) * h / w; P_.append((X(u), y + h * (.5 - R * math.cos(a)) + f(u)))
         shape(c, P_, star)
-_V = None
+_V = None; _x = np.linspace(0, 1, 256); _LUT = np.clip((_x * .8 + (_x * _x * (3 - 2 * _x)) * .2) * 255 + .5, 0, 255).astype(np.uint8)
 def finish(s, bloom=.2, th=196, vig=.34):  # skia surface -> bgra array with bloom and a soft vignette
     global _V
     a = s.makeImageSnapshot().toarray(colorType=skia.kBGRA_8888_ColorType)[..., :3]; sm = cv2.resize(a, (W // 4, H // 4), interpolation=cv2.INTER_AREA); hi = cv2.subtract(sm, (th, th, th, 0)); hi = cv2.addWeighted(cv2.GaussianBlur(hi, (0, 0), 7), 1.1, cv2.GaussianBlur(hi, (0, 0), 28), 1.5, 0); a = cv2.addWeighted(np.ascontiguousarray(a), 1, cv2.resize(hi, (W, H), interpolation=cv2.INTER_LINEAR), bloom * 1.6, 0)
     if _V is None: y, x = np.mgrid[0:H, 0:W].astype(np.float32); q = np.clip(np.hypot((x - 540) / 900, (y - 900) / 1350) - .45, 0, 1); _V = cv2.merge([(255 * (1 - vig * q)).astype(np.uint8)] * 3)
-    a = cv2.multiply(a, _V, scale=1 / 255); return np.dstack([a, np.full(a.shape[:2], 255, np.uint8)])
+    a = cv2.multiply(a, _V, scale=1 / 255); a = cv2.LUT(a, _LUT); g_ = cv2.cvtColor(cv2.cvtColor(a, cv2.COLOR_BGR2GRAY), cv2.COLOR_GRAY2BGR); a = cv2.addWeighted(a, 1.1, g_, -.1, 0); return np.dstack([a, np.full(a.shape[:2], 255, np.uint8)])

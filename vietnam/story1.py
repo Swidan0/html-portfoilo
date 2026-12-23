@@ -12,5 +12,5 @@ LINES = [
 ]
 END = "Follow Chalk and Chaos, so you don't miss the next part."
 NAME = 'vietnam-part1'; PART = 'VIETNAM · PART 1'; NEXT = ("PART 2", "THE ATTACK THAT WASN'T")
-COVER = (14, .3, ['11,000 MEN.', '56 DAYS.'], 'HOW THE VIETNAM WAR BEGAN')
-CUES = {1: [('wind', 0, 0)], 4: [('wind', 0, 0)], 5: [('night', 0, 0)], 6: [('boom', x, .6) for x in (.55, 1.65, 2.75, 3.6, 3.85, 4.1, 4.35, 4.8, 5.2, 5.7, 6.2)], 7: [('rain', 0, .66)], 8: [('stamp', 4.7, .9)], 9: [('sea', 0, 0)]}
+COVER = (18, .3, ['11,000 MEN.', '56 DAYS.'], 'HOW THE VIETNAM WAR BEGAN')
+SCORE = [('myst', 0), ('colony', 0), ('rise', 0), ('fort', 0), ('haul', 1.0), ('storm', .55), ('siege', 0), ('line', 0), ('watch', 0), ('end', 0)]  # (mood, seconds of silence first) per line

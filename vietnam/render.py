@@ -9,44 +9,55 @@ T0, x = [], 0.
 for d in D: T0.append(x); x += d + GAP + LEAD
 D[-1] += .7; TOTAL = x + .7; SD = [b - a for a, b in zip(T0, T0[1:] + [TOTAL])]; NF = int(TOTAL * FPS)
 TXT = [l[0] for l in st.LINES] + [st.END]
-def chunks(s):
-    for a, b in (('nineteen fifty four', '1954'), ('nineteen forty five', '1945'), ('Fifty six', '56'), ('eleven thousand', '11,000'), ('March thirteenth', 'March 13'), ('May seventh', 'May 7')) + getattr(st, 'NUM', ()): s = s.replace(a, b)
-    out, cur = [], []
-    for w in s.split():
-        cur.append(w)
-        if len(' '.join(cur)) > 19 or re.search(r'[.,?!]$', w) and len(' '.join(cur)) > 8: out.append(' '.join(cur)); cur = []
-    if cur: out.append(' '.join(cur)) if len(' '.join(cur)) > 6 or not out else out.__setitem__(-1, out[-1] + ' ' + ' '.join(cur))
+import json
+WD = json.load(open(f'vo/e{n}_words.json'))  # exact spoken time of every word (words.py)
+NUMS = (('nineteen fifty four', '1954'), ('nineteen forty five', '1945'), ('Fifty six', '56'), ('eleven thousand', '11,000'), ('March thirteenth', 'March 13'), ('May seventh', 'May 7')) + getattr(st, 'NUM', ())
+def tm(i, k):  # when is character k of line i spoken
+    return next((w[2] for w in WD[i] if w[1] > k), D[i])
+def units(i):  # (shown word, start) with numbers merged
+    s = TXT[i]; out = []; p = 0; mk = []
+    for a, b in NUMS:
+        if a in s: k = s.index(a); mk.append((k, k + len(a), b))
+    for m_ in re.finditer(r'\S+', s):
+        a, b = m_.span(); h = next((q for q in mk if q[0] <= a < q[1]), None)
+        if h is None: out.append([s[a:b], tm(i, a)])
+        elif a == h[0]: out += [[w, tm(i, a)] for w in h[2].split()]
+        if h and b > h[1]: out[-1][0] += s[h[1]:b]
+        elif h and b == h[1]: pass
     return out
-SUB = []
-for s, t0, d in zip(TXT, T0, D):
-    cs = chunks(s); w = [len(c) + 5 * bool(re.search(r'[.?!]$', c)) + 2 * c.endswith(',') + 2 for c in cs]; t = t0 + LEAD
-    for c, k in zip(cs, w): e = t + d * k / sum(w); SUB.append((t, e, c)); t = e
+SUB = []  # (start, end, [(word, start)])
+for i, t0 in enumerate(T0):
+    U = units(i); cur = []; gr = []
+    for w in U:
+        cur.append(w); L_ = len(' '.join(q[0] for q in cur))
+        if L_ > 19 or re.search(r'[.,?!]$', w[0]) and L_ > 8: gr.append(cur); cur = []
+    if cur: gr.append(cur) if sum(len(q[0]) for q in cur) > 6 or not gr else gr[-1].extend(cur)
+    for a, b in zip(gr, gr[1:] + [None]): SUB.append((t0 + LEAD + a[0][1] - .03, t0 + LEAD + (b[0][1] - .03 if b else D[i] + .1), [(w, t0 + LEAD + q) for w, q in a]))
 LOGO = None
 def brand(c):
     global LOGO
     LOGO = LOGO or skia.Image.open('../fight-night/art/logo.png'); c.drawImageRect(LOGO, skia.Rect.MakeXYWH(48, 118, 92, 92), skia.SamplingOptions(skia.CubicResampler.Mitchell()))
     for dx, a in ((3, '#000000'), (0, '#fff4d6')): text(c, 'CHALK & CHAOS', 158 + dx, 160 + dx, 42, a, align='l', a=.35 if dx else 1, track=2); text(c, st.PART, 158 + dx, 202 + dx, 28, a, align='l', a=.35 if dx else .85, track=3)
-def at(line, phrase):  # second (from the start of the line) at which a phrase is spoken
-    s = TXT[line]; k = s.index(phrase); w = lambda q: len(q) + 5 * len(re.findall(r'[.?!]', q)) + 2 * q.count(','); return LEAD + D[line] * w(s[:k]) / w(s)
+def at(line, phrase): return LEAD + tm(line, TXT[line].index(phrase))  # second (from the start of the line) at which a phrase is spoken
 SH = []  # (start, end, class, line)
 for ln, ph, cls in mo.SHOTS: SH.append([T0[ln - 1] + (at(ln - 1, ph) - .08 if ph and ph != 'x' else 0), 0, cls, ln - 1])
 for a, b in zip(SH, SH[1:] + [[T0[len(st.LINES)]]]): a[1] = b[0]
-def cap(c, s, k):  # words light up as they are spoken
-    s = s.upper(); size = 70; f = skia.Font(tf('Anton-Regular'), size)
-    while f.measureText(s) > 830: size -= 2; f.setSize(size)
-    tw = f.measureText(s); w = tw / 2 + 34; x = 500; shape(c, [(x - w, 1462), (x + w + 7, 1453), (x + w, 1566), (x - w - 7, 1574)], '#0d0b14', .86); shape(c, [(x - w - 7, 1574), (x - w, 1462), (x - w + 9, 1461), (x - w + 2, 1573)], '#ffcf5a')
-    q = x - tw / 2; n_ = 0
-    for wd in s.split(' '): on = n_ <= k * len(s) < n_ + len(wd) + 1; c.drawString(wd, q, 1540 - 3 * on, f, fill('#ffcf5a' if on else '#fff4d6')); q += f.measureText(wd + ' '); n_ += len(wd) + 1
+def cap(c, ws, t):  # words pop and light up exactly as they are spoken
+    s = ' '.join(w for w, _ in ws).upper(); size = 74; f = skia.Font(tf('Anton-Regular'), size)
+    while f.measureText(s) > 840: size -= 2; f.setSize(size)
+    tw = f.measureText(s) + 9 * (len(ws) - 1); w = tw / 2 + 34; x = 500; shape(c, [(x - w, 1462), (x + w + 7, 1453), (x + w, 1566), (x - w - 7, 1574)], '#0d0b14', .86); shape(c, [(x - w - 7, 1574), (x - w, 1462), (x - w + 9, 1461), (x - w + 2, 1573)], '#ffcf5a'); q = x - tw / 2; k = max([i for i, (_, a) in enumerate(ws) if t >= a - .02] or [0])
+    for i, (wd, a) in enumerate(ws): wd = wd.upper(); m_ = f.measureText(wd); e = max(0, 1 - (t - a) / .14) if i == k else 0; c.save(); c.translate(q + m_ / 2, 1541); c.scale(1 + .13 * e, 1 + .13 * e); c.drawString(wd, -m_ / 2, 0, f, fill('#ffcf5a' if i == k else '#fff4d6' if i < k else '#b9b0a4')); c.restore(); q += f.measureText(wd + ' ') + 9
 CACHE = {}
 def scene(i):
     if i not in CACHE: CACHE.clear(); CACHE[i] = SH[i][2](); p = getattr(mo, 'CUTS', {}).get(SH[i][2]); CACHE[i].cut = T0[SH[i][3]] + at(SH[i][3], p) - .08 - SH[i][0] if p else 0
     return CACHE[i]
+def hand(c, t): c.translate(540 + 4.5 * math.sin(t * 1.3) + 2.4 * math.sin(t * 2.9 + 1), 960 + 4.5 * math.sin(t * 1.1 + 2) + 2 * math.sin(t * 3.3)); c.rotate(.16 * math.sin(t * .9 + .5)); c.scale(1.018, 1.018); c.translate(-540, -960)  # the camera is held by a person
 def new(): return skia.Surface.MakeRasterN32Premul(W, H)
 def done(s): o = new(); o.getCanvas().drawImage(skia.Image.fromarray(finish(s), colorType=skia.kBGRA_8888_ColorType, alphaType=skia.kPremul_AlphaType, copy=True), 0, 0); return o
 def frame(t):
     i = max(k for k in range(len(T0)) if t >= T0[k] - 1e-6); q = t - T0[i]; s = new(); c = s.getCanvas()
     if i < len(st.LINES):
-        k = max(k for k in range(len(SH)) if t >= SH[k][0] - 1e-6); u = t - SH[k][0]; scene(k).draw(c, u, SH[k][1] - SH[k][0]); s = done(s); c = s.getCanvas(); h = st.LINES[i][1]
+        k = max(k for k in range(len(SH)) if t >= SH[k][0] - 1e-6); u = t - SH[k][0]; c.save(); hand(c, t); scene(k).draw(c, u, SH[k][1] - SH[k][0]); c.restore(); s = done(s); c = s.getCanvas(); h = st.LINES[i][1]
         if h and .3 < q < 3.0:
             k_ = 1 - snap(q, .3, .16) + snap(q, 2.8, .16); size = 100; f = skia.Font(tf('Anton-Regular'), size)
             while f.measureText(h) + 4 * len(h) > 900: size -= 2; f.setSize(size)
@@ -57,7 +68,7 @@ def frame(t):
         scene(len(SH) - 1).draw(c, 4 + q, 9); s = done(s); c = s.getCanvas(); c.drawColor(col('#0c0a1e', .74)); z = 430 * snap(q, .1); LG = skia.Image.open('../fight-night/art/logo.png'); c.drawImageRect(LG, skia.Rect.MakeXYWH(540 - z / 2, 640 - z / 2, z, z), skia.SamplingOptions(skia.CubicResampler.Mitchell()))
         k = 1 - snap(q, .35); text(c, 'CHALK & CHAOS', 540 + 1200 * k, 1010, 130, '#fff4d6', track=4); k = 1 - snap(q, .6); text(c, 'NEXT · ' + st.NEXT[0], 540 - 1200 * k, 1130, 56, '#f3b8a6', track=6); text(c, st.NEXT[1], 540 - 1200 * k, 1230, 84, '#ffcf5a', track=3)
     for a, b, x in SUB:
-        if a <= t < b: cap(c, x, (t - a) / (b - a))
+        if a <= t < b: cap(c, x, t)
     return s
 def cover():
     k, t, L, sub = st.COVER; sc = scene(k); sc.cover = 1; s = new(); sc.draw(s.getCanvas(), t, 3); sc.cover = 0; s = done(s); c = s.getCanvas()
@@ -76,8 +87,9 @@ if __name__ == '__main__':
     cuts = [0] + [int(np.ceil(q[0] * FPS)) + CF for q in SH[1:]] + [int(np.ceil(T0[len(st.LINES)] * FPS)) + CF, NF + CF]; jobs = []
     for a, b in zip(cuts, cuts[1:]): m = (a + b) // 2; jobs += [(a, m), (m, b)] if b - a > 110 else [(a, b)]
     jobs = [(k, a, b) for k, (a, b) in enumerate(jobs)]
+    if 'mix' in sys.argv: import sound; sys.modules['render'] = sys.modules['__main__']; sound.make(n, st, T0, SD, D, LEAD, TOTAL, CF / FPS, SH, mo); sys.exit()
     if 'mux' not in sys.argv:
       with Pool(4) as p: [print('seg', k, flush=True) for k in p.imap_unordered(work, sorted(jobs, key=lambda j: j[1] - j[2]), 1)]
-    open(f'/root/fn/list{n}.txt', 'w').write(''.join(f"file 'seg{n}_{k:02d}.mp4'\n" for k, _, _ in jobs)); import sound; sound.make(n, st, T0, SD, D, LEAD, TOTAL, CF / FPS, [q[0] for q in SH])
+    open(f'/root/fn/list{n}.txt', 'w').write(''.join(f"file 'seg{n}_{k:02d}.mp4'\n" for k, _, _ in jobs)); import sound; sys.modules['render'] = sys.modules['__main__']; sound.make(n, st, T0, SD, D, LEAD, TOTAL, CF / FPS, SH, mo)
     surf(cover).save(f'/root/fn/cover{n}.png'); subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', f'/root/fn/cover{n}.png', '-q:v', '2', f'out/{st.NAME}-cover.jpg'], check=True)
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', f'/root/fn/list{n}.txt', '-i', f'/root/fn/mix{n}.wav', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-shortest', '-movflags', '+faststart', f'out/{st.NAME}-tiktok.mp4'], check=True); print('DONE')
