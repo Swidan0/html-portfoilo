@@ -1,0 +1,31 @@
+from fxkit import *
+def cues(P, SH, T0, off, st, mo):
+    S = {n: d for n, t, d in SH}; T = S['E3'] * .42; F = S['F1'] * .42; hit = T + .59; n1 = S['B2'] * .55
+    run(P, SH, T0, off, dict(
+        A1=[('far_booms', None, 0, -9), ('siren', None, 0, -18), ('heli_away', None, 0, -13, 'l', -.4), ('fire', None, 0, -20)],
+        A2=[('tuning', .02, .9, -8), ('shortwave', None, 0, -14), ('hum', None, 0, -30, 0), ('tick', every(.1, .16, 9), .05, -15, 0, .4)],
+        A3=[('static', None, 0, -28), ('wind_soft', None, 0, -14), ('ring', [.1, .9, 1.7], 1.2, -19), ('switch', .05, .2, -11)],
+        B1=[('morse', None, 0, -11), ('heart_fast', None, 0, -9), ('impact', S['B1'] * .4, 1.2, -9)],
+        B2=[('gq', None, 0, -14), ('steps_run', None, 0, -7), ('impact', [.0, n1], 1.2, -6), ('sub', n1, .8, -7)],
+        C1=[('rocket', [0, .35, .8], .6, -8, 0, .5), ('boom_deb', [.12, .55, 1.0, 1.45], 1.5, -4, 'h0', .5), ('sub', [.12, .55, 1.0], .8, -7), ('siren', None, 0, -20)],
+        C2=[('heli_by', None, 0, -6, 'l', .2), ('heli_hover', None, 0, -12), ('wind', None, 0, -20)],
+        C3=[('heli_in', None, 0, -10), ('crowd_agit', None, 0, -14), ('impact', S['C3'] * .62, 1.5, -10)],
+        D1=[('crowd_mad', None, 0, -6), ('crowd_agit', None, 0, -10), ('metalcreak', [.4, 1.5], .9, -13), ('heli_hover', None, 0, -20)],
+        D2=[('crowd_agit', None, 0, -12), ('paper', [.05, .9], .7, -9), ('heart', None, 0, -14)],
+        D3=[('crash_gate', .05, .8, -9), ('metalcreak', None, 0, -11), ('crowd_mad', None, 0, -8), ('paper', [.2, .8], .5, -13)],
+        D4=[('baby', .1, 1.4, -9), ('crowd_agit', None, 0, -13), ('children', None, 0, -19), ('ring', .2, 2., -21)],
+        E1=[('heli_land', None, 0, -5), ('steps_run', .4, 2., -12), ('wind', None, 0, -13), ('bolt' if 0 else 'metaldoor', 1.1, .7, -15)],
+        E2=[('bigwave', None, 0, -11), ('shiphorn', .1, 2., -12), ('heli_by', None, 0, -13, 'l', .4), ('gulls', None, 0, -22)],
+        E3=[('metalcreak', .05, T, -5), ('gear', None, T, -14), ('whoosh', T, .6, -8), ('splash', hit, 1.6, -2, 'h0'), ('sub', hit, 1.2, -6), ('bigwave', None, 0, -14)],
+        F1=[('teletype', .0, F, -9), ('stamp', F, .5, -2), ('thud', F, .5, -5), ('sub', F, 1.4, -6)],
+        F2=[('crickets', None, 0, -16), ('murmur', None, 0, -13), ('heli_away', None, 0, -12, 'l', .4), ('baby', .6, 1., -20)],
+        F3=[('heli_away', None, 0, -16, 'l', .5), ('heart', None, 0, -11), ('breath', None, 0, -16), ('wind_soft', None, 0, -16)],
+        G1=[('wind', None, 0, -12), ('gear', [.2, 1.1], .7, -12), ('far_booms', None, 0, -16), ('tick', every(.05, S['G1'] * .6 / 11, 11), .05, -13, 0, 0)],
+        G2=[('heli_int', None, 0, -7), ('steps_run', None, 0, -8), ('gear', None, 0, -15), ('metaldoor', S['G2'] * .8, .7, -9)],
+        G3=[('heli_away', None, 0, -5, 'l', .2), ('wind_eerie', None, 0, -16), ('birds', S['G3'] * .5, S['G3'] * .5, -22)],
+        H1=[('tank', None, 0, -8), ('crash_gate', .5, 2., -2, 'h0'), ('impact', .5, 1.6, -5), ('sub', .5, 1.2, -5), ('metalcreak', .8, 1.2, -11)],
+        H2=[('flag', None, 0, -9), ('crowd_big', None, 0, -15), ('birds', None, 0, -19), ('tick', every(.05, .06, 26, 0), .04, -17, 0, .3)],
+        I1=[('drip', every(.3, .8, 4), .5, -17, 'h0', .5), ('wind_soft', None, 0, -15), ('churchbell' if 0 else 'gong', .1, 3., -16), ('crickets', None, 0, -22)],
+        I2=[('wind_soft', None, 0, -15), ('churchbell', .1, 2.8, -15), ('steps_hall', .1, .7, -18)],
+        I3=[('birds', None, 0, -11), ('kids', .5, 2.5, -13, 'l', .2), ('flag', None, 0, -18), ('leaves', None, 0, -19)],
+    ), [('crowd_agit', 'D1', 'D4', -22), ('heli_away', 'A1', 'B2', -26)], quiet=('A3', 'F3', 'G3', 'I1', 'I2'), riser=('C1', 'H1'))

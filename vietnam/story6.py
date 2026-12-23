@@ -13,3 +13,6 @@ LINES = [
 END = "That was Vietnam, in six parts. Follow Chalk and Chaos for the next story."
 NAME = 'vietnam-part6'; PART = 'VIETNAM · PART 6'; NEXT = ("THE END", "VIETNAM, IN 6 PARTS")
 TH = [[(0, 2, 69), (2, 1, 70), (3, 1, 69)], [(0, 1.5, 65), (1.5, 0.5, 67), (2, 2, 62)], [(0, 2, 72), (2, 1, 70), (3, 1, 69)], [(0, 1, 67), (1, 1, 64), (2, 2, 69)]]; KEY = -3
+COVER = (20, .45, ['THE LAST', 'HELICOPTER'], 'SAIGON · 1975')
+NUM = (('April twenty ninth, nineteen seventy five', 'April 29, 1975'), ('a hundred and five', '105'), ('seven thousand', '7,000'), ('eleven Marines', '11 Marines'), ('thirty years', '30 years'), ('fifty eight thousand', '58,000'))
+SCORE = [('radio', 0), ('chase', 0), ('chase', 1), ('gate', 0), ('hunt', 0), ('dread', 0), ('elegy', 0), ('gate', 1), ('hush', 0), ('end', 0)]

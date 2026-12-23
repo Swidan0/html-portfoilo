@@ -67,7 +67,7 @@ def frame(t):
         if t > .3 and u < .17 and SH[k][3] != SH[k - 1][3]: v = u / .17; x = -300 + 1900 * v; shape(c, [(x, -10), (x + 1500, -10), (x + 1240, 1930), (x - 260, 1930)], '#0d0b14'); shape(c, [(x - 60, -10), (x, -10), (x - 260, 1930), (x - 320, 1930)], '#ffcf5a')
     else:
         scene(len(SH) - 1).draw(c, 4 + q, 9); s = done(s); c = s.getCanvas(); c.drawColor(col('#0c0a1e', .74)); z = 430 * snap(q, .1); LG = skia.Image.open('../fight-night/art/logo.png'); c.drawImageRect(LG, skia.Rect.MakeXYWH(540 - z / 2, 640 - z / 2, z, z), skia.SamplingOptions(skia.CubicResampler.Mitchell()))
-        k = 1 - snap(q, .35); text(c, 'CHALK & CHAOS', 540 + 1200 * k, 1010, 130, '#fff4d6', track=4); k = 1 - snap(q, .6); text(c, 'NEXT · ' + st.NEXT[0], 540 - 1200 * k, 1130, 56, '#f3b8a6', track=6); text(c, st.NEXT[1], 540 - 1200 * k, 1230, 84, '#ffcf5a', track=3)
+        k = 1 - snap(q, .35); text(c, 'CHALK & CHAOS', 540 + 1200 * k, 1010, 130, '#fff4d6', track=4); k = 1 - snap(q, .6); text(c, ('' if st.NEXT[0] == 'THE END' else 'NEXT · ') + st.NEXT[0], 540 - 1200 * k, 1130, 56, '#f3b8a6', track=6); text(c, st.NEXT[1], 540 - 1200 * k, 1230, 84, '#ffcf5a', track=3)
     for a, b, x in SUB:
         if a <= t < b: cap(c, x, t)
     return s

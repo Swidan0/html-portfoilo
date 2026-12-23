@@ -23,7 +23,7 @@ def young(sk, h, coat, face, pos, **k): return Face(dict(skin=sk, hair=h, face=f
 class B1:  # waiting in front of the set
     def __init__(s):
         s.b = soft(lambda c: (gshape(c, [(-90, -90), (1170, -90), (1170, 2010), (-90, 2010)], '#22304a', '#0c1220'), rect(c, 60, 420, 330, 780, '#4a3a6a'), text(c, 'PEACE', 195, 640, 90, '#e8c84a'), rect(c, 760, 380, 1040, 700, '#5a2c34'), [rect(c, 780, 420 + i * 60, 1020, 440 + i * 60, '#8a4a4a') for i in range(4)]), 8)
-        s.F = young('#d6a582', '#7a5230', ('#5a7a4a', '#3f5a36', '#6c8e5a'), [mop('#7a5230')], (380, 1010), z=1.34, brow=.8); s.G = young('#8a5a3c', '#1a1210', ('#b8503c', '#8a382c', '#c8644c'), [afro('#1a1210')], (860, 1110), z=1.05, brow=.9)
+        s.F = young('#d6a582', '#7a5230', ('#5a7a4a', '#3f5a36', '#6c8e5a'), [mop('#7a5230')], (380, 1010), z=1.34, brow=-.7); s.G = young('#8a5a3c', '#1a1210', ('#b8503c', '#8a382c', '#c8644c'), [afro('#1a1210')], (860, 1110), z=1.05, brow=-.8)
     def draw(s, c, t, d): z = 1.02 + .08 * t / d; cam(c, s.b, .5, 0, 0, z); cam(c, s.G.im((-.4, .1), int(1.1 < t < 1.2), 0, -.25), .9, 0, 5 * math.sin(t * 2), z); cam(c, s.F.im((.3, .2), int(.6 < t < .7 or 2.2 < t < 2.3), .15, .1), 1, 0, 0, z); glow(c, 540, 1500, 900, '#a8d8ff', .2 + .06 * math.sin(t * 19) * math.sin(t * 7))
 class B2:  # September 14 goes on the board
     def __init__(s):
@@ -111,7 +111,7 @@ class E3:  # veterans against the war
     def __init__(s):
         s.sky = sky([(0, '#4a6a84'), (900, '#d8b490'), (1500, '#e8c8a0')], glow=(300, 760, 420, '#fff4dc', .8)); s.b = soft(lambda c: [front(c, x, 1560, 1.0, folk(i + 21), 'hold' if i % 2 else 'up', item=placard(WD[(i + 1) % 6], ang=4 - i * 3) if i % 2 else None, seed=i, mouth=i % 2) for i, x in enumerate((90, 330, 790, 1010))], 8)
         def medal(c): [shape(c, [(x - 22, 330), (x + 22, 330), (x + 18, 388), (x - 18, 388)], h) or c.drawCircle(x, 408, 21, fill('#e8b840')) or c.drawCircle(x, 408, 12, fill('#a8741c')) for x, h in ((104, '#7a3a8a'), (160, '#c43a36'))]; c.drawCircle(-140, 370, 40, fill('#f4f0e4')); c.drawPath(ringc(-140, 370, 34), skia.Paint(AntiAlias=True, Color=col('#1c1a24'), Style=skia.Paint.kStroke_Style, StrokeWidth=7)); [line(c, -140, 370, -140 + 33 * math.cos(a), 370 + 33 * math.sin(a), 7, '#1c1a24') for a in (-1.57, 1.57, .85, 2.29)]
-        s.F = Face(dict(skin='#c08a68', hair='#5a3a24', hb=longhair(0), chin=156, face=[curtain('#5a3a24'), lambda c, f: shape(c, [(-26, -268), (26, -268), (20, -226), (0, -214), (-20, -226)], '#5a3a24'), tash('#5a3a24', 64, 8), stubble('#5a3a24', 20), lambda c, f: line(c, f + 58, -10, f + 88, 34, 5, '#8a4a3a')]), ('#6a7450', '#4a5438', '#7c8660'), ('btn', 'pock', 'ep'), None, (560, 1000), 1.5, (-330, 330, '#fff4dc', '#24221c', .32, .46), ('#fff8ec', '#8e8a84'), (-7, 6, '#fff4dc'), post=medal, brow=.2)
+        s.F = Face(dict(skin='#c08a68', hair='#5a3a24', hb=longhair(0), chin=156, face=[curtain('#5a3a24'), lambda c, f: shape(c, [(-12, -250), (12, -250), (14, -226), (0, -210), (-14, -226)], '#5a3a24'), tash('#5a3a24', 64, 8), stubble('#5a3a24', 20), lambda c, f: line(c, f + 58, -10, f + 88, 34, 5, '#8a4a3a')]), ('#6a7450', '#4a5438', '#7c8660'), ('btn', 'pock', 'ep'), None, (560, 1000), 1.5, (-330, 330, '#fff4dc', '#24221c', .32, .46), ('#fff8ec', '#8e8a84'), (-7, 6, '#fff4dc'), post=medal, brow=-.35)
     def draw(s, c, t, d): z = 1.02 + .1 * t / d; cam(c, s.sky, .1); cam(c, s.b, .5, 0, 6 * math.sin(t * 7), z); cam(c, s.F.play(t, [(0, (-.5, .3), -.2), (.9, (0, 0), 0)], (.85, 2.3)), 1, 0, 0, z)
 class F1:  # May 4, a normal noon
     def __init__(s):
