@@ -35,9 +35,11 @@ def bed(kind, d, s):
     elif kind == 'night': x = np.sin(2 * np.pi * 4300 * t) * (np.sin(2 * np.pi * 27 * t) > 0) * (np.sin(2 * np.pi * 1.4 * t) > .1) * .16 + lp(w, 300) * .3
     else: x = bp(w, 160, 700) * (.6 + .4 * np.sin(2 * np.pi * t / 3.1))
     k = int(SR * .35); e = np.ones(n); e[:k] = np.linspace(0, 1, k); e[-k:] = np.linspace(1, 0, k); return x * e
-def make(n, st, T0, SD, D, LEAD, TOTAL, off):
+def make(n, st, T0, SD, D, LEAD, TOTAL, off, cuts=()):
     N = int((TOTAL + off) * SR); vo = np.zeros(N); fx = np.zeros(N)
     for i, t in enumerate(T0): add(vo, sf.read(f'vo/e{n}_{i + 1}.wav')[0], t + LEAD + off, 1.); add(fx, whoosh(i), t + off - .06 if i else 0, .5)
+    for q in cuts:
+        if min(abs(q - t) for t in T0) > .1: add(fx, whoosh(int(q * 10)), q + off - .1, .2)
     for k, cs in st.CUES.items():
         for kind, a, b in cs:
             t = T0[k - 1] + off
