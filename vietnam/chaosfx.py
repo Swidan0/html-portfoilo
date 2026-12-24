@@ -25,6 +25,8 @@ def run(P, mo, off, G=0., old=False):
     if LAST:
         import chaos; P('chalk', T + .5, .4, g(-10)); [P('chalk', T + chaos.SIX[0] + i * .13, .09, g(-10), rate=1 + .06 * i, pan=-.4 + .16 * i) for i in range(6)]
         P('fuse', T + tB, .75, g(-12), pan=.25, fo=.05); P('fizz', T + tB + .74, .7, g(-8), pan=.25); P('pop', T + tB + 1.1, .16, g(-12), rate=1.3, pan=.3); P('birds', T + tB + 1., max(.5, L - tB - 1.), g(-20), 'l', bed=True, fi=.5, fo=.5); return
+    import chaos
+    if chaos.SOFT[0]: P('fuse', T + tB, .75, g(-14), pan=.25, fo=.05); P('fizz', T + tB + .74, .6, g(-10), pan=.25); P('sub', boom, 1.5, g(-8)); P('impact', boom, 1.8, g(-15), fo=1.); return
     P('fuse', T + tB, max(.2, L - TAIL[0] - tB), g(-9), pan=.25, fo=.02); n = 0; u = T + tB + .3
     while u < boom - .1: P('tick', u, .05, g(-13 + n * .7), pan=.2); n += 1; u += max(.09, .34 - .035 * n)
     P('boom', boom - .02, 1.5, g(0), 'h0', fo=1.3); P('impact', boom, 1.6, g(-2), fo=1.2); P('sub', boom, 1.4, g(1), fo=.9); P('boom_deb', boom + .05, 1.4, g(-14), 'h0', .3, fo=1.2); P('ring', boom + .15, 1.5, g(-25)); P('pop', boom + .32, .16, g(-10), pan=.4, rate=.8)

@@ -77,7 +77,7 @@ for l, w, d_, f, *o in cu.CHALK: b_ = when(l, w) + (o[0] if o else 0); e_ = next
 TR = [(T0[i], cu.TRANS.get(i + 1, ch.KINDS[i % 4])) for i in range(1, len(st.LINES))] + [(T0[len(st.LINES)], 'chalk')]
 E_ = len(st.LINES); tA, tB = at(E_, 'Chalk'), at(E_, 'Chaos'); LAST = st.NEXT[0] == 'THE END'
 if CLR and not LAST: ch.TAIL[0] = SD[E_] - at(E_, 'Next') + .06
-ch.LASTWORD[0] = getattr(st, 'LASTWORD', 'VIETNAM'); ch.SIX[0] = (at(E_, 'six') if 'six' in TXT[E_] else 99.) if LAST else 0.; mo.ZO_ = [q[0] for q in ZO]; mo.DO_ = [(b, f.snd, d) for b, d, f in DO]; mo.TR_ = TR; mo.OUT_ = (T0[E_], SD[E_], tA, tB, LAST)
+ch.SOFT[0] = int(getattr(st, 'SOFT', 0)); ch.LASTWORD[0] = getattr(st, 'LASTWORD', 'VIETNAM'); ch.SIX[0] = (at(E_, 'six') if 'six' in TXT[E_] else 99.) if LAST else 0.; mo.ZO_ = [q[0] for q in ZO]; mo.DO_ = [(b, f.snd, d) for b, d, f in DO]; mo.TR_ = TR; mo.OUT_ = (T0[E_], SD[E_], tA, tB, LAST)
 if not LAST: mo.HUSH_.append((T0[E_] + SD[E_] - ch.TAIL[0], .22))
 def closer(c, k, t):
     q = [z for z in ZO if SH[k][0] - .05 <= z[0] <= t]

@@ -142,9 +142,10 @@ def board():
     return _B['b']
 SIX = [0.]; TAIL = [1.75]  # how long the picture of the next episode stays
 LASTWORD = ['VIETNAM']
+SOFT = [0]  # 1 = a serious series: the bomb goes to sleep and the next part fades in, no explosion and no joke
 def outro(c, q, L, name, NEXT, tA, tB, teaser, last=0, t_end=0.):
     """q: seconds into the ending, L: its length, tA / tB: when 'Chalk' and 'Chaos' are spoken. teaser: picture of the next episode."""
-    boom = L - TAIL[0]; k6 = 1.12; sx = sy = 0
+    boom = L - TAIL[0]; k6 = 1.12; sx = sy = 0; lk = last or SOFT[0]
     for b, a in ((tA, 9), (tB, 26)):
         if q >= b: e = math.exp(-(q - b) * 9); sx += a * e * math.sin(q * 80); sy += a * e * math.cos(q * 67)
     if last or q < boom:
@@ -155,10 +156,10 @@ def outro(c, q, L, name, NEXT, tA, tB, teaser, last=0, t_end=0.):
             pose = 'stand'; face = 'smile'
             if q > tA - .05: pose = 'cheer' if q < tB else pose
             if q > tB: pose, face = ('look', 'wide') if not run else ('cover', 'wob')
-            if last and q > tB: pose, face = ('pinch', 'flat') if q < tB + 1.1 else ('wave', 'smile')
+            if lk and q > tB: pose, face = ('pinch', 'flat') if q < tB + 1.1 else ('wave', 'smile')
             man_(c, pose, q, face=face); c.restore()
         if q > .34:
-            p = snap(q, .34, .16); gr = 1 + (.32 * ease(q, tB, boom) + .05 * math.sin(q * 38) * ease(q, tB, boom) if not last else 0); out = last and q > tB + .75; x = 118 + 260 * (1 - p); c.save(); c.translate(x, 138); c.rotate(-150 * (1 - p)); c.scale(gr, gr); bomb_(c, q, (f_ if not last else max(.4, 1 - (q - tB) * .6) if q > tB else 1), 'grin' if not out else 'sleep', lit=not out); c.restore()
+            p = snap(q, .34, .16); gr = 1 + (.32 * ease(q, tB, boom) + .05 * math.sin(q * 38) * ease(q, tB, boom) if not lk else 0); out = lk and q > tB + .75; x = 118 + 260 * (1 - p); c.save(); c.translate(x, 138); c.rotate(-150 * (1 - p)); c.scale(gr, gr); bomb_(c, q, (f_ if not lk else max(.4, 1 - (q - tB) * .6) if q > tB else 1), 'grin' if not out else 'sleep', lit=not out); c.restore()
             if out:
                 u = q - tB - .75; [c.drawCircle(176 + 18 * math.sin(u * 3 + i), 30 - 95 * u * (1 + i * .3) - i * 12, 12 + 26 * u, fill('#dfe8e0', max(0, .5 - u * .3))) for i in range(3)]; g_ = snap(u, .35, .3)
                 if g_ > 0: line_(c, curve((158, 74), (168, 30), (162, -12)), g_, 9, '#8df0a0', 3, q); [c.drawCircle(162 + 20 * g_ * math.cos(a), -22 + 20 * g_ * math.sin(a), 14 * g_, fill('#ff9ab0')) for a in np.linspace(0, 6.28, 6)[:5]]; c.drawCircle(162, -22, 11 * g_, fill(YEL))
@@ -168,13 +169,15 @@ def outro(c, q, L, name, NEXT, tA, tB, teaser, last=0, t_end=0.):
             if q >= tw: e = 1 + 1.1 * math.exp(-(q - tw) * 26); c.save(); c.translate(540, y - 60); c.rotate(a); c.scale(e, e); text(c, wd, 4, 66, 190, '#08070c', track=6, a=.45); text(c, wd, 0, 60, 190, hh, track=6); c.restore()
         if last and q > tB + 1.6: k = ease(q, tB + 1.6, tB + 2.); ctext(c, NEXT[0], 540, 250, 120, YEL, k); ctext(c, NEXT[1], 540, 340, 74, CREAM, ease(q, tB + 1.9, tB + 2.4))
         c.restore()
-        if not last and q > boom - .1: change_c(c, q - boom)
+        if SOFT[0] and not last: q > boom - .3 and c.drawColor(col('#07060c', cl((q - boom + .3) / .3)))
+        elif not last and q > boom - .1: change_c(c, q - boom)
     else:
-        u = q - boom; e = math.exp(-u * 6); z = 1.06 + .04 * u + .12 * e; c.save(); c.translate(540 + 30 * e * math.sin(u * 70), 900 + 30 * e * math.cos(u * 57)); c.scale(z, z); c.translate(-540, -900); c.drawImage(teaser, 0, 0, S_LIN); c.restore(); g = rng(3)
-        [c.drawCircle(540 + math.cos(a) * r * (1 - math.exp(-u * 4)), 760 + math.sin(a) * r * (1 - math.exp(-u * 4)) + 160 * u * u, w_, fill(CREAM, max(0, .9 - u * .7))) for a, r, w_ in zip(g.uniform(0, 6.3, 70), g.uniform(200, 1100, 70), g.uniform(3, 11, 70))]
+        u = q - boom; e = 0 if SOFT[0] else math.exp(-u * 6); z = 1.06 + .04 * u + .12 * e; c.save(); c.translate(540 + 30 * e * math.sin(u * 70), 900 + 30 * e * math.cos(u * 57)); c.scale(z, z); c.translate(-540, -900); c.drawImage(teaser, 0, 0, S_LIN); c.restore(); g = rng(3)
+        SOFT[0] or [c.drawCircle(540 + math.cos(a) * r * (1 - math.exp(-u * 4)), 760 + math.sin(a) * r * (1 - math.exp(-u * 4)) + 160 * u * u, w_, fill(CREAM, max(0, .9 - u * .7))) for a, r, w_ in zip(g.uniform(0, 6.3, 70), g.uniform(200, 1100, 70), g.uniform(3, 11, 70))]
         shape(c, [(-10, 1100), (1090, 1066), (1090, 1930), (-10, 1930)], '#0d0b14', .86); shape(c, [(-10, 1088), (1090, 1054), (1090, 1070), (-10, 1104)], '#ffcf5a'); k = 1 - snap(u, .06, .14); text(c, 'NEXT · ' + NEXT[0], 540 - 1200 * k, 1192, 76, '#f3b8a6', track=6); k = 1 - snap(u, .14, .16); text(c, NEXT[1], 540 + 1300 * k, 1350, 170, '#ffcf5a', track=3, maxw=960)
-        if u > .3: c.save(); c.translate(860, 1080); c.scale(.92, .92 * snap(u, .3, .15)); man_(c, 'shrug', u - .3, face='wob', soot=1); c.restore()
-        if u < .2: change_c(c, u)
+        if u > .3 and not SOFT[0]: c.save(); c.translate(860, 1080); c.scale(.92, .92 * snap(u, .3, .15)); man_(c, 'shrug', u - .3, face='wob', soot=1); c.restore()
+        if SOFT[0]: u < .35 and c.drawColor(col('#07060c', 1 - u / .35))
+        elif u < .2: change_c(c, u)
 def change_c(c, v):
     if v < 0: k = 1 + v / .1; [shape(c, burst(z * k ** 1.4, 5 + i, y=780), h) for i, (z, h) in enumerate(((2150, '#0d0b14'), (1650, '#e8502a'), (1200, YEL), (800, '#fffbe8')))]
     else: k = (v / .2) ** 1.5; hole(c, 2050 * k + 1, 6, '#fffbe8')
