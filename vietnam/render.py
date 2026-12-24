@@ -6,7 +6,7 @@ import chaos as ch
 n = sys.argv[1]; st = importlib.import_module(f'story{n}'); FPS, GAP, LEAD, CF = 24, getattr(st, 'GAP', .5), getattr(st, 'LEAD', .3), 5
 CLR = getattr(st, 'CLEAR', 0)
 if CLR: import clear as cr
-mo = importlib.import_module(f'scenes{n}'); cu = importlib.import_module(f'cuts{n}')  # the drawings, and what the camera and the chalk do over them
+mo = importlib.import_module(getattr(st, 'SCENES', f'scenes{n}')); cu = importlib.import_module(f'cuts{n}')  # the drawings, and what the camera and the chalk do over them
 D = [len(sf.read(f'vo/e{n}_{i}.wav')[0]) / 44100 for i in range(1, len(st.LINES) + 2)]
 T0, x = [], 0.
 for d in D: T0.append(x); x += d + GAP + LEAD
