@@ -74,7 +74,7 @@ class Climb(Three):  # 1930, then July 1932
 class Biggest(Pic):  # his bar stands above every other party
     def __init__(s): s.planes = ((L(lambda c: (gshape(c, [(-90, -90), (1170, -90), (1170, 2010), (-90, 2010)], '#3a2a3c', '#100c16'), rect(c, 90, 1330, 990, 1340, '#fff4d6'), text(c, 'JULY 1932', 540, 520, 78, '#fff4d6'))), .5),)
     def over(s, c, t, d):
-        for i, (v, h, w) in enumerate(((37, '#d8382e', 'HITLER'), (22, '#5a6478', ''), (14, '#5a6478', ''), (12, '#5a6478', ''))): k = ease(t, .1 + .1 * i, .7 + .1 * i); x = 150 + i * 205; y = 1330 - 19 * v * k; gshape(c, [(x, 1330), (x, y), (x + 165, y), (x + 165, 1330)], h, dk(h, .5)); text(c, f'{int(v * k + .5)}%', x + 82, y - 18, 78, '#fff4d6')
+        for i, (v, h, w) in enumerate(((37, '#d8382e', 'HITLER'), (22, '#5a6478', ''), (14, '#5a6478', ''), (12, '#5a6478', ''))): k = ease(t, .05 * i, .3 + .05 * i); x = 150 + i * 205; y = 1330 - 19 * v * k; gshape(c, [(x, 1330), (x, y), (x + 165, y), (x + 165, 1330)], h, dk(h, .5)); text(c, f'{int(v * k + .5)}%', x + 82, y - 18, 78, '#fff4d6')
         text(c, 'HITLER', 232, 1394, 58, '#ff8a70'); text(c, 'OTHER PARTIES', 730, 1394, 58, '#b8bccc')
 # ---------- 6 ----------
 class Most(Three):  # the other sixty three

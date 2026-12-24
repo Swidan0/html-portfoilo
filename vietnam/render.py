@@ -168,4 +168,4 @@ if __name__ == '__main__':
       with Pool(4) as p: [print('seg', k, flush=True) for k in p.imap_unordered(work, sorted(jobs_, key=lambda j: j[1] - j[2]), 1)]
     open(f'/root/fn/list{n}.txt', 'w').write(''.join(f"file 'seg{n}_{k:02d}.mp4'\n" for k, _, _ in jobs)); import sound; sys.modules['render'] = sys.modules['__main__']; sound.make(n, st, T0, SD, D, LEAD, TOTAL, CF / FPS, SH, mo)
     surf(cover).save(f'/root/fn/cover{n}.png'); subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', f'/root/fn/cover{n}.png', '-q:v', '2', f'out/{st.NAME}-cover.jpg'], check=True)
-    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', f'/root/fn/list{n}.txt', '-i', f'/root/fn/mix{n}.wav', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '256k', '-ar', '48000', '-shortest', '-movflags', '+faststart', f'out/{st.NAME}-tiktok.mp4'], check=True); print('DONE')
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', f'/root/fn/list{n}.txt', '-i', f'/root/fn/mix{n}.wav', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '320k', '-ar', '48000', '-shortest', '-movflags', '+faststart', f'out/{st.NAME}-tiktok.mp4'], check=True); print('DONE')
