@@ -39,7 +39,8 @@ for i, t0 in enumerate(T0):
         gr = []; sen = []
         for w in U:
             sen.append(w)
-            if re.search(r'[.?!:]$', w[0]) or w is U[-1]:
+            nx = U[U.index(w) + 1][0] if w is not U[-1] else ''
+            if re.search(r'[.?!:]$', w[0]) or w is U[-1] or f'{w[0]} {nx}' in getattr(st, 'BREAK', ()):
                 ln_ = [len(q[0]) + 1 for q in sen]; m_ = -(-sum(ln_) // 31)
                 while m_ > 1:
                     goal = sum(ln_) / m_; run = 0; j = min(range(1, len(sen)), key=lambda j: abs(sum(ln_[:j]) - goal) - (6 if sen[j - 1][0].endswith(',') else 0)); gr.append(sen[:j]); sen = sen[j:]; ln_ = ln_[j:]; m_ -= 1

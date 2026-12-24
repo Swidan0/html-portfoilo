@@ -24,3 +24,4 @@ NUM = (('nineteen sixty four', '1964'), ('August second', 'August 2'), ('August 
 SCORE = [('dread', 0), ('doubt', 0), ('chase', 0), ('chase', 0), ('dread', 0), ('panic', 0), ('panic', 0), ('doubt', 0), ('march', 0), ('march', 0), ('rise', 0), ('elegy', 0), ('end', 0)]
 HUD = []; BEATS = []; CALM = (); FXG = .62; MUG = .8; PEAK = .66
 HUSH = [(4, 'One bullet', .4), (12, 'there was no', .4)]
+BREAK = ('happened helped', '2, an', 'warship sails', 'boats from', 'later, Congress', 'use any', 'later, a', 'study gave')  # where a caption should end
