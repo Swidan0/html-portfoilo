@@ -12,7 +12,7 @@ LINES = [
  ('Some men came out changed. Some never came out. And the people who lived down there? Some did not see the sun for days.', 'WHO CAME OUT?', 0.98),
  ('In the end, the bombers crushed much of Cu Chi. But it was too late. The tunnels had done their job. They led to Saigon. Part four: the night of Tet.', 'TOO LATE', 1.03),
 ]
-END = "Follow Chalk and Chaos, so you don't miss the next part."
+END = 'Follow Chalk and Chaos. The next party ends badly.'
 GAP = .2; LEAD = .22
 NAME = 'vietnam-part3'; PART = 'VIETNAM · PART 3'; NEXT = ("PART 4", "THE NIGHT OF TET")
 TH = [[(0, 1, 69), (1, 0.5, 67), (1.5, 1.5, 65), (3, 1, 62)], [(0, 2, 60), (2, 2, 62)], [(0, 1, 65), (1, 1, 67), (2, 1.5, 69), (3.5, 0.5, 72)], [(0, 2, 74), (2, 1, 69), (3, 1, 62)]]; KEY = -2

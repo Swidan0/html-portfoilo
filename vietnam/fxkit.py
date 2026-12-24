@@ -6,7 +6,6 @@ def run(P, SH, T0, off, table, beds=(), quiet=(), riser=()):
     S = {n: (t, d) for n, t, d in SH}; line = [t + off for t in T0]; no = [n for n, *_ in SH if n not in table]; no and print('shots without their own sound:', no)
     P('impact', 0, 3., -8); P('sub', 0, 1.6, -5)
     for i, (n, t, d) in enumerate(SH[1:], 1):
-        if any(abs(t - x) < .06 for x in line) and n not in quiet: P('swoosh', t - .34, .8, -15, 'h0', pan=(-1) ** i * .5, rate=(1, .88, 1.14)[i % 3], lpf=6000)
         if n in riser: P('riser', t - 1.8, 1.8, -19)
     for k, a, b, g, *o in beds:
         if k not in BAD and a in S and b in S: t = S[a][0] - .1; P(k, t, S[b][0] + S[b][1] - t + .15, g - 5, o[0] if o else 'l', bed=True, fi=.3, fo=.4, lpf=6500)
@@ -25,5 +24,5 @@ def run(P, SH, T0, off, table, beds=(), quiet=(), riser=()):
         if k == 'shake': P('sub', b, 1.3, -3); P('impact', b, 1.4, -13)
         if k == 'slam': P('impact', b, 2.6, -5); P('sub', b, 1.8, -1); P('swoosh', b + .66, .6, -15, 'h0')
     for b in CTX.get('HU', ()): P('tick', b, .05, -17, pan=.6); P('tick', b + .09, .05, -20, pan=.6)
-    e = T0[-1] + off; P('riser', e - 1.8, 1.8, -17); P('impact', e + .06, 3., -9); P('sub', e + .06, 1.6, -4)
+    e = T0[-1] + off; P('riser', e - 1.8, 1.8, -17)
 def every(a, step, n, jit=0.): return [a + i * step + jit * ((i * 37 % 11) / 11 - .5) for i in range(n)]

@@ -334,7 +334,7 @@ class Rew:  # the tape runs backwards
     def __init__(s): s.sky = sky([(0, '#0d1420'), (1920, '#1c2c40')], glow=(540, 860, 640, '#3a6a8a', .7))
     def draw(s, c, t, d):
         cam(c, s.sky, .1); u = t / d * len(s.word); i = min(len(s.word) - 1, int(u)); f = u - i; r = rng(int(t * 24)); X = 34 * math.sin(t * 60) * (1 - ease(f, .2, .6))
-        c.save(); c.translate(540 + X, 880); c.rotate(-3); [shape(c, [(-330 + j * 9, -300 + j * 9), (330 + j * 9, -300 + j * 9), (330 + j * 9, 300 + j * 9), (-330 + j * 9, 300 + j * 9)], h) for j, h in ((2, '#8a7a64'), (1, '#c4b498'), (0, '#f4ead2'))]; rect(c, -330, -300, 330, -150, '#c4382c'); text(c, '1964' if 'AUG' in s.word[0] else '1968', 0, -186, 110, '#fff4d6'); text(c, s.word[i], 0, 130, 230, '#1c1620', maxw=600); [oval(c, x, -300, 16, 26, '#2a2430') for x in (-220, 220)]; c.restore()
+        c.save(); c.translate(540 + X, 880); c.rotate(-3); [shape(c, [(-330 + j * 9, -300 + j * 9), (330 + j * 9, -300 + j * 9), (330 + j * 9, 300 + j * 9), (-330 + j * 9, 300 + j * 9)], h) for j, h in ((2, '#8a7a64'), (1, '#c4b498'), (0, '#f4ead2'))]; rect(c, -330, -300, 330, -150, '#c4382c'); text(c, getattr(s, 'year', '1964' if 'AUG' in s.word[0] else '1968'), 0, -186, 110, '#fff4d6'); text(c, s.word[i], 0, 130, 230, '#1c1620', maxw=600); [oval(c, x, -300, 16, 26, '#2a2430') for x in (-220, 220)]; c.restore()
         [rect(c, 0, y, 1080, y + h, '#ffffff', .16) for y, h in zip(r.uniform(250, 1600, 7), r.uniform(4, 40, 7))]; b = int(t * 6) % 2; [shape(c, [(400 + q * 130, 1320), (520 + q * 130, 1250), (520 + q * 130, 1390)], '#fff4d6', 1 - .5 * b) for q in (0, 1)]
 class Black:  # the most wanted enemy in the world: one fish
     def __init__(s):

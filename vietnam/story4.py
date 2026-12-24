@@ -11,7 +11,7 @@ LINES = [
  ('The most trusted man on television, Walter Cronkite, went to see for himself. He came home with one word. | Stalemate.', 'ONE WORD', 1.0),
  ('A month later, the president quit the race. The attack had failed. | And it had worked. Part five: the war at home.', 'MARCH 31', 0.98),
 ]
-END = "Follow Chalk and Chaos, so you don't miss the next part."
+END = 'Follow Chalk and Chaos. And check your birthday.'
 GAP = .2; LEAD = .22
 NAME = 'vietnam-part4'; PART = 'VIETNAM · PART 4'; NEXT = ("PART 5", "THE WAR AT HOME")
 TH = [[(0, 0.5, 69), (0.5, 0.5, 72), (1, 1, 74), (2, 1, 72), (3, 1, 69)], [(0, 1, 67), (1, 1, 69), (2, 2, 65)], [(0, 0.5, 65), (0.5, 0.5, 67), (1, 1, 69), (2, 1, 67), (3, 1, 65)], [(0, 1, 64), (1, 1, 60), (2, 2, 62)]]; KEY = 3

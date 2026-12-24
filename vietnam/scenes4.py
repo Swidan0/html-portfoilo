@@ -204,11 +204,11 @@ class Rew4(Rew): word = ('3 AM', '12 AM', '9 PM')
 class Men19:  # across the dark street, waiting
     def __init__(s):
         s.sky = sky([(0, '#0a0c24'), (900, '#2a2450'), (1500, '#4a3058')], glow=(780, 420, 300, '#c8c8f0', .5)); s.e = drawn(lambda c: embassy(c, '#ffd27a', '#6a6a8a', '#4a4a6c', '#a0a0c0', '#1c1c34'), rim=(-4, 4, '#b0b0e8')); s.w = drawn(lambda c: (rect(c, -90, 1230, 1170, 1420, '#3a3858'), rect(c, -90, 1216, 1170, 1236, '#7a78a8'), rect(c, -90, 1420, 1170, 2010, '#1a1830')))
-        s.m = [drawn(lambda c, i=i: front(c, 0, 0, 1, dict(skin='#2a2238', top='#120f20', pants='#0c0a18', hair='#08060f'), 'front', i), 360, 720, 180, 660, tint=('#8a8ac0', '#4a4878'), rim=(6, 5, '#c4c4ff')) for i in (0, 1)]; r = rng(4); s.p = [(70 + (i % 10) * 105 + r.uniform(-20, 20) + 50 * (i > 9), 1390 + 180 * (i > 9) + r.uniform(-16, 16), .5 if i < 10 else .68) for i in range(19)]
+        tnt = lambda c: (shape(c, [(-52, -410), (40, -410), (48, -300), (-58, -300)], '#5a4a34'), stroke(c, [(-44, -410), (-20, -450, 44, -430)], 9, '#3a2e24')); tube = lambda c: (c.save(), c.translate(30, -400), c.rotate(-58), rect(c, -170, -11, 190, 9, '#2c2a30'), shape(c, [(190, -20), (250, 0), (190, 18)], '#5a5a44'), c.restore()); s.m = [drawn(lambda c, i=i: front(c, 0, 0, .92 + .16 * ((i * 7 % 10) / 10), dict(skin=('#6a5468', '#5c465c', '#74607a')[i % 3], top=('#1c1a30', '#2c2440', '#161428', '#3a2c44')[i % 4], pants=('#0c0a18', '#1a182c')[i % 2], hair='#08060f', hband='#c43a36' if i % 5 == 1 else None, hat=(None, ('cone', '#6a5a5c', '#3c3244'), None, ('boonie_' if 0 else 'sail', '#2a2840', '#1a1830'), None)[i % 5]), ('front', 'hold', 'down', 'hips', 'hold', 'front')[i % 6], (0, 3, 1, 0, 2)[i % 5], item=(tnt, rifle_across, None, tube, rifle_across, None, tnt)[i % 7], look=(1, -1, 0, 1)[i % 4], seed=i), 460, 820, 230, 740, tint=('#a8a8d8', '#5a5888'), rim=(6, 5, '#c4c4ff')) for i in range(19)]; r = rng(4); s.p = [(70 + (i % 10) * 105 + r.uniform(-20, 20) + 50 * (i > 9), 1390 + 180 * (i > 9) + r.uniform(-16, 16), .5 if i < 10 else .68) for i in range(19)]
     def draw(s, c, t, d):
         z = 1.03; cam(c, s.sky, .2, 0, 0, z); c.drawCircle(780, 420, 54, fill('#f0f0ff')); cam(c, s.e, .7, 0, 0, z); cam(c, s.w, .9, 0, 0, z); m = s.cut or d * .5
         for i, (x, y, q) in enumerate(s.p):
-            k = snap(t, m + i * .07, .1); k and at(c, s.m[i % 2], x, y + 40 * (1 - k), q, 180, 660, 0, k)
+            k = snap(t, m + i * .07, .1); k and at(c, s.m[i], x, y + 40 * (1 - k) + 2 * math.sin(t * 2 + i), q, 230, 740, 0, k)
 class Fuse:  # one minute
     def __init__(s): s.sky = sky([(0, '#0a0610'), (1920, '#1c0c14')], glow=(540, 900, 600, '#5a1c1c', .6))
     def draw(s, c, t, d):

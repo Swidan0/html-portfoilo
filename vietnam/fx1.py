@@ -4,7 +4,7 @@ def cues(P, SH, T0, off, st, mo):
     S = {n: (t, d) for n, t, d in SH}; r = np.random.default_rng(2); line = set(round(t + off, 2) for t in T0)
     for i, (n, t, d) in enumerate(SH[1:], 1):  # every cut breathes, new chapters hit
         if n in ('F2', 'G1', 'E0'): continue
-        P('whoosh', t - .62, 1.5, -13 if round(t, 2) in line else -20, pan=(-1) ** i * .35)
+        if round(t, 2) not in line: P('whoosh', t - .62, 1.5, -20, pan=(-1) ** i * .35)
     P('impact', 0, 4.5, -7); P('sub', 0, 1.4, -8)
     def bed(k, a, b, g, src=2., **o): t = S[a][0] - .1; P(k, t, S[b][0] + S[b][1] - t + .15, g, src, bed=True, fi=.25, fo=.35, **o)
     bed('dawn', 'A1', 'A2', -12, 26); bed('windy', 'A1', 'A2', -22); t, d = S['A2']; P('riser', t + d - 2.95, 3.3, -13)
@@ -45,6 +45,6 @@ def cues(P, SH, T0, off, st, mo):
     # 9 the watchers
     t, d = S['I1']; bed('windy', 'I1', 'I1', -17); P('rip', t + d * .42, .5, -21, 1.2, lpf=3000, pan=.5); P('sub', t, 1.2, -11); t, d = S['I3']; P('sonar', t, d, -10, .4, fo=.2); P('static', t, d, -30, pan=-.4); P('plane', t, d, -30, 2, bed=True, lpf=160); [P('tick', t + k * .1208, .04, -27, pan=.4) for k in range(int(d / .1208))]
     t, d = S['I2']; e = T0[-1] + off; P('sea', t - .1, e - t + 3.4, -11, 30, bed=True, fi=.3, fo=1.4); P('horn', t + .15, 3.6, -12, .3, fo=1.6, pan=-.2); P('sonar', t + 1.4, 3, -20, 4.4, pan=.4); P('riser', e - 2.95, 3.1, -9)
-    P('impact', e + .08, 4., -4); P('sub', e + .08, 1.4, -5); P('whoosh', e - .28, 1.5, -12); P('whoosh', e, 1.5, -16, pan=.5)
+    for b, k, *_ in mo.BE_: P('sub', b + off, 1.1, -16 if k == 'punch' else -11); P('thud', b + off, .4, -20 if k == 'punch' else -15)
 def mo_cut(mo, st, T0, off, t):  # when the country splits, seconds into the map shot
-    import json; from render import tm; c = next(k for k in mo.SHOTS if k[2].__name__ == 'H1'); i = c[0] - 1; return T0[i] + off + .3 + tm(i, st.LINES[i][0].index('North')) - .08 - .25 + .15 - t
+    import json; from render import tm; c = next(k for k in mo.SHOTS if k[2].__name__ == 'H1'); i = c[0] - 1; return T0[i] + off + st.LEAD + tm(i, st.LINES[i][0].index('North')) - .08 - .25 + .15 - t

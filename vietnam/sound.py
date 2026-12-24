@@ -66,8 +66,10 @@ class Score:
         return out
 # ---------- effects ----------
 _F = {}
+def rec(k, n):
+    k = 'wind_soft' if k == 'windy' else k; return next((p for p in (f'/root/fn/sfx{n}/{k}.wav', f'/root/fn/foley2/{k}.wav') if os.path.exists(p)), None)
 def load(k, n):
-    if k not in _F: _F[k] = sf.read(f'/root/fn/sfx{n}/{k}.wav')[0]
+    if k not in _F: _F[k] = sf.read(rec(k, n))[0]
     return _F[k]
 def synth(k, d):
     r = np.random.default_rng(7); N = int(SR * d); t = np.arange(N) / SR; w = r.normal(0, 1, N)
@@ -84,6 +86,12 @@ def synth(k, d):
     elif k == 'whine': x = np.sin(2 * np.pi * np.cumsum(1500 - 900 * (t / d)) / SR) * .3 * (t / d) + filt(w, [500, 2600], 'band') * .3 * (t / d) ** 2
     elif k == 'ring': x = np.sin(2 * np.pi * 3900 * t) * np.exp(-t * .8) * .3 + np.sin(2 * np.pi * 3907 * t) * np.exp(-t * .8) * .2
     elif k == 'thud': x = np.sin(2 * np.pi * (70 * t + 1.2 * (1 - np.exp(-t * 30)))) * np.exp(-t * 11) + filt(w, 500, 'low') * np.exp(-t * 26) * 1.2
+    elif k == 'chalk':  # stick-slip: many tiny taps under a dry scrape
+        u = t / d; g_ = np.zeros(N); at_ = np.cumsum(r.uniform(.0025, .0075, 400)); [g_.__setitem__(slice(int(a * SR), int(a * SR) + 90), r.uniform(.4, 1.)) for a in at_ if a < d - .01]; x = filt(w, [1700, 5200], 'band') * (.35 + g_) * np.sin(np.pi * np.clip(u, 0, 1)) ** .5 + filt(w, [350, 900], 'band') * .35 * np.exp(-t * 30)
+    elif k == 'pop': f = 320 + 900 * (t / d) ** .6; x = np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-t * 34) + filt(w, [700, 3000], 'band') * np.exp(-t * 160) * .5
+    elif k == 'fuse': x = filt(w, [2200, 7000], 'band') * (.35 + .3 * np.abs(filt(r.normal(0, 1, N), 30, 'low')) * 25) + filt(w * (r.random(N) > .9985) * 60, [900, 5000], 'band') * .5
+    elif k == 'fizz': x = filt(w, [1200, 5000], 'band') * np.exp(-t * 5) + filt(w, [300, 900], 'band') * np.exp(-t * 9) * .4
+    elif k == 'smear': u = t / d; x = filt(w, [500, 2400], 'band') * np.sin(np.pi * u) ** 1.4 * (.7 + .3 * np.sin(2 * np.pi * 9 * t)); return np.column_stack([x * (1.2 - u), x * (.2 + u)])
     elif k != 'wind_': raise KeyError('no sound called ' + k)
     else: x = filt(w, [160, 700], 'band') * (.6 + .4 * np.sin(2 * np.pi * t / 3.1))
     return np.column_stack([x, x])
@@ -102,8 +110,8 @@ def spot(k, n, src, d):  # find a hit or the loudest steady stretch by listening
     return _O[key]
 def place(bus, n, k, t, d, g=0, src=0, pan=0., bed=False, fi=.004, fo=.08, rate=1., lpf=None, norm=True):
     """k: recording (or synth) name, t: when, d: how long, g: dB, src: where in the recording to start, pan -1..1, bed: level by loudness, not by peak"""
-    if isinstance(src, str): src = spot(k, n, src, d * rate) if os.path.exists(f'/root/fn/sfx{n}/{k}.wav') else 0
-    x = synth(k, d) if not os.path.exists(f'/root/fn/sfx{n}/{k}.wav') else load(k, n)[int(src * SR):int((src + d * rate) * SR) + 2].copy()
+    if isinstance(src, str): src = spot(k, n, src, d * rate) if rec(k, n) else 0
+    x = synth(k, d) if not rec(k, n) else load(k, n)[int(src * SR):int((src + d * rate) * SR) + 2].copy()
     if rate != 1: q = np.arange(0, len(x) - 2, rate); i = q.astype(int); f = (q - i)[:, None]; x = x[i] * (1 - f) + x[i + 1] * f
     if len(x) < 40: return
     if lpf: x = filt(x, lpf, 'low')
@@ -133,9 +141,10 @@ def make(n, st, T0, SD, D, LEAD, TOTAL, off, SH, mo):
     sc = Score(st)
     for (m, skip), t, d in zip(st.SCORE, T0, SD): sc.section(m, t + off, d, skip)
     stems = sc.render(n, TOTAL + off); mu = stems['s'] * 1.0 + stems['b'] * .9 + stems['p'] * 1.05 + stems['m'] * 1.1; r = np.random.default_rng(1); L = int(SR * 2.2); ir = np.column_stack([filt(r.normal(0, 1, L), 4200, 'low') * np.exp(-np.arange(L) / SR * 2.9) for _ in (0, 1)]); wet = np.column_stack([fftconvolve(mu[:, c], ir[:, c])[:N] for c in (0, 1)]); mu = mu / np.sqrt((mu ** 2).mean()) + .32 * wet / np.sqrt((wet ** 2).mean()); mu *= .1 / np.sqrt((mu ** 2).mean())
-    v2 = hasattr(st, 'BEATS')
+    v2 = n != '1' and n != 1
     if v2: import fxkit; fxkit.CTX.update(CUT=mo.CUT_, BE=[(q[0] + off, q[1]) for q in mo.BE_], HU=[q + off for q in mo.HU_])
     P = lambda *a, **k: place(fx, n, *a, **k); importlib.import_module(f'fx{n}').cues(P, [(q[2].__name__, q[0] + off, q[1] - q[0]) for q in SH], T0, off, st, mo)
+    import chaosfx; chaosfx.run(P, mo, off, 0. if v2 else -9.)
     if v2: return finish2(n, N, vo, fx, mu, [(b + off, s_) for b, s_ in mo.HUSH_], st)
     fx = Compressor(threshold_db=-34, ratio=2.2, attack_ms=4, release_ms=220)(fx.T.astype(np.float32), SR).T * 10 ** (14.5 / 20)  # lift the quiet scenes, hold the explosions
     e = np.clip(follow(vo, 60) / .05, 0, 1)[:, None]; h = np.clip(follow(fx, 40) / .35, 0, 1)[:, None]; mu = mu * (1 - .5 * e) * (1 - .3 * h); fx = fx * (1 - .34 * e); f = int(SR * 1.6); mu[-f:] *= np.linspace(1, 0, f)[:, None]

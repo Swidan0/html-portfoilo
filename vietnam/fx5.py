@@ -34,5 +34,8 @@ def cues(P, SH, T0, off, st, mo):
         Pack=[('gear', [.1, .3, .5, .95], .4, -7, 'h0', .3), ('thud', [.4, .56, .72], .3, -9), ('dog', 1.1, .5, -20)],
         Last=[('stamp', .45, .5, -4), ('thud', .45, .4, -7), ('murmur', None, 0, -13)],
         Phew=[('wind_soft', K('Phew', .3), .9, -7, 'l'), ('birds', None, 0, -10)],
-        Trust=[('crowd_agit', None, 0, -9), ('heli_away', None, 0, -11, 'l', .4), ('metaldoor', .5, .8, -8)],
+Rew5=[('tick', every(.05, .13, 12), .05, -11), ('pages', .1, .8, -9), ('whoosh', .15, 1., -13)],
+        Step=[('steps_hall', None, 0, -24), ('hum', None, 0, -31, 0), ('steps_dirt', [K('Step', 1.) + .14 + i * .07 for i in (0, 1, 2, 3)], .3, -7, 'h0', -.3), ('thud', [K('Step', 1.) + .34, K('Step', 1.) + .42], .3, -9)],
+        Pres=[('static', None, 0, -29), ('hum', None, 0, -31, 0), ('switch', .02, .15, -8), ('thud', K('Pres', 3.), .4, -7), ('far_booms', K('Pres', 3.) + .1, 2., -9, 'l')],
+        Keep=[('heli_away', None, 0, -13, 'l', .3), ('children', None, 0, -24), ('clock' if 0 else 'tick', every(.2, .5, 7), .05, -18)],
     ), [('murmur', 'E1', 'E3', -22)], quiet=('A3', 'G2', 'G3', 'H3', 'D3'), riser=('G1', 'I2'))

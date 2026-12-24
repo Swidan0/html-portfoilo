@@ -10,7 +10,8 @@ LINES = [
  ("In Geneva, a line was drawn across Vietnam. North, and South. Elections were supposed to reunite it in two years.", "GENEVA, 1954"),
  ("Those elections never came. And across the ocean, America was watching. Part two: the attack that wasn't.", "NO ELECTION"),
 ]
-END = "Follow Chalk and Chaos, so you don't miss the next part."
+END = 'Follow Chalk and Chaos. The next war starts with a sound.'
+GAP = .28; LEAD = .26
 NAME = 'vietnam-part1'; PART = 'VIETNAM · PART 1'; NEXT = ("PART 2", "THE ATTACK THAT WASN'T")
 COVER = (18, .3, ['11,000 MEN.', '56 DAYS.'], 'HOW THE VIETNAM WAR BEGAN')
 SCORE = [('myst', 0), ('colony', 0), ('rise', 0), ('fort', 0), ('haul', 1.0), ('storm', .55), ('siege', 0), ('line', 0), ('watch', 0), ('end', 0)]  # (mood, seconds of silence first) per line
