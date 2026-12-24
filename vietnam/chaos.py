@@ -141,6 +141,7 @@ def board():
         _B['b'] = drawn(lambda c: (c.drawImage(im, -M, -M), f(c)))
     return _B['b']
 SIX = [0.]; TAIL = [1.75]  # how long the picture of the next episode stays
+LASTWORD = ['VIETNAM']
 def outro(c, q, L, name, NEXT, tA, tB, teaser, last=0, t_end=0.):
     """q: seconds into the ending, L: its length, tA / tB: when 'Chalk' and 'Chaos' are spoken. teaser: picture of the next episode."""
     boom = L - TAIL[0]; k6 = 1.12; sx = sy = 0
@@ -162,7 +163,7 @@ def outro(c, q, L, name, NEXT, tA, tB, teaser, last=0, t_end=0.):
                 u = q - tB - .75; [c.drawCircle(176 + 18 * math.sin(u * 3 + i), 30 - 95 * u * (1 + i * .3) - i * 12, 12 + 26 * u, fill('#dfe8e0', max(0, .5 - u * .3))) for i in range(3)]; g_ = snap(u, .35, .3)
                 if g_ > 0: line_(c, curve((158, 74), (168, 30), (162, -12)), g_, 9, '#8df0a0', 3, q); [c.drawCircle(162 + 20 * g_ * math.cos(a), -22 + 20 * g_ * math.sin(a), 14 * g_, fill('#ff9ab0')) for a in np.linspace(0, 6.28, 6)[:5]]; c.drawCircle(162, -22, 11 * g_, fill(YEL))
         c.restore(); c.save(); c.translate(sx, sy)
-        if last and q < tA: ctext(c, 'VIETNAM', 540, 1240, 210, CREAM, ease(q, .5, .95)); [line_(c, [(300 + i * 96 - 26, 1340), (300 + i * 96 - 6, 1366), (300 + i * 96 + 34, 1306)], ease(q, SIX[0] + i * .13, SIX[0] + i * .13 + .1), 15, '#8df0a0', i, q) for i in range(6)]
+        if last and q < tA: ctext(c, LASTWORD[0], 540, 1240, 210 if LASTWORD[0] == 'VIETNAM' else 180, CREAM, ease(q, .5, .95)); LASTWORD[0] == 'VIETNAM' and [line_(c, [(300 + i * 96 - 26, 1340), (300 + i * 96 - 6, 1366), (300 + i * 96 + 34, 1306)], ease(q, SIX[0] + i * .13, SIX[0] + i * .13 + .1), 15, '#8df0a0', i, q) for i in range(6)]
         for tw, wd, y, hh, a in ((tA, 'CHALK', 1216, '#fff4d6', -2), (tB, '& CHAOS', 1398, '#ffcf5a', 1.5)):
             if q >= tw: e = 1 + 1.1 * math.exp(-(q - tw) * 26); c.save(); c.translate(540, y - 60); c.rotate(a); c.scale(e, e); text(c, wd, 4, 66, 190, '#08070c', track=6, a=.45); text(c, wd, 0, 60, 190, hh, track=6); c.restore()
         if last and q > tB + 1.6: k = ease(q, tB + 1.6, tB + 2.); ctext(c, NEXT[0], 540, 250, 120, YEL, k); ctext(c, NEXT[1], 540, 340, 74, CREAM, ease(q, tB + 1.9, tB + 2.4))

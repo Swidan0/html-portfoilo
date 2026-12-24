@@ -77,7 +77,7 @@ for l, w, d_, f, *o in cu.CHALK: b_ = when(l, w) + (o[0] if o else 0); e_ = next
 TR = [(T0[i], cu.TRANS.get(i + 1, ch.KINDS[i % 4])) for i in range(1, len(st.LINES))] + [(T0[len(st.LINES)], 'chalk')]
 E_ = len(st.LINES); tA, tB = at(E_, 'Chalk'), at(E_, 'Chaos'); LAST = st.NEXT[0] == 'THE END'
 if CLR and not LAST: ch.TAIL[0] = SD[E_] - at(E_, 'Next') + .06
-ch.SIX[0] = at(E_, 'six') if LAST else 0.; mo.ZO_ = [q[0] for q in ZO]; mo.DO_ = [(b, f.snd, d) for b, d, f in DO]; mo.TR_ = TR; mo.OUT_ = (T0[E_], SD[E_], tA, tB, LAST)
+ch.LASTWORD[0] = getattr(st, 'LASTWORD', 'VIETNAM'); ch.SIX[0] = (at(E_, 'six') if 'six' in TXT[E_] else 99.) if LAST else 0.; mo.ZO_ = [q[0] for q in ZO]; mo.DO_ = [(b, f.snd, d) for b, d, f in DO]; mo.TR_ = TR; mo.OUT_ = (T0[E_], SD[E_], tA, tB, LAST)
 if not LAST: mo.HUSH_.append((T0[E_] + SD[E_] - ch.TAIL[0], .22))
 def closer(c, k, t):
     q = [z for z in ZO if SH[k][0] - .05 <= z[0] <= t]
@@ -131,7 +131,7 @@ def frame(t):
         if CLR:
             a_ = i
             while a_ and st.LINES[a_ - 1][1] == h: a_ -= 1
-            cr.header(c, h, snap(t, T0[a_] + .05, .18)); h = None
+            nd = getattr(cu, 'DATES', {}).get(SH[k][2].__name__); pv = getattr(cu, 'DATES', {}).get(SH[k - 1][2].__name__) if k else None; cr.header(c, nd or h, snap(t, (SH[k][0] if nd and nd != pv else -9 if nd else T0[a_]) + .05, .18)); h = None
         fd = next(z[1] - z[0] for z in SH if z[3] == i); hE = fd - .16 if 1.6 < fd < 2.96 else 2.8  # a headline leaves with its own picture
         if h and .3 < q < hE + .2:
             k_ = 1 - snap(q, .3, .16) + snap(q, hE, .16); size = 100; f = skia.Font(tf('Anton-Regular'), size)
