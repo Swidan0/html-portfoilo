@@ -6,7 +6,10 @@ from kit import oval
 class Under(C1): pass
 class Dog(F1):  # only the dog; the gas has its own picture
     def draw(s, c, t, d): super().draw(c, t % .5714, d)
-class Dark(G3):  # still searching in the dark
+_G = G3
+class G3(_G):  # the light stays on to the end of the shot
+    def draw(s, c, t, d): super().draw(c, t, d + 1.6)
+class Dark(_G):  # still searching in the dark
     def draw(s, c, t, d): super().draw(c, t + .6, d + 2)
 class Enemy(H2):
     def draw(s, c, t, d): s.cut = 0; super().draw(c, t, d)
