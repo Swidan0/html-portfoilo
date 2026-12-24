@@ -140,10 +140,10 @@ def board():
         def f(c): [c.drawCircle(g.uniform(0, 1080), g.uniform(0, 1920), g.uniform(1, 2.6), fill(CREAM, g.uniform(.08, .3))) for _ in range(240)]; [line_(c, curve((x, y), (x + 60, y - 24), (x + 150, y + 10)), 1, 26, '#48705c', i, 0, 3, 0) for i, (x, y) in enumerate(((70, 1720), (820, 330), (760, 1790)))]
         _B['b'] = drawn(lambda c: (c.drawImage(im, -M, -M), f(c)))
     return _B['b']
-SIX = [0.]
+SIX = [0.]; TAIL = [1.75]  # how long the picture of the next episode stays
 def outro(c, q, L, name, NEXT, tA, tB, teaser, last=0, t_end=0.):
     """q: seconds into the ending, L: its length, tA / tB: when 'Chalk' and 'Chaos' are spoken. teaser: picture of the next episode."""
-    boom = L - 1.75; k6 = 1.12; sx = sy = 0
+    boom = L - TAIL[0]; k6 = 1.12; sx = sy = 0
     for b, a in ((tA, 9), (tB, 26)):
         if q >= b: e = math.exp(-(q - b) * 9); sx += a * e * math.sin(q * 80); sy += a * e * math.cos(q * 67)
     if last or q < boom:

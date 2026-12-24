@@ -4,12 +4,14 @@ from multiprocessing import Pool
 from film10 import *
 import chaos as ch
 n = sys.argv[1]; st = importlib.import_module(f'story{n}'); FPS, GAP, LEAD, CF = 24, getattr(st, 'GAP', .5), getattr(st, 'LEAD', .3), 5
+CLR = getattr(st, 'CLEAR', 0)
+if CLR: import clear as cr
 mo = importlib.import_module(f'scenes{n}'); cu = importlib.import_module(f'cuts{n}')  # the drawings, and what the camera and the chalk do over them
 D = [len(sf.read(f'vo/e{n}_{i}.wav')[0]) / 44100 for i in range(1, len(st.LINES) + 2)]
 T0, x = [], 0.
 for d in D: T0.append(x); x += d + GAP + LEAD
 D[-1] += .7; TOTAL = x + .7; SD = [b - a for a, b in zip(T0, T0[1:] + [TOTAL])]; NF = int(TOTAL * FPS)
-TXT = [re.sub(r' *\| *', ' ', l[0]) for l in st.LINES] + [st.END]
+TXT = [re.sub(r' *\| *', ' ', l[0]) for l in st.LINES] + [re.sub(r' *\| *', ' ', st.END)]
 import json
 WD = json.load(open(f'vo/e{n}_words.json'))  # exact spoken time of every word (words.py)
 NUMS = (('nineteen fifty four', '1954'), ('nineteen forty five', '1945'), ('Fifty six', '56'), ('eleven thousand', '11,000'), ('March thirteenth', 'March 13'), ('May seventh', 'May 7')) + getattr(st, 'NUM', ())
@@ -31,8 +33,17 @@ for i, t0 in enumerate(T0):
     U = units(i); cur = []; gr = []
     for w in U:
         cur.append(w); L_ = len(' '.join(q[0] for q in cur))
-        if L_ > 19 or re.search(r'[.,?!]$', w[0]) and L_ > 8: gr.append(cur); cur = []
+        if L_ > (23 if CLR else 19) or re.search(r'[.,?!]$', w[0]) and L_ > 8: gr.append(cur); cur = []
     if cur: gr.append(cur) if sum(len(q[0]) for q in cur) > 6 or not gr else gr[-1].extend(cur)
+    if CLR:  # whole thoughts: each sentence is cut into even pieces, never a word alone
+        gr = []; sen = []
+        for w in U:
+            sen.append(w)
+            if re.search(r'[.?!:]$', w[0]) or w is U[-1]:
+                ln_ = [len(q[0]) + 1 for q in sen]; m_ = -(-sum(ln_) // 31)
+                while m_ > 1:
+                    goal = sum(ln_) / m_; run = 0; j = min(range(1, len(sen)), key=lambda j: abs(sum(ln_[:j]) - goal) - (6 if sen[j - 1][0].endswith(',') else 0)); gr.append(sen[:j]); sen = sen[j:]; ln_ = ln_[j:]; m_ -= 1
+                gr.append(sen); sen = []
     for a, b in zip(gr, gr[1:] + [None]): SUB.append((t0 + LEAD + a[0][1] - .03, t0 + LEAD + (b[0][1] - .03 if b else D[i] + .1), [(w, t0 + LEAD + q) for w, q in a]))
 LOGO = None
 def brand(c):
@@ -52,15 +63,21 @@ CACHE = {}
 def scene(i):
     if i not in CACHE: CACHE.clear(); CACHE[i] = SH[i][2](); p = getattr(mo, 'CUTS', {}).get(SH[i][2]); CACHE[i].cut = T0[SH[i][3]] + at(SH[i][3], p) - .08 - SH[i][0] if p else 0
     return CACHE[i]
-def hand(c, t): c.translate(540 + 4.5 * math.sin(t * 1.3) + 2.4 * math.sin(t * 2.9 + 1), 960 + 4.5 * math.sin(t * 1.1 + 2) + 2 * math.sin(t * 3.3)); c.rotate(.16 * math.sin(t * .9 + .5)); c.scale(1.018, 1.018); c.translate(-540, -960)  # the camera is held by a person
+def hand(c, t):
+    if CLR: return
+    c.translate(540 + 4.5 * math.sin(t * 1.3) + 2.4 * math.sin(t * 2.9 + 1), 960 + 4.5 * math.sin(t * 1.1 + 2) + 2 * math.sin(t * 3.3)); c.rotate(.16 * math.sin(t * .9 + .5)); c.scale(1.018, 1.018); c.translate(-540, -960)  # the camera is held by a person
 def when(ln, ph): return T0[ln - 1] + (at(ln - 1, ph) if ph else 0)
 BE = [(when(l, w), k, *o) for l, w, k, *o in getattr(st, 'BEATS', getattr(cu, 'BEATS', ()))]; HU = [(when(l, w) - (.02 if w else 0), *o) for l, w, *o in getattr(st, 'HUD', ())]; CALM = getattr(st, 'CALM', ()); mo.BE_ = BE; mo.CUT_ = {q[2].__name__: T0[q[3]] + at(q[3], getattr(mo, 'CUTS', {})[q[2]]) - .08 - q[0] for q in SH if q[2] in getattr(mo, 'CUTS', {})}; mo.HU_ = [h[0] for h in HU if h[1]]; mo.HUSH_ = [(when(l, w), q) for l, w, q in getattr(st, 'HUSH', ())]
+TG = [(when(l, w) - (.08 if w else 0), *o) for l, w, *o in getattr(cu, 'TAGS', ())]
+if CLR: [mo.CUE.__setitem__(k_, [when(l_, w_) - next(q[0] for q in SH if q[2].__name__ == k_) for w_ in ws_]) for k_, (l_, ws_) in getattr(mo, 'CUES', {}).items()]
 ZO = sorted((when(l, w), x, y, z) for l, w, x, y, z in cu.ZOOM)  # hard cuts to a detail of the same picture
 DO = []  # chalk marks (start, length, drawing): never longer than their shot
 for l, w, d_, f, *o in cu.CHALK: b_ = when(l, w) + (o[0] if o else 0); e_ = next(q[1] for q in SH if q[0] - .1 <= b_ < q[1]); DO.append((max(b_, .05), max(.2, min(d_, e_ - b_)), f))
 TR = [(T0[i], cu.TRANS.get(i + 1, ch.KINDS[i % 4])) for i in range(1, len(st.LINES))] + [(T0[len(st.LINES)], 'chalk')]
-E_ = len(st.LINES); tA, tB = at(E_, 'Chalk'), at(E_, 'Chaos'); LAST = st.NEXT[0] == 'THE END'; ch.SIX[0] = at(E_, 'six') if LAST else 0.; mo.ZO_ = [q[0] for q in ZO]; mo.DO_ = [(b, f.snd, d) for b, d, f in DO]; mo.TR_ = TR; mo.OUT_ = (T0[E_], SD[E_], tA, tB, LAST)
-if not LAST: mo.HUSH_.append((T0[E_] + SD[E_] - 1.75, .22))
+E_ = len(st.LINES); tA, tB = at(E_, 'Chalk'), at(E_, 'Chaos'); LAST = st.NEXT[0] == 'THE END'
+if CLR and not LAST: ch.TAIL[0] = SD[E_] - at(E_, 'Next') + .06
+ch.SIX[0] = at(E_, 'six') if LAST else 0.; mo.ZO_ = [q[0] for q in ZO]; mo.DO_ = [(b, f.snd, d) for b, d, f in DO]; mo.TR_ = TR; mo.OUT_ = (T0[E_], SD[E_], tA, tB, LAST)
+if not LAST: mo.HUSH_.append((T0[E_] + SD[E_] - ch.TAIL[0], .22))
 def closer(c, k, t):
     q = [z for z in ZO if SH[k][0] - .05 <= z[0] <= t]
     if not q: return
@@ -72,6 +89,7 @@ def teaser():  # one picture of the next episode, behind the explosion
         m2 = importlib.import_module(f'scenes{int(n) + 1}'); nm, tt, *o = cu.TEASER; sc = getattr(m2, nm)(); sc.cut = o[0] if o else 0; s = new(); sc.draw(s.getCanvas(), tt, 3); TEASE = done(s).makeImageSnapshot()
     return TEASE
 def move(c, k, u, d, t):  # every cut lands with a quick settle, every picture keeps pushing in, key words hit the camera
+    if CLR: z = 1 + .035 * u / max(d, 3); c.translate(540, 880); c.scale(z, z); c.translate(-540, -880); return
     calm = SH[k][2].__name__ in CALM; e = 0 if calm or k == 0 else math.exp(-u * 11); dx, dy = ((1, 0), (0, 1), (-1, 0), (0, -1))[k % 4]; z = 1 + (.03 if calm else .055) * u / max(d, 1.5) + .1 * e; x = 52 * e * dx; y = 46 * e * dy; fx, fy = 540, 880
     for b, kind, *o in BE:
         v = t - b
@@ -107,17 +125,23 @@ def frame(t):
     i = max(k for k in range(len(T0)) if t >= T0[k] - 1e-6); q = t - T0[i]; s = new(); c = s.getCanvas()
     if i < len(st.LINES):
         k = max(k for k in range(len(SH)) if t >= SH[k][0] - 1e-6); u = t - SH[k][0]; c.save(); hand(c, t); move(c, k, u, SH[k][1] - SH[k][0], t); closer(c, k, t); cam_ = c.getTotalMatrix(); scene(k).draw(c, u, SH[k][1] - SH[k][0]); SH[k][2].__name__ in cu.FORE and fore(c, cu.FORE[SH[k][2].__name__], u); c.restore(); s = done(s); c = s.getCanvas(); [(c.save(), f.world and c.concat(cam_), ch.lay(c, f, t - b, d_), c.restore()) for b, d_, f in DO if SH[k][0] - .1 <= b <= t < b + d_]; h = st.LINES[i][1]
+        for b, s_, x_, y_, sd, to in TG if CLR else ():
+            if SH[k][0] - .1 <= b <= t and t >= b + .25: c.save(); c.concat(cam_); cr.tag(c, s_, x_, y_, sd, to, snap(t, b + .25, .2)); c.restore()
+        if CLR:
+            a_ = i
+            while a_ and st.LINES[a_ - 1][1] == h: a_ -= 1
+            cr.header(c, h, snap(t, T0[a_] + .05, .18)); h = None
         fd = next(z[1] - z[0] for z in SH if z[3] == i); hE = fd - .16 if 1.6 < fd < 2.96 else 2.8  # a headline leaves with its own picture
         if h and .3 < q < hE + .2:
             k_ = 1 - snap(q, .3, .16) + snap(q, hE, .16); size = 100; f = skia.Font(tf('Anton-Regular'), size)
             while f.measureText(h) + 4 * len(h) > 900: size -= 2; f.setSize(size)
             w = (f.measureText(h) + 4 * len(h)) / 2 + 36; x = 540 - 1300 * k_; shape(c, [(x - w, 240), (x + w + 10, 230), (x + w, 358), (x - w - 10, 368)], '#0d0b14', .88); shape(c, [(x - w - 10, 368), (x - w, 240), (x - w + 12, 239), (x - w + 2, 367)], '#ffcf5a'); text(c, h, x, 336, size, '#fff4d6', track=4, maxw=960)
         slam(c, t); brand(c); hud(c, t)
-    else: ch.outro(c, q, SD[E_], st.NAME, st.NEXT, tA, tB, None if LAST or q < SD[E_] - 1.75 else teaser(), LAST)
+    else: ch.outro(c, q, SD[E_], st.NAME, st.NEXT, tA, tB, None if LAST or q < SD[E_] - ch.TAIL[0] else teaser(), LAST)
     for j, (b, kind) in enumerate(TR):
         if -ch.PRE[kind] <= t - b < ch.POST[kind]: ch.change(s, t - b, kind, j)
     for a, b, x in SUB:
-        if a <= t < b: cap(c, x, t)
+        if a <= t < b: (cr.caption if CLR else cap)(c, x, t)
     return s
 def cover():
     k, t, L, sub = st.COVER; sc = scene(k); sc.cover = 1; s = new(); sc.draw(s.getCanvas(), t, 3); sc.cover = 0; s = done(s); c = s.getCanvas()

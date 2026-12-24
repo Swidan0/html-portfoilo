@@ -354,3 +354,40 @@ class Away(B1):  # the same boats, running home
 class War(Hueys): pass
 SHOTS = [(1, '', C3), (1, 'Because', C4), (1, 'That might', Scope), (2, '', Rew), (2, 'August second', A1), (2, 'The destroyer', A2), (2, 'when three', B1), (3, '', B2), (3, 'The boats', Away), (3, 'And the damage', B3), (4, '', C1), (4, 'No moon', C2), (4, 'And the sonar', C3b), (4, 'Then another', Many), (5, '', D1), (5, 'Planes fly', D2), (5, 'And the pilots', D3), (5, 'No boats', Black), (6, '', E1), (6, 'He cables', E2), (7, '', F1), (7, 'That night', F2), (7, 'And the jets', F3), (8, '', G1), (8, 'a blank check', H1), (8, 'The House', G2), (8, 'The Senate', G3), (9, '', H2), (9, 'Then more', H3), (10, '', I1), (10, 'But there was', War), (10, 'Part three', I3)]
 CUTS = {C3b: 'torpedoes', I1: 'There was no', C3: 'start a war'}
+# ---------- the clear version: one idea a picture ----------
+import clear as cl_
+class MapNS(cl_.Map):  # one country, cut in two: red North, blue South. mo.W_ holds the seconds at which each half is named
+    def draw(s, c, t, d):
+        w = CUE.get('MapNS', [2.4, 4.2, 6.]); z = 1.0 + .03 * t / d; c.save(); c.translate(540, 900); c.scale(z, z); c.translate(-540, -900); put(c, s.sea); put(c, s.land); put(c, s.V); n, q = snap(t, w[1] - .1, .2), snap(t, w[2] - .1, .2); put(c, s.N, a=n) if n else None; put(c, s.S, a=q) if q else None
+        k = ease(t, w[0] - .1, w[0] + .5); x0, x1 = s.f((105.2, 17))[0], s.f((107.9, 17))[0]; k and line(c, x0, s.cy, lerp(x0, x1, k), s.cy, 14, '#ffffff'); c.restore()
+        for g, a, b, y, h in ((n, 'NORTH', 'COMMUNIST', 640, '#ff8a70'), (q, 'SOUTH', 'BACKED BY AMERICA', 1110, '#8cc4ff')):
+            if g: x = 850 + 260 * (1 - g); text(c, a, x, y, 130, h, track=4, a=g); text(c, b, x, y + 74, 58, '#ffffff', maxw=380, a=g)
+class MapShip(cl_.Map):  # where the ship is: in the sea beside the North
+    def __init__(s): super().__init__(150, 107.3, 18.6, 900); s.sh = ship_im((3, 4, '#ffffff'), ('#8fb4d8', '#5a86b4', '#24405c', '#dcecfa'))
+    def draw(s, c, t, d):
+        z = 1.0 + .04 * t / d; c.save(); c.translate(540, 900); c.scale(z, z); c.translate(-540, -900); put(c, s.sea); put(c, s.land); put(c, s.V); put(c, s.N); put(c, s.S); x, y = s.f((107.7, 19.2)); x += 60 - 40 * ease(t, 0, d)
+        for k in range(2): u = (t * .7 + k * .5) % 1; c.drawPath(ringc(x + 60, y + 6, 40 + 150 * u), skia.Paint(AntiAlias=True, Color=col('#8cc4ff', .8 * (1 - u)), Style=skia.Paint.kStroke_Style, StrokeWidth=7))
+        at(c, s.sh, x - 70, y - 66, .27, 60, 200); text(c, 'NORTH', *s.f((105.3, 20.2)), 100, '#ffffff', track=4); text(c, 'VIETNAM', *s.f((105.3, 19.72)), 60, '#ffffff', track=4); c.restore()
+class Torps(Scope):  # every dot is a sound he takes for a torpedo
+    n = 22
+class Calm2(C2):  # the lookout, rain only, nothing across his face
+    def draw(s, c, t, d): z = 1.02 + .05 * t / d; put(c, s.sky); s.sea.draw(c, t, 0, y=30 * math.sin(t * 1.5)); im = s.F.play(t, [(0, (-.9, 0), -.5), (.9, (.9, -.1), .55)], (.8,)); cam(c, im, 1, 0, 60 + 8 * math.sin(t * 1.5), z); cam(c, s.rail, 1.2, 0, 14 * math.sin(t * 1.5), z); rain(c, t, 140, '#c4c6ff', .35, 90)
+class Dark(Black):  # what the pilots see: moon, water, nothing
+    def draw(s, c, t, d): z = 1.12 - .08 * t / d; cam(c, s.sky, .1); c.drawCircle(800, 560, 60, fill('#e4e6ff')); s.sea.draw(c, t, 0, z); s.sea.draw(c, t, 1, z, a=20); glitter(c, t, 800, 1120, 1500, 16, 20, 140, '#c4caff', .5)
+class Cable(E2): L = ['FROM: MADDOX', 'TO: WASHINGTON', '', 'FREAK WEATHER EFFECTS', 'NO ACTUAL VISUAL SIGHTINGS']; draw = lambda s, c, t, d: E2.draw(s, c, t, d * .55)
+class Yes(G2):
+    def draw(s, c, t, d):
+        z = 1.1 - .06 * ease(t, 0, d); cam(c, s.b, .5, 0, 0, z); putm(c, s.ray, 0, 0, 1, .3)
+        for i, (im, dq) in enumerate(s.R): u = int(t > .2 + .15 * i); cam(c, im[u], .8 + .2 * i, 0, 0, z); cam(c, dq, .8 + .2 * i, 0, 0, z)
+        c.drawRoundRect(skia.Rect.MakeLTRB(200, 520, 880, 880), 24, 24, fill('#1f5fa8', .95)); counter(c, t, 0, 504, 540, 745, 230, '#ffffff', d=1.); text(c, 'YES', 540, 850, 90, '#ffffff', track=8)
+class No(G3):
+    def draw(s, c, t, d):
+        z = 1.02 + .06 * ease(t, 0, d); cam(c, s.b, .4, 0, 0, z); c.drawColor(col('#140a14', .45)); [cam(c, r, .6 + .1 * i, 0, 0, z) for i, r in enumerate(s.r)]; cam(c, s.dq, .75, 0, 0, z); putm(c, s.lt, 0, 0, 1, .42); cam(c, s.two[int(t > d * .5)], 1, 0, 0, z)
+        c.drawRoundRect(skia.Rect.MakeLTRB(330, 430, 750, 780), 24, 24, fill('#c4302a', .95)); text(c, '2', 540, 652, 230, '#ffffff'); text(c, 'NO', 540, 752, 90, '#ffffff', track=8)
+class Truth(I1):  # the report fills the picture, clear of the caption
+    def draw(s, c, t, d): z = 1.05 + .4 * ease(t, .9, 1.8); y = -330 * ease(t, .9, 1.8); c.save(); c.translate(540, 1300 + y); c.scale(z, z); c.translate(-(540 + 60 * ease(t, .9, 1.8)), -1300); super().draw(c, t, d); c.restore()
+class Open(War): pass
+CUE = {}  # filled by the renderer: spoken moments inside a shot
+SHOTS = [(1, '', Scope), (1, 'helped', Open), (2, '', MapNS), (3, '', A1), (3, 'sails near', MapShip), (3, 'Then three', B1), (4, '', B2), (4, 'and the boats', Away), (4, 'The damage', B3), (5, '', C1), (5, 'the crew', Calm2), (6, '', C3), (6, 'He hears', Torps), (7, '', D1), (7, 'Pilots fly', D2), (7, 'and see', D3), (7, 'Only black', Dark), (8, '', E1), (8, 'He tells', Cable), (9, '', F2), (9, 'he orders', F3), (10, '', G1), (10, 'Five hundred', Yes), (10, 'Only two', No), (11, '', H2), (11, 'Three years', H3), (12, '', Truth), (12, 'But the war', War)]
+CUTS = {Truth: 'there was no', C3: 'torpedoes'}
+CUES = {'MapNS': (2, ('split', 'The North', 'The South'))}

@@ -142,7 +142,7 @@ def make(n, st, T0, SD, D, LEAD, TOTAL, off, SH, mo):
     for (m, skip), t, d in zip(st.SCORE, T0, SD): sc.section(m, t + off, d, skip)
     stems = sc.render(n, TOTAL + off); mu = stems['s'] * 1.0 + stems['b'] * .9 + stems['p'] * 1.05 + stems['m'] * 1.1; r = np.random.default_rng(1); L = int(SR * 2.2); ir = np.column_stack([filt(r.normal(0, 1, L), 4200, 'low') * np.exp(-np.arange(L) / SR * 2.9) for _ in (0, 1)]); wet = np.column_stack([fftconvolve(mu[:, c], ir[:, c])[:N] for c in (0, 1)]); mu = mu / np.sqrt((mu ** 2).mean()) + .32 * wet / np.sqrt((wet ** 2).mean()); mu *= .1 / np.sqrt((mu ** 2).mean())
     v2 = n != '1' and n != 1
-    if v2: import fxkit; fxkit.CTX.update(CUT=mo.CUT_, BE=[(q[0] + off, q[1]) for q in mo.BE_], HU=[q + off for q in mo.HU_])
+    if v2: import fxkit; fxkit.CTX.update(CUT=mo.CUT_, BE=[(q[0] + off, q[1]) for q in mo.BE_], HU=[q + off for q in mo.HU_], CUE=getattr(mo, 'CUE', {}))
     P = lambda *a, **k: place(fx, n, *a, **k); importlib.import_module(f'fx{n}').cues(P, [(q[2].__name__, q[0] + off, q[1] - q[0]) for q in SH], T0, off, st, mo)
     import chaosfx; chaosfx.run(P, mo, off, 0. if v2 else -9.)
     if v2: return finish2(n, N, vo, fx, mu, [(b + off, s_) for b, s_ in mo.HUSH_], st)
