@@ -1,9 +1,10 @@
 from fxkit import *
 def cues(P, SH, T0, off, st, mo):
     K = lambda n, e=.5: CTX.get('CUT', {}).get(n, e)
-    S = {n: d for n, t, d in SH}; b1 = 2.15 if 2.15 < S['B1'] - .5 else S['B1'] * .62; X = [.5 + i * .19 for i in range(14)]; dig = every(.3, .72, 8); ham = every(.18, .46, 9); hi = 1.0
+    from collections import defaultdict; S = defaultdict(lambda: 2., {n: d for n, t, d in SH}); b1 = 2.15 if 2.15 < S['B1'] - .5 else S['B1'] * .62; X = [.5 + i * .19 for i in range(14)]; dig = every(.3, .72, 8); ham = every(.18, .46, 9); hi = 1.0
     c2 = K('H2', 1.)
     run(P, SH, T0, off, dict(
+        MapCu=[('wind_soft', None, 0, -22), ('ping' if 0 else 'tick', .5, .1, -10)], Under=[('march', None, 0, -17), ('dig', None, 0, -18), ('murmur', None, 0, -22)], Miles=[('dig', None, 0, -15), ('tick', every(.05, .11, 18), .05, -17, 0, .3)], Dog=[('dog', [.15, .8], .6, -8, 'h0', .2), ('jungle', None, 0, -20)], Dark=[('crawl', None, 0, -11), ('heart_fast', None, 0, -11)], Enemy=[('impact', .02, 1.6, -5), ('sub', .02, 1., -7), ('heart_fast', None, 0, -11)],
         A1=[('heli_by', None, 0, -7, 'l', -.2), ('heli_hover', None, 0, -13), ('birds', None, 0, -24)],
         A2=[('ptgun', [.33, 1.48], .5, -6, 'h0', .7), ('rico', [.42, .58, 1.6], .7, -11, 'h0', -.4), ('leaves', None, 0, -16), ('gear', .38, .7, -10), ('rifles', .8, 1.2, -10, 'h0', -.3)],
         A3=[('jungle', None, 0, -12), ('leaves', [.55, 1.25, 1.9], .5, -13), ('breath', None, 0, -18), ('exotic', .9, 1.4, -15, 'h0', .6)],
@@ -39,4 +40,4 @@ def cues(P, SH, T0, off, st, mo):
         Gas=[('gas', None, 0, -5)], Flood=[('splash', None, 0, -1), ('bigwave', None, 0, -8)],
         Still=[('cook', None, 0, -7), ('far_booms', None, 0, -12), ('dirt', .1, .9, -12)],
         Eyes=[('leaves', K('Eyes'), .5, -6, 'h0', .4), ('snake', K('Eyes') + .3, 1., -10, 'h0', .3), ('heart', None, 0, -8)],
-    ), [('jungle', 'A1', 'A2', -20), ('jungle', 'B1', 'B1', -15)], quiet=('D2', 'D3', 'D4', 'G2'), riser=('I1', 'F2'))
+    ))

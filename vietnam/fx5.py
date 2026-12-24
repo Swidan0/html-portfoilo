@@ -1,8 +1,9 @@
 from fxkit import *
 def cues(P, SH, T0, off, st, mo):
     K = lambda n, e=.5: CTX.get('CUT', {}).get(n, e)
-    S = {n: d for n, t, d in SH}; T = S['G1'] * .86
+    from collections import defaultdict; S = defaultdict(lambda: 2., {n: d for n, t, d in SH}); T = S['G1'] * .86
     run(P, SH, T0, off, dict(
+        Draft=[('murmur', None, 0, -20), ('boots' if 0 else 'thud', [K('Draft', 1.) + .1 + i * .28 for i in range(4)], .3, -9), ('gear', [K('Draft', 1.) + .1 + i * .28 for i in range(4)], .4, -13, 'h0', .3)],
         A1=[('studio', None, 0, -15), ('capsules', S['A1'] * .4, S['A1'] * .6, -6), ('murmur', None, 0, -20), ('ring', S['A1'] * .4, 1.2, -22)],
         A2=[('capsules', None, 0, -5), ('marbles', None, 0, -9), ('impact', S['A2'] * .66, 1.5, -11), ('tick', every(.05, .09, 18), .05, -17, 0, .3)],
         A3=[('click', .33, .15, -4), ('paper', .4, .7, -8), ('tick', every(.6, .111, 12), .05, -14, 0, 0), ('hush' if 0 else 'heart', None, 0, -14)],
@@ -38,4 +39,4 @@ Rew5=[('tick', every(.05, .13, 12), .05, -11), ('pages', .1, .8, -9), ('whoosh',
         Step=[('steps_hall', None, 0, -24), ('hum', None, 0, -31, 0), ('steps_dirt', [K('Step', 1.) + .14 + i * .07 for i in (0, 1, 2, 3)], .3, -7, 'h0', -.3), ('thud', [K('Step', 1.) + .34, K('Step', 1.) + .42], .3, -9)],
         Pres=[('static', None, 0, -29), ('hum', None, 0, -31, 0), ('switch', .02, .15, -8), ('thud', K('Pres', 3.), .4, -7), ('far_booms', K('Pres', 3.) + .1, 2., -9, 'l')],
         Keep=[('heli_away', None, 0, -13, 'l', .3), ('children', None, 0, -24), ('clock' if 0 else 'tick', every(.2, .5, 7), .05, -18)],
-    ), [('murmur', 'E1', 'E3', -22)], quiet=('A3', 'G2', 'G3', 'H3', 'D3'), riser=('G1', 'I2'))
+    ))

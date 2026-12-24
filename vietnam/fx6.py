@@ -1,8 +1,9 @@
 from fxkit import *
 def cues(P, SH, T0, off, st, mo):
     K = lambda n, e=.5: CTX.get('CUT', {}).get(n, e)
-    S = {n: d for n, t, d in SH}; T = K('E3'); F = K('F1'); hit = T + .59; n1 = S['B2'] * .55
+    from collections import defaultdict; S = defaultdict(lambda: 2., {n: d for n, t, d in SH}); T = K('E3'); F = K('F1'); hit = T + .59; n1 = S['B2'] * .55
     run(P, SH, T0, off, dict(
+        Gone=[('heli_away', None, 0, -7, 'l', .2), ('wind', None, 0, -16)], MapFall=[('wind_soft', None, 0, -20), ('tanks' if 0 else 'march', None, 0, -13), ('far_booms', None, 0, -15)],
         A1=[('far_booms', None, 0, -9), ('siren', None, 0, -18), ('heli_away', None, 0, -13, 'l', -.4), ('fire', None, 0, -20)],
         A2=[('tuning', .02, .9, -8), ('shortwave', None, 0, -14), ('hum', None, 0, -30, 0), ('tick', every(.1, .16, 9), .05, -15, 0, .4)],
         A3=[('static', None, 0, -28), ('wind_soft', None, 0, -14), ('ring', [.1, .9, 1.7], 1.2, -19), ('switch', .05, .2, -11)],
@@ -33,4 +34,4 @@ def cues(P, SH, T0, off, st, mo):
         Never=[('wind_eerie', None, 0, -11), ('heli_away', .0, 1.2, -13, 'l', .7)],
         Forgot=[('tick', every(.1, .5, 7), .06, -7, 0, -.2), ('wind', None, 0, -12), ('birds', None, 0, -18)],
         Come=[('heli_in', None, 0, -5, 'l', .3)],
-    ), [('crowd_agit', 'D1', 'D4', -22), ('heli_away', 'A1', 'B2', -26)], quiet=('A3', 'F3', 'G3', 'I1', 'I2'), riser=('C1', 'H1'))
+    ))

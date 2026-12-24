@@ -1,7 +1,7 @@
 from fxkit import *
 def cues(P, SH, T0, off, st, mo):
     K = lambda n, e=.5: CTX.get('CUT', {}).get(n, e)
-    S = {n: d for n, t, d in SH}; w = K('C1'); wa = [w + i * .35 for i in range(4) if w + i * .35 < S['C1'] - .2]
+    from collections import defaultdict; S = defaultdict(lambda: 2., {n: d for n, t, d in SH}); w = K('C1'); wa = [w + i * .35 for i in range(4) if w + i * .35 < S['C1'] - .2]
     run(P, SH, T0, off, dict(
         A1=[('party', None, 0, -9), ('firecrackers', .1, 1.8, -13, 'h0', -.4), ('gong', .02, 2.4, -11), ('cheer', .6, 2., -14), ('street_asia', None, 0, -16)],
         A2=[('dinner', None, 0, -11), ('dishes', [.3, 1.4], .6, -13, 'h0', .3), ('laugh', .5, 1.4, -13), ('kids', None, 0, -19)],
@@ -31,4 +31,4 @@ def cues(P, SH, T0, off, st, mo):
         Rew4=[('tuning', None, 0, -9), ('tick', every(.02, .07, 22), .05, -11, 0, .3)],
         Out=[('switch', every(.2, .22, 14, .1), .15, -9, 0, .4), ('wind_eerie', None, 0, -10)],
         General=[('studio', None, 0, -14), ('pen', .1, 1.6, -9), ('stamp', S['General'] * .62, .5, -3), ('applause', S['General'] * .66, .9, -12)],
-    ), [('mg_far', 'C1', 'C2', -22), ('far_booms', 'E1', 'E4', -20)], quiet=('E4', 'F1', 'G3', 'I1'), riser=('D1', 'C2'))
+    ))

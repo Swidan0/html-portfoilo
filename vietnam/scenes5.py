@@ -195,7 +195,7 @@ class Cake:  # nineteen candles
             h = 92; rect(c, x - 8, y - h, x + 8, y, ('#5ac0c8', '#ffcf5a', '#fff4e4')[i % 3]); on = t < out + abs(x - 540) / 2400; f = 1 + .15 * math.sin(t * 22 + i * 2)
             if on: oval(c, x, y - h - 24, 12, 26 * f, '#ff9a3a'); oval(c, x, y - h - 18, 6, 14 * f, '#fff4c0'); glow(c, x, y - h - 24, 130, '#ffc060', .5)
             else: v = t - out - abs(x - 540) / 2400; [c.drawCircle(x + 16 * math.sin(v * 3 + j + i), y - h - 20 - v * 200 - j * 34, 10 + j * 5, fill('#e8d8e4', max(0, .5 - v * .4) * (1 - j * .16))) for j in range(5)]
-        k = ease(t, out, out + .4); k and c.drawColor(col('#0a0618', .62 * k)); g = snap(t, out + .35, .16)
+        k = ease(t, out, out + .4); k and c.drawColor(col('#0a0618', getattr(s, 'dim', .62) * k)); g = snap(t, out + .35, .16)
         if g: c.save(); c.translate(540, 700 - 420 * (1 - g)); c.scale(1.7, 1.7); c.translate(0, 190); steel_front(c, '#6a7850', '#4a583c'); c.restore()
 class Pack:  # one duffel bag
     def __init__(s):
