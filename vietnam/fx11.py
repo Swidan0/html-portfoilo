@@ -1,0 +1,19 @@
+from fxkit import *
+def cues(P, SH, T0, off, st, mo):
+    from collections import defaultdict; S = defaultdict(lambda: 2., {n: d for n, t, d in SH}); A = CTX.get('CUE', {}).get('Arms') or [2., 2.8, 3.6]
+    run(P, SH, T0, off, dict(
+        Curtain=[('murmur', None, 0, -16), ('swoosh', .5, 1., -9), ('tank', .9, 0, -13)], Fuse=[('rocket', None, 0, -16), ('tick', every(.2, .4, 8), .05, -8)],
+        Dinner=[('dinner', None, 0, -8), ('sub', .7, 1.2, -7)], Boycott=[('steps_hall', None, 0, -13), ('stamp', .3, .5, -4), ('murmur', None, 0, -17)], Pyre=[('fire', None, 0, -5), ('crowd_mad', None, 0, -12), ('book' if 0 else 'thud', [.6, 1.3, 2.], .3, -11)],
+        Paper=[('paper', .02, .7, -6), ('stamp', S['Paper'] * .52, .5, -1), ('sub', S['Paper'] * .52, 1.2, -6)], Wed=[('birds', .02, S['Wed'] * .4, -12), ('collapse', S['Wed'] * .42, 1.6, -4), ('impact', S['Wed'] * .42 + .1, 1.4, -6)],
+        Arms=[('gear', None, 0, -14), ('fly' if 0 else 'jet_far' if 0 else 'airport', A[0], 1.2, -15), ('thud', [A[0], A[1], A[2]], .4, -4), ('tank', A[1], 1.2, -10), ('mortar', A[2] + .1, .6, -10)], Treaty=[('tank', None, 0, -7), ('paper', .1, .8, -8)],
+        Bridge=[('march', None, 0, -6), ('surf', None, 0, -18)], Rhine=[('whoosh', .2, .8, -9), ('ping', 1.1, .8, -14)], Watch=[('march', None, 0, -15), ('tick', every(.2, .6, 5), .05, -10)],
+        Stadium=[('crowd_big', None, 0, -7), ('steps_run', None, 0, -12)], SignDown=[('birds', None, 0, -12), ('metaldoor', S['SignDown'] * .3, .5, -13), ('thud', S['SignDown'] * .74, .4, -5)], Smiles=[('party', None, 0, -11), ('crowd_out', None, 0, -12), ('flag', None, 0, -14)], SignUp=[('wind', None, 0, -9), ('thud', S['SignUp'] * .72, .4, -4), ('crickets', None, 0, -18)],
+        ToAustria=[('whoosh', .1, .7, -8), ('march', None, 0, -14), ('thud', .8, .4, -6)], Motor=[('cheer', None, 0, -6), ('jeep', None, 0, -13)], Scrub=[('dishes' if 0 else 'splash', [.3, 1.4], .6, -12), ('murmur', None, 0, -11), ('wind', None, 0, -15)],
+        Czech=[('sub', .4, 1.2, -6), ('stamp', .9, .5, -5)], Four=[('fire_soft', None, 0, -10), ('murmur', None, 0, -12), ('pen', [.5, 1.3], .5, -10)], Give=[('paper', .1, .9, -4), ('sub', S['Give'] * .6, 1.2, -5)], Bench=[('tick', every(.2, .5, 6), .05, -7), ('murmur', None, 0, -20)],
+        Airfield=[('cheer', None, 0, -8), ('propeller' if 0 else 'wind', None, 0, -13)], Chamb=[('stamp', .35, .5, -4), ('crowd_out', None, 0, -15)], Burnt2=[('fire', None, 0, -7), ('sub', .1, 1.4, -5)],
+        Roofs=[('fire', None, 0, -4), ('crowd_agit', None, 0, -14), ('siren', None, 0, -19), ('stamp', S['Roofs'] * .35, .5, -6)], Broken=[('glass', [.05, .7], 1., -5), ('rattle', None, 0, -17)], Taken=[('steps_dirt', None, 0, -8), ('dogs', None, 0, -14), ('rain', None, 0, -16), ('truck', None, 0, -18)],
+        Visa=[('murmur', None, 0, -11), ('steps_hall', None, 0, -16), ('stamp', 1., .4, -12)], NoDoors=[('stamp', [.1 + i * S['NoDoors'] * .13 for i in range(6)], .4, -3)], Platform=[('ship_eng' if 0 else 'convoy', None, 0, -15), ('kids', None, 0, -15), ('murmur', None, 0, -13), ('ringbell', .2, 1., -14)], Alone=[('wind_soft', None, 0, -9), ('steps_hall', None, 0, -19)],
+        Prague=[('tanks', None, 0, -8), ('wind', None, 0, -12), ('crowd_mad', None, 0, -17)], Growing=[('thud', [.05, .4, .9], .4, -5), ('ping', 1.4, .9, -12)], NotStop=[('heart', None, 0, -7), ('sub', .05, 1.4, -5)],
+        Deal=[('murmur', None, 0, -15), ('camera' if 0 else 'switch', [.4, .9, 1.3], .2, -8), ('applause', None, 0, -17)], Halves=[('pen', .1, .7, -5), ('paper', .5, .8, -6), ('stamp', 1.3, .5, -3)],
+        Dawn=[('airraid', None, 0, -12), ('shells', [.1, .5], .8, -13), ('boom_deb', [.5, 1.1, 1.8], 2., -6), ('booms', None, 0, -11)], Declare=[('swoosh', [.15, S['Declare'] * .38], .5, -8), ('paper', [.4, S['Declare'] * .38 + .3], .6, -5), ('churchbell', .1, 0, -15)], WorldFire=[('fire', None, 0, -5), ('impact', .25, 1.8, -3), ('far_booms', None, 0, -11)],
+    ))
