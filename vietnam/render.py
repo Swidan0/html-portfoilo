@@ -137,7 +137,7 @@ if __name__ == '__main__':
     for a, b in zip(cuts, cuts[1:]): m = (a + b) // 2; jobs += [(a, m), (m, b)] if b - a > 110 else [(a, b)]
     jobs = [(k, a, b) for k, (a, b) in enumerate(jobs)]
     if 'mix' in sys.argv: import sound; sys.modules['render'] = sys.modules['__main__']; sound.make(n, st, T0, SD, D, LEAD, TOTAL, CF / FPS, SH, mo); sys.exit()
-    if 'part' in sys.argv: A_, B_ = map(float, sys.argv[3:5]); jobs_ = [j for j in jobs if j[2] > A_ * FPS + CF and j[1] < B_ * FPS + CF]
+    if 'part' in sys.argv: jobs_ = [j for j in jobs if any(q[2].__name__ in sys.argv[3].split(',') and j[1] < q[1] * FPS + CF and j[2] > q[0] * FPS + CF + 1 for q in SH)]  # redo named shots only
     else: jobs_ = jobs
     if 'mux' not in sys.argv:
       with Pool(4) as p: [print('seg', k, flush=True) for k in p.imap_unordered(work, sorted(jobs_, key=lambda j: j[1] - j[2]), 1)]

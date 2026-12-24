@@ -133,7 +133,7 @@ def finish2(n, N, vo, fx, mu, hush, st):
     g = np.ones(N); t = np.arange(N) / SR
     for b, s_ in hush: g = np.minimum(g, np.interp(t, [b - s_ - .18, b - s_, b - .015, b], [1, .05, .05, 1], left=1, right=1))
     fx = fx * (.12 + .88 * g[:, None]); mu = mu * g[:, None]; f = int(SR * 1.6); mu[-f:] *= np.linspace(1, 0, f)[:, None]
-    fx, mu = fx * getattr(st, 'FXG', 1.), mu * 1.45 * getattr(st, 'MUG', 1.); mix = B(vo[:, None] * 1.06 + fx + mu, HighpassFilter(26), Compressor(threshold_db=-7, ratio=1.5, attack_ms=15, release_ms=180), Limiter(threshold_db=-1.6, release_ms=120)); mix *= .72 / np.abs(mix).max(); sf.write(f'/root/fn/mix{n}.wav', mix, SR); dB = lambda x: round(20 * np.log10(np.sqrt((x ** 2).mean()) + 1e-9), 1)
+    fx, mu = fx * getattr(st, 'FXG', 1.), mu * 1.45 * getattr(st, 'MUG', 1.); mix = B(vo[:, None] * 1.06 + fx + mu, HighpassFilter(26), Compressor(threshold_db=-7, ratio=1.5, attack_ms=15, release_ms=180), Limiter(threshold_db=-1.6, release_ms=120)); mix *= getattr(st, 'PEAK', .72) / np.abs(mix).max(); sf.write(f'/root/fn/mix{n}.wav', mix, SR); dB = lambda x: round(20 * np.log10(np.sqrt((x ** 2).mean()) + 1e-9), 1)
     [sf.write(f'/root/fn/stem_{k}{n}.wav', x, SR) for k, x in (('fx', fx), ('mu', mu))]; v = e[:, 0] > .6; print('while speaking, dB: voice', dB(vo[v]), 'effects', dB(fx[v]), 'music', dB(mu[v]), '| in the gaps: effects', dB(fx[~v]), 'music', dB(mu[~v]))
 def make(n, st, T0, SD, D, LEAD, TOTAL, off, SH, mo):
     N = int((TOTAL + off) * SR); vo = np.zeros(N); fx = np.zeros((N, 2))
