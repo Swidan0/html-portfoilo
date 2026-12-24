@@ -3,7 +3,7 @@ def cues(P, SH, T0, off, st, mo):
     from collections import defaultdict; S = defaultdict(lambda: 2., {n: d for n, t, d in SH}); A = CTX.get('CUE', {}).get('Arms') or [2., 2.8, 3.6]
     run(P, SH, T0, off, dict(
         Curtain=[('murmur', None, 0, -16), ('swoosh', .5, 1., -9), ('tank', .9, 0, -13)], Fuse=[('rocket', None, 0, -16), ('tick', every(.2, .4, 8), .05, -8)],
-        Dinner=[('dinner', None, 0, -8), ('sub', .7, 1.2, -7)], Boycott=[('steps_hall', None, 0, -13), ('stamp', .3, .5, -4), ('murmur', None, 0, -17)], Pyre=[('fire', None, 0, -5), ('crowd_mad', None, 0, -12), ('book' if 0 else 'thud', [.6, 1.3, 2.], .3, -11)],
+        Dinner=[('dishes', None, 0, -11), ('sub', .7, 1.2, -7)], Boycott=[('steps_hall', None, 0, -13), ('stamp', .3, .5, -4), ('murmur', None, 0, -17)], Pyre=[('fire', None, 0, -5), ('crowd_mad', None, 0, -12), ('book' if 0 else 'thud', [.6, 1.3, 2.], .3, -11)],
         Paper=[('paper', .02, .7, -6), ('stamp', S['Paper'] * .52, .5, -1), ('sub', S['Paper'] * .52, 1.2, -6)], Wed=[('birds', .02, S['Wed'] * .4, -12), ('collapse', S['Wed'] * .42, 1.6, -4), ('impact', S['Wed'] * .42 + .1, 1.4, -6)],
         Arms=[('gear', None, 0, -14), ('fly' if 0 else 'jet_far' if 0 else 'airport', A[0], 1.2, -15), ('thud', [A[0], A[1], A[2]], .4, -4), ('tank', A[1], 1.2, -10), ('mortar', A[2] + .1, .6, -10)], Treaty=[('tank', None, 0, -7), ('paper', .1, .8, -8)],
         Bridge=[('march', None, 0, -6), ('surf', None, 0, -18)], Rhine=[('whoosh', .2, .8, -9), ('ping', 1.1, .8, -14)], Watch=[('march', None, 0, -15), ('tick', every(.2, .6, 5), .05, -10)],

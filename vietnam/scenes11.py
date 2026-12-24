@@ -13,7 +13,7 @@ class Curtain(Pic):  # a friendly word in front, a tank behind the curtain
         def b(c): P(c, '#4a3a4a', '#140e14'); rect(c, 130, 470, 950, 1330, '#1c2026'); glow(c, 560, 1100, 420, '#d8a070', .5); c.save(); c.translate(560, 1330); c.scale(1.55, 1.55); panzer(c); c.restore()
         s.planes = ((L(b, rim=(0, 3, '#ffd8a0')), .4),)
         def cur(c, q): g = [shape(c, [(540 + q * (410 - i * 52), 420), (540 + q * (362 - i * 52), 420), (540 + q * (372 - i * 58), 1330), (540 + q * (424 - i * 58), 1330)], '#8a2028' if i % 2 else '#a82a30') for i in range(8)]
-        s.c = [drawn(lambda c, q=q: cur(c, q), rim=(0, 3, '#ff9a80')) for q in (-1, 1)]; s.f = L(lambda c: (rect(c, 90, 400, 990, 460, '#c8a050'), ground(c, 1326, '#6a4a3a', '#1a0e0e')), rim=(0, 4, '#ffe0a8')); s.h = [L(lambda c, i=i: (front(c, 540, 1470, 1.3, {**AHF, 'mood': 'smile'}, 'hold', 0, mouth=i), rect(c, 350, 1050, 730, 1230, '#f4ecd8'), text(c, 'PEACE', 540, 1204, 150, '#2a6a8a', maxw=330), oval(c, 352, 1160, 24, 30, '#dcb090'), oval(c, 728, 1160, 24, 30, '#dcb090')), rim=(5, 5, '#fff0c8')) for i in (0, 1)]
+        s.c = [drawn(lambda c, q=q: cur(c, q), rim=(0, 3, '#ff9a80')) for q in (-1, 1)]; s.f = L(lambda c: (rect(c, 90, 400, 990, 460, '#c8a050'), ground(c, 1326, '#6a4a3a', '#1a0e0e')), rim=(0, 4, '#ffe0a8')); s.h = [L(lambda c, i=i: (front(c, 540, 1470, 1.3, {**AHF, 'mood': 'smile'}, 'down', 0, mouth=i), rect(c, 350, 1050, 730, 1230, '#f4ecd8'), text(c, 'PEACE', 540, 1204, 150, '#2a6a8a', maxw=330), oval(c, 352, 1160, 24, 30, '#dcb090'), oval(c, 728, 1160, 24, 30, '#dcb090')), rim=(5, 5, '#fff0c8')) for i in (0, 1)]
     def over(s, c, t, d): k = 130 * ease(t, .5, 1.7); put(c, s.c[0], -k - 20, 0); put(c, s.c[1], k + 20, 0); put(c, s.f); put(c, s.h[int(t * 4) % 2])
 def globe(c, x, y, r, t=0, sea='#2f6a80', land='#8aa070'):
     c.save(); c.clipPath(_poly([(x + r * math.cos(a), y + r * math.sin(a)) for a in np.linspace(0, 6.2832, 70)]), True); gshape(c, [(x - r, y - r), (x + r, y - r), (x + r, y + r), (x - r, y + r)], sea, dk(sea, .55))
@@ -49,6 +49,7 @@ class Arms(Pic):  # three rows that fill up
         s.planes = ((L(lambda c: (P(c, '#4a5458', '#12161a'), [(rect(c, 60, y, 1020, y + 16, '#8a9498'), rect(c, 60, y + 16, 1020, y + 40, '#2a3036')) for y in (740, 1040, 1370)]), rim=(0, 3, '#e8f0f0')), .8),); s.a = drawn(lambda c: fplane(c), 380, 180, 190, 90, rim=(-3, 4, '#ffffff')); s.b = drawn(lambda c: panzer(c), 600, 420, 300, 370, rim=(-4, 4, '#ffffff')); s.g = drawn(lambda c: cannon(c), 500, 340, 200, 190, rim=(-3, 4, '#ffffff'))
     def over(s, c, t, d):
         T = CUE.get('Arms') or [d * .44, d * .6, d * .76]
+        [at(c, im, 190 + i * 238, y, q, ox, oy, 0, .13 + .05 * math.sin(t * 3 - i)) for im, y, q, ox, oy in ((s.a, 660, .95, 190, 90), (s.b, 1040, .5, 300, 370), (s.g, 1280, .95, 200, 190)) for i in range(4) if t > .1 + i * .15]
         for r, (im, y, q, ox, oy, n) in enumerate(((s.a, 660, .95, 190, 90, 4), (s.b, 1040, .5, 300, 370, 4), (s.g, 1280, .95, 200, 190, 4))):
             for i in range(n): k = snap(t, T[r] + i * .1, .16); k > 0 and at(c, im, 190 + i * 238 - 600 * (1 - k), y, q, ox, oy)
 class Treaty(Pic):  # tank tracks across a promise
