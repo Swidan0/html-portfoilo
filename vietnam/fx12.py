@@ -2,6 +2,7 @@ from fxkit import *
 def cues(P, SH, T0, off, st, mo):
     from collections import defaultdict; S = defaultdict(lambda: 2., {n: d for n, t, d in SH})
     run(P, SH, T0, off, dict(
+        Hook=[('fire_soft', None, 0, -14), ('wind_soft', None, 0, -15), ('sub', mo.CUE['Hook'][0], 1.6, -9)],
         Sabbath=[('dishes', None, 0, -13), ('fire_soft', None, 0, -18)], SabbathEmpty=[('wind_eerie', None, 0, -8), ('tick', every(.3, .7, 6), .05, -9)],
         Speaker=[('tuning', .02, .7, -11), ('crowd_mad', None, 0, -14)], Laws=[('stamp', [.1 + i * S['Laws'] * .22 for i in range(3)], .4, -3)], Pane=[('glass', .22, 1.2, -3)], Boots=[('march', None, 0, -4), ('far_booms', None, 0, -12)],
         Armband=[('wind_soft', None, 0, -11), ('sub', .4, 1.2, -8)], Pushed=[('steps_dirt', None, 0, -7), ('murmur', None, 0, -12), ('dogs', None, 0, -17)], Closed=[('metaldoor', .1, 1., -5), ('wind', None, 0, -11)],

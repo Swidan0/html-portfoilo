@@ -1,7 +1,7 @@
 # Chalk & Chaos · Hitler, Part 1: The failed painter. (narration, date on screen, speed). Time order, short sentences, one fact each. No party symbols are drawn anywhere.
 CLEAR = True; SOFT = 1; SCENES = 'scenes8'
 LINES = [
- ('This young man wants to be a painter. Thirty two years later, he starts the deadliest war in history.', 'THE FAILED PAINTER', .82),
+ ('This failed painter became Hitler. In 1907, he only wants to make art. Thirty two years later, he starts the deadliest war in history.', 'THE FAILED PAINTER', (1.08, .82)),
  ('In a small town in Austria, right by the German border, a boy is born. His name is Adolf Hitler.', 'APRIL 20, 1889', .82),
  ('His father is strict, and beats him. His mother is gentle. | When he is thirteen, his father dies.', '1889 TO 1903', .82),
  ('At eighteen, he goes to Vienna. He wants to study at the art school. But his drawings are not good enough. They say no.', '1907', .82),

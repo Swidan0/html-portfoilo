@@ -2,6 +2,7 @@ from fxkit import *
 def cues(P, SH, T0, off, st, mo):
     from collections import defaultdict; S = defaultdict(lambda: 2., {n: d for n, t, d in SH})
     run(P, SH, T0, off, dict(
+        Hook=[('birds', .0, 1., -14), ('pen', [.05, .5], .4, -10), ('fire', mo.CUE['Hook'][0], 2.2, -6), ('thud', mo.CUE['Hook'][1], .5, -3), ('sub', mo.CUE['Hook'][1], 1.2, 0), ('boom_deb', mo.CUE['Hook'][1], 1.4, -9)],
         Hill=[('birds', None, 0, -9), ('wind_soft', None, 0, -16), ('pen', [.3, 1.1, 1.9], .5, -13)], Burnt=[('airraid', None, 0, -10), ('fire', None, 0, -8), ('boom_deb', [.3, 1.4], 1.4, -6, 'h0', .3), ('sub', .02, 1.2, -4)],
         Braunau=[('birds', None, 0, -12), ('churchbell', .1, 2.8, -11), ('surf', None, 0, -20)], Cradle=[('wind_soft', None, 0, -18), ('baby', .3, 1.3, -14)],
         Father=[('heart', None, 0, -9), ('metaldoor', .05, .8, -12), ('thud', [.72, 1.62], .3, -7)], Mother=[('fire_soft', None, 0, -11), ('crickets', None, 0, -20)], Grave13=[('wind', None, 0, -9), ('churchbell', .3, 2.4, -13)],

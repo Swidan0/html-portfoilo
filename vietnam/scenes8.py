@@ -140,6 +140,8 @@ class Home(Pic):  # grey streets full of men with nothing
 class Whisper(Pic):  # a shadow, an ear, one word
     def __init__(s): s.planes = ((L(lambda c: (wall(c, '#7a3a30', '#180a0c', tones=('#7e3e34', '#5a2a28')), ground(c, 1500, '#3a1c1a', '#0c0506')), rim=(0, 3, '#d87a5a')), .7),); s.sh = soft(lambda c: (c.translate(690, 1500), c.scale(-1.45, 1.45), person(c, fig((0, -330), (20, -540), (150, -470), (120, -300), (30, -9), (-50, -9), 8, 1, -1), dict(shirt='#140609', shirt2='#140609', pants='#140609', skin='#140609', hair='#140609', boots='#140609', hat=('hair', '#140609', '')), 'open')), 6); s.r = crowd(960, ((7, 1700, .95),), 'down', 1, ('#5a2c28', '#160a0c'), (0, 6, '#e08a5a'))
     def over(s, c, t, d): put(c, s.sh, 0, 0, a=.88 * ease(t, 0, .5)); show(c, s.r, t, 2, 2); bang(c, t, d * .6, 'A LIE', 340, 660, -8, size=150, a='#14121a', b='#ffcf5a', ink='#14121a')
-SHOTS = [(1, '', Hill), (1, 'Thirty two', Burnt), (2, '', Braunau), (2, 'a boy is born', Cradle), (3, '', Father), (3, 'His mother', Mother), (3, 'When he', Grave13), (4, '', Arrive), (4, 'He wants', Exam), (4, 'But his', Judges), (5, '', Winter), (5, 'Her doctor', Doctor), (5, 'Hitler sends', Thanks),
+from hooks import Hook1 as Hook
+thumb = Hook.thumb
+SHOTS = [(1, '', Hook), (1, 'In 1907', Hill), (1, 'Thirty two', Burnt), (2, '', Braunau), (2, 'a boy is born', Cradle), (3, '', Father), (3, 'His mother', Mother), (3, 'When he', Grave13), (4, '', Arrive), (4, 'He wants', Exam), (4, 'But his', Judges), (5, '', Winter), (5, 'Her doctor', Doctor), (5, 'Hitler sends', Thanks),
     (6, '', Steps), (6, 'He sleeps', Shelter), (6, 'He sells', Sell), (7, '', Press), (7, 'and some politicians', Mayor), (8, '', War14), (8, 'The crowds', Cheer), (8, 'Hitler joins', Enlist), (9, '', Wire), (9, 'He is wounded', Hurt), (9, 'He gets', Medal), (9, 'For the first', Belong), (10, '', Gas), (10, 'He lies', Blind), (11, '', News), (11, 'He is full', Hate), (12, '', Home), (12, 'And soon', Whisper)]
-CUTS = {}; CUES = {}
+CUTS = {}; CUES = dict(Hook=(1, ('painter', 'Hitler')))

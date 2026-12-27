@@ -2,6 +2,7 @@ from fxkit import *
 def cues(P, SH, T0, off, st, mo):
     from collections import defaultdict; S = defaultdict(lambda: 2., {n: d for n, t, d in SH})
     run(P, SH, T0, off, dict(
+        Hook=[('wind_eerie', .0, 1.2, -9), ('steps_hall', .1, .8, -10), ('swoosh', mo.CUE['Hook'][0], .7, -8), ('thud', mo.CUE['Hook'][1], .5, -2), ('sub', mo.CUE['Hook'][1], 1.3, 0), ('crowd_big', mo.CUE['Hook'][1], 1.4, -8)],
         Ladder=[('steps_hall', None, 0, -8), ('sub', .02, 1.2, -5)], Chess=[('wind_eerie', None, 0, -9), ('thud', .1, .4, -5)],
         Empty=[('steps_hall', None, 0, -17), ('murmur', None, 0, -19)], Golden=[('party', None, 0, -8)], Three=[('tick', every(.2, .25, 3), .05, -7), ('murmur', None, 0, -18)],
         Graph=[('thud', every(.5, .3, 5), .4, -3), ('sub', 1.7, 1., -5), ('wind', None, 0, -17)], Bank=[('crowd_mad', None, 0, -9), ('metaldoor', .05, .9, -7)], Factory=[('gear', .02, 1.2, -10), ('wind', None, 0, -9)], Sign=[('wind', None, 0, -11), ('murmur', None, 0, -16)],

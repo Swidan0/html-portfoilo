@@ -178,7 +178,9 @@ class Away(Pic):  # curtains close, one after another
     def over(s, c, t, d):
         for i, (x, y) in enumerate([(x, y) for y in (460, 860) for x in (90, 420, 750)]): put(c, s.p[i]); k = ease(t, .2 + i * d * .1, .55 + i * d * .1) * 121; [(rect(c, *q, y, q[0] + 1, y, '#000000') if 0 else rect(c, q[0], y, q[1], y + 300, '#8a5a5a'), [line(c, u, y, u, y + 300, 3, '#6a4246') for u in np.arange(q[0] + 14, q[1], 26)]) for q in ((x, x + k), (x + 240 - k, x + 240))] if k > 0 else None
         put(c, s.g[int(t * 4) % 2])
-SHOTS = [(1, '', Ladder), (1, 'Five years', Chess), (2, '', Empty), (2, 'But life', Golden), (2, 'In the election', Three), (3, '', Graph), (3, 'Banks', Bank), (3, 'Factories', Factory), (3, 'Millions', Sign), (4, '', Listen), (4, 'Hitler flies', Plane), (4, 'He promises', Mikes), (4, 'And he blames', Point),
+from hooks import Hook3 as Hook
+thumb = Hook.thumb
+SHOTS = [(1, '', Hook), (1, 'In 1928', Ladder), (1, 'In 1933', Chess), (2, '', Empty), (2, 'But life', Golden), (2, 'In the election', Three), (3, '', Graph), (3, 'Banks', Bank), (3, 'Factories', Factory), (3, 'Millions', Sign), (4, '', Listen), (4, 'Hitler flies', Plane), (4, 'He promises', Mikes), (4, 'And he blames', Point),
     (5, '', Climb), (5, 'Now he has', Biggest), (6, '', Most), (6, 'He cannot', Doors), (6, 'President', Hinden), (7, '', Salon), (7, 'We will', Puppet), (8, '', Sworn), (8, 'And nobody', Cut), (9, '', Dome), (9, 'Hitler blames', Accuse), (9, 'The next day', Rights), (9, 'Now, the', Knock),
     (10, '', Camp), (10, 'Then comes', NewLaw), (10, 'Armed', Chamber), (10, 'Only one', Brave), (11, '', Banned), (11, 'The radio', Radio), (11, 'say only', Same), (12, '', Cars), (12, 'He thinks', List), (13, '', Coffin), (13, 'And every', Oath), (13, 'Not to', Name), (14, '', NoArmy), (14, 'and people', Away)]
-CUTS = {Climb: 'Then thirty'}; CUES = {}
+CUTS = {Climb: 'Then thirty'}; CUES = dict(Hook=(1, ('loser', 'dictator')))

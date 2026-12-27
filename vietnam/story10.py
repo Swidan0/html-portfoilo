@@ -1,7 +1,7 @@
 # Chalk & Chaos · Hitler, Part 3: How he got power. (narration, date on screen, speed). Time order, short sentences, one fact each. No party symbols are drawn anywhere.
 CLEAR = True; SOFT = 1; SCENES = 'scenes10'
 LINES = [
- ('In 1928, almost nobody votes for Hitler. Five years later, he rules Germany. This is how.', 'HOW HE GOT POWER', .82),
+ ('In five years, he went from loser to dictator. In 1928, almost nobody votes for Hitler. In 1933, he rules Germany. This is how.', 'HOW HE GOT POWER', (1.12, .82)),
  ('After prison, he builds up his party again. But life in Germany is getting better. In the election, he gets less than three votes out of a hundred.', '1925 TO 1928', .82),
  ('Then the world economy crashes. Banks close. Factories stop. Millions of Germans lose their jobs.', '1929 TO 1932', .82),
  ('Now they listen. Hitler flies from city to city. He promises work, and bread. And he blames the Jews.', '1932', .82),

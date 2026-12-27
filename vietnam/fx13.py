@@ -2,6 +2,7 @@ from fxkit import *
 def cues(P, SH, T0, off, st, mo):
     from collections import defaultdict; S = defaultdict(lambda: 2., {n: d for n, t, d in SH})
     run(P, SH, T0, off, dict(
+        Hook=[('crowd_big', .0, 1.2, -7), ('swoosh', mo.CUE['Hook'][0] - .1, .6, -4), ('thud', mo.CUE['Hook'][0] + .42, .5, -2), ('sub', mo.CUE['Hook'][0] + .42, 1.3, 0), ('booms', mo.CUE['Hook'][0] + .5, 1.6, -8), ('rubble', mo.CUE['Hook'][1], .8, -9)],
         Throne=[('crowd_big', None, 0, -8), ('flag', None, 0, -14)], Under=[('booms', None, 0, -7), ('rubble', [.4, 1.2, 1.9], .9, -10)],
         MapHand=[('pen', .15, 1., -5), ('fire_soft', None, 0, -16)], Endless=[('march', None, 0, -7), ('tanks', None, 0, -14)], Leaves=[('paper', [S['Leaves'] * i / 4.6 for i in (1, 2, 3)], .5, -4), ('wind', S['Leaves'] * .5, 0, -11)],
         Stuck=[('wind', None, 0, -4), ('jeep', .2, 1.2, -14)], Shiver=[('wind', None, 0, -6), ('heart', None, 0, -11)], Domes=[('wind', None, 0, -7), ('far_booms', None, 0, -14)], America=[('shiphorn', .1, 1.8, -8), ('flag', None, 0, -11), ('surf', None, 0, -15)],

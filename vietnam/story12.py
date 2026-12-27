@@ -1,7 +1,7 @@
 # Chalk & Chaos · Hitler, Part 5: The Holocaust. Victims are shown with respect; no killing and no bodies are drawn. (narration, date on screen, speed). Time order, short sentences, one fact each. No party symbols are drawn anywhere.
 CLEAR = True; SOFT = 1; SCENES = 'scenes12'
 LINES = [
- ('Before the war, millions of Jewish families live all over Europe. Six years later, almost two out of three of them are dead. This is what happened.', 'THE HOLOCAUST', .82),
+ ('Six million people. Each one had a name. Before the war, millions of Jewish families live all over Europe. Six years later, almost two out of three of them are dead. This is what happened.', 'THE HOLOCAUST', (1., 1., .82)),
  ('It started with words. Jews were blamed for everything. Then came laws. Then broken glass. And now, war.', '1933 TO 1939', .82),
  ('In Poland, Jews must wear a star. They are pushed into closed parts of the city, called ghettos. In Warsaw, four hundred thousand people live behind a wall.', '1940', .82),
  ('There is almost no food. Small children climb through holes in the wall, to bring back bread. In two years, eighty three thousand people die.', '1940 TO 1942', .82),

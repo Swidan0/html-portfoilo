@@ -1,7 +1,7 @@
 # Chalk & Chaos · Hitler, Part 4: The road to war. (narration, date on screen, speed). Time order, short sentences, one fact each. No party symbols are drawn anywhere.
 CLEAR = True; SOFT = 1; SCENES = 'scenes11'
 LINES = [
- ('Hitler tells the world that he wants peace. Six years later, he starts a world war. This is how.', 'THE ROAD TO WAR', .82),
+ ('He promised peace. He planned war. Hitler tells the world that he wants peace. Six years later, he starts a world war. This is how.', 'THE ROAD TO WAR', (1.1, 1.1, .82)),
  ('First, he attacks people at home. Nazis stand in front of Jewish shops. Do not buy here, they say. And students burn books.', 'SPRING 1933', .82),
  ('Then, new laws. Jews are not citizens anymore. And a Jew may not marry a German who is not Jewish.', 'SEPTEMBER 1935', .82),
  ('At the same time, he builds a giant army. Planes. Tanks. Guns. A treaty forbids it. But nobody stops him.', '1935', .82),

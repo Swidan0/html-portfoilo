@@ -1,7 +1,7 @@
 # Chalk & Chaos · Hitler, Part 6: The end in Berlin. (narration, date on screen, speed). Time order, short sentences, one fact each. No party symbols are drawn anywhere.
 CLEAR = True; SOFT = 1; SCENES = 'scenes13'
 LINES = [
- ('In 1942, Hitler rules most of Europe. Three years later, he hides in a bunker under Berlin. This is how he lost.', 'THE END IN BERLIN', .82),
+ ('He ruled Europe. He died in a bunker. In 1942, Hitler rules most of Europe. Three years later, he hides in a bunker under Berlin. This is how he lost.', 'THE END IN BERLIN', (1.1, 1.1, .82)),
  ('His biggest mistake is Russia. In June 1941, he sends more than three million soldiers. He thinks it will be over before winter.', 'JUNE 22, 1941', .82),
  ('But winter comes. His soldiers have no winter clothes. They freeze, right outside Moscow. And then, America joins the war.', 'DECEMBER 1941', .82),
  ('At Stalingrad, one of his armies is trapped. Hitler says: never give up. But they have no food. Ninety one thousand men give up. Only about six thousand ever come home.', 'FEBRUARY 1943', .82),

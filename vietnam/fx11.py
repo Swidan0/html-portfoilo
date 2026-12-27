@@ -2,6 +2,7 @@ from fxkit import *
 def cues(P, SH, T0, off, st, mo):
     from collections import defaultdict; S = defaultdict(lambda: 2., {n: d for n, t, d in SH}); A = CTX.get('CUE', {}).get('Arms') or [2., 2.8, 3.6]
     run(P, SH, T0, off, dict(
+        Hook=[('birds', .0, 1.1, -10), ('tick', [mo.CUE['Hook'][0] + .05, mo.CUE['Hook'][0] + .2, mo.CUE['Hook'][0] + .35], .05, -4), ('paper', mo.CUE['Hook'][0], .4, -6), ('thud', mo.CUE['Hook'][1], .5, -2), ('sub', mo.CUE['Hook'][1], 1.3, 0), ('booms', mo.CUE['Hook'][1], 1.3, -6)],
         Curtain=[('murmur', None, 0, -16), ('swoosh', .5, 1., -9), ('tank', .9, 0, -13)], Fuse=[('rocket', None, 0, -16), ('tick', every(.2, .4, 8), .05, -8)],
         Dinner=[('dishes', None, 0, -11), ('sub', .7, 1.2, -7)], Boycott=[('steps_hall', None, 0, -13), ('stamp', .3, .5, -4), ('murmur', None, 0, -17)], Pyre=[('fire', None, 0, -5), ('crowd_mad', None, 0, -12), ('book' if 0 else 'thud', [.6, 1.3, 2.], .3, -11)],
         Paper=[('paper', .02, .7, -6), ('stamp', S['Paper'] * .52, .5, -1), ('sub', S['Paper'] * .52, 1.2, -6)], Wed=[('birds', .02, S['Wed'] * .4, -12), ('collapse', S['Wed'] * .42, 1.6, -4), ('impact', S['Wed'] * .42 + .1, 1.4, -6)],
