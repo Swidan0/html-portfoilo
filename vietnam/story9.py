@@ -1,7 +1,7 @@
 # Chalk & Chaos · Hitler, Part 2: The lie. (narration, date on screen, speed). Time order, short sentences, one fact each. No party symbols are drawn anywhere.
 CLEAR = True; SOFT = 1; SCENES = 'scenes9'
 LINES = [
- ('This is how one lie made Hitler famous. The lie says: Germany did not lose the war. It was betrayed.', 'THE LIE', .82),
+ ('One lie turned a nobody into Hitler. The lie says: Germany did not lose the war. It was betrayed.', 'THE LIE', (1.12, .82)),
  ('Here is the truth. By the end of 1918, the German army is beaten. Its own top generals ask for peace.', 'AUTUMN 1918', .82),
  ('But later, the same generals tell a different story. Our army was never beaten, they say. It was stabbed in the back.', '1919', .82),
  ('Many people blame the Jews. But a hundred thousand Jewish soldiers fought for Germany. Twelve thousand of them died.', '1919', .82),

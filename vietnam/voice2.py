@@ -16,7 +16,7 @@ for arg in sys.argv[1:]:
         cuts = [(p_, .9 if a_ and not b_ and getattr(m, 'CLEAR', 0) and src is m.END else .42 if a_ and not b_ else .36) for a_, big in enumerate(src.split('|')) for b_, p_ in enumerate(re.split(r'(?<=[.?!:]) +', big.strip()) if getattr(m, 'CLEAR', 0) else [big])]  # clear version: a breath after every sentence
         for j, (part, rest) in enumerate(cuts):
             if j: au.append(np.zeros(int(rest * 24000))); off += rest
-            for r in kp(say(part.strip()), voice='am_fenrir', speed=sp):
+            for r in kp(say(part.strip()), voice='am_fenrir', speed=sp if not isinstance(sp, tuple) else sp[min(j, len(sp) - 1)]):
                 a = r.audio.numpy(); e = np.abs(a) > .012; k0 = max(0, int(e.argmax()) - 240); k1 = min(len(a), len(a) - int(e[::-1].argmax()) + 700)
                 toks += [(k.text, off + max(0, k.start_ts - k0 / 24000), off + k.end_ts - k0 / 24000) for k in r.tokens if k.start_ts is not None and k.end_ts is not None]; au.append(a[k0:k1]); off += (k1 - k0) / 24000
         x = resample_poly(np.concatenate(au), 147, 80).astype(np.float32); x = x / np.sqrt((x[np.abs(x) > .02] ** 2).mean()) * .12; sf.write(f'vo/e{n}_{i}.wav', B()(x[None], 44100)[0], 44100)

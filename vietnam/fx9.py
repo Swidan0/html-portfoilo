@@ -2,7 +2,8 @@ from fxkit import *
 def cues(P, SH, T0, off, st, mo):
     from collections import defaultdict; S = defaultdict(lambda: 2., {n: d for n, t, d in SH})
     run(P, SH, T0, off, dict(
-        Stage=[('crowd_agit', None, 0, -8), ('sub', .02, 1.2, -4)], Flags=[('wind_eerie', None, 0, -10), ('swoosh', S['Flags'] * .3, .5, -9), ('thud', S['Flags'] * .3 + .3, .4, -5)],
+        Hook=[('heart', .0, .9, -8), ('swoosh', mo.CUE['Hook'][0] - .1, .5, -5), ('paper', mo.CUE['Hook'][0], .5, -5), ('thud', mo.CUE['Hook'][1], .5, -2), ('sub', mo.CUE['Hook'][1], 1.2, 0), ('crowd_mad', mo.CUE['Hook'][1], 1.2, -7)],
+        Stage=[('crowd_agit', None, 0, -8)], Flags=[('wind_eerie', None, 0, -10), ('swoosh', S['Flags'] * .3, .5, -9), ('thud', S['Flags'] * .3 + .3, .4, -5)],
         Beaten=[('rain', None, 0, -9), ('far_booms', None, 0, -13)], Generals=[('steps_hall', None, 0, -16), ('paper', .1, .7, -9), ('stamp', S['Generals'] * .55, .5, -4)],
         Press2=[('murmur', None, 0, -11), ('click', [.3, .9, 1.5, 2.1], .12, -4), ('pop', [.32, .92, 1.52], .16, -16)], Poster=[('paper', [.1, .45, .8], .6, -7), ('thud', [.15, .5, .85], .3, -8), ('street_asia' if 0 else 'murmur', None, 0, -14)],
         Blame=[('crowd_mad', None, 0, -9), ('heart', None, 0, -15)], Jews14=[('march', None, 0, -12), ('far_booms', None, 0, -18)], Stones=[('birds', None, 0, -13), ('churchbell', .1, 2.4, -12), ('wind_soft', None, 0, -14)],

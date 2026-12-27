@@ -5,6 +5,31 @@ SOL = dict(top='#6c7664', hat=('steel', '#4f584a', '#384036'), pants='#565f52', 
 SOUT = dict(skin='#e2b898', top='#6a7262', pants='#5a6252', hair='#1d1512', hs='short', tash=2, belt='#2a1c14', look=0)
 GEN = dict(top='#4a5650', pants='#3a4440', hat=('peak', '#4a5650', '#343e3a'), belt='#1c1614', col='#a83a34', tash=1, hs='short')
 BROWN = dict(top='#8a6a42', pants='#5a4630', hat=('peak', '#8a6a42', '#6a4e30'), belt='#2a1a10', hs='short', skirt=0)
+def P(c, a, b): gshape(c, [(-90, -90), (1170, -90), (1170, 2010), (-90, 2010)], a, b)
+class Hook(Pic):  # two seconds: a quiet blue face, one tear down the middle, a shouting red face. The same picture, torn in half, is the thumbnail
+    POS, Z = (540, 905), 2.45
+    def __init__(s):
+        s.B = L(lambda c: (P(c, '#3a5670', '#0a121c'), glow(c, 200, 700, 620, '#7aa6c8', .4))); s.R = L(lambda c: (P(c, '#c01c1c', '#2a0406'), [shape(c, [(540, 900), (540 + 1700 * math.cos(a), 900 + 1700 * math.sin(a)), (540 + 1700 * math.cos(a + .13), 900 + 1700 * math.sin(a + .13))], '#ff5a24', .5) for a in np.linspace(0, 6.28, 17)[:-1]], glow(c, 700, 860, 700, '#ffb040', .5)))
+        A = {**AH, 'iris': '#5a7a94'}; s.b = Face(A, ('#5a6a78', '#3e4a58', '#7a8a98'), ('btn',), None, s.POS, s.Z, (-330, 330, '#cfe6ff', '#060c16', .4, .5), ('#c2d6ea', '#4c6078'), (-8, 6, '#cfe8ff'), brow=-.8, pre=s.top)
+        RED_ = lambda *g: Face({**AH, 'chin': 176, 'face': AH['face'] + list(g)}, ('#7a4a2a', '#4e2c1a', '#a06a3a'), ('btn',), None, s.POS, s.Z, (-330, 330, '#ffc890', '#2a0404', .5, .4), ('#ffe6d0', '#c0604a'), (8, 6, '#ffd060'), brow=1.25, pre=s.top, post=tiecoat('#7a4a2a', '#4e2c1a')); s.r = RED_(); s.q = RED_(s.roar); s.f = drawn(lambda c: (limb(c, [(0, 1100), (0, 60)], 130, 84, '#1a0608'), rect(c, -50, 96, 50, 120, '#3a0c0c'), shape(c, [(-58, 40), (-66, -40), (-40, -72), (44, -72), (66, -36), (60, 40), (30, 70), (-34, 70)], '#2a0a0a'), [line(c, -34 + i * 24, -66, -36 + i * 24, -14, 4, '#120406') for i in range(1, 4)], shape(c, [(-66, -4), (20, 6), (24, 34), (-58, 30)], '#3a1010')), 260, 1240, 130, 110, rim=(-5, 5, '#ffb040'))
+    top = staticmethod(lambda c: shape(c, [(-108, -160), (-84, -214), (0, -236), (84, -214), (108, -160)], '#dcb090'))
+    roar = staticmethod(lambda c, f: (shape(c, [(f - 46, 90), (f - 30, 82), (f, 88, f + 30, 82), (f + 46, 90), (f + 50, 122), (f + 28, 160), (f - 28, 160), (f - 50, 122)], '#2c0a0c'), shape(c, [(f - 40, 91), (f - 28, 86), (f, 91, f + 28, 86), (f + 40, 91), (f + 36, 105), (f - 36, 105)], '#f6ecd8'), shape(c, [(f - 26, 157), (f - 20, 140), (f, 132, f + 20, 140), (f + 26, 157)], '#a8383a'), [line(c, f + q * 60, 78, f + q * 70, 128, 3, '#7a3426', .8) for q in (-1, 1)], [line(c, f + q * 7, -62, f + q * 11, -40, 3.4, '#7a3426') for q in (-1, 1)]))
+    def tear(s, x): return [(x + (34 if i % 2 else -34) * (1 + .5 * math.sin(i * 2.3)) + 14 * math.sin(i * 1.7), -60 + i * 118) for i in range(18)]
+    def blue(s, c, t, z): cam(c, s.B, .3, 0, 0, z); cam(c, s.b.im((0, .35), int(.62 < t < .72), 0, 0), 1, 0, 0, z)
+    def red(s, c, t, z, m, k): cam(c, s.R, .3, 0, 0, z); [at(c, s.f, x, y + 700 * (1 - snap(t, a, .18)) + 14 * math.sin(t * 15 + x), q, 130, 110, g) for x, y, q, a, g in k]; cam(c, (s.q.im((0, 0), 0, 0, 0) if m > .8 else s.r.im((0, 0), 0, m, 0)), 1, 0, 0, z)
+    def split(s, c, x, a, b):  # a on the left, b on the right of a paper tear
+        T = s.tear(x); a(); c.save(); p = skia.Path(); p.moveTo(*T[0]); [p.lineTo(*q) for q in T[1:]]; p.lineTo(1300, 2100); p.lineTo(1300, -200); p.close(); c.clipPath(p, True); b(); c.restore(); shape(c, [(u - 15 - 6 * (i % 3), v) for i, (u, v) in enumerate(T)] + [(u + 11 + 5 * (i % 2), v) for i, (u, v) in enumerate(T)][::-1], '#fff6dc')
+    F = ((120, 640, 1.0, 0, -8), (950, 560, 1.1, .06, 7), (40, 1010, 1.25, .1, -4), (1030, 1000, 1.3, .03, 5))
+    def draw(s, c, t, d):
+        T1, T2 = CUE.get('Hook') or (d * .35, d * .7); z = 1.02 + .05 * t / d; k = ease(t, T1 - .04, T2 - .04); g = snap(t, T2, .09)
+        m = 1. if t < T2 + .45 else (.5, 1.)[int(t * 9) % 2]
+        if t < T1 - .04: s.blue(c, t, z)
+        elif t < T2: s.split(c, 1200 - 660 * snap(t, T1 - .04, .16) + 5 * math.sin(t * 60), lambda: s.blue(c, t, z), lambda: s.red(c, t, z, (.5, .9, .7)[int(t * 9) % 3], ()))
+        else: e = math.exp(-(t - T2) * 9); c.save(); c.translate(26 * e * math.sin(t * 70), 20 * e * math.cos(t * 55)); s.red(c, t, z + .035 * g + .03 * (t - T2), m, [(x, y, q, T2 + a, h) for x, y, q, a, h in s.F]); c.restore(); e > .35 and rect(c, -200, -200, 1300, 2200, '#fff0c0', .5 * (e - .35))
+def thumb(c):  # before | after, two words
+    s = Hook(); s.split(c, 540, lambda: s.blue(c, 0, 1.), lambda: s.red(c, 9, 1., 1., s.F[1::2]))
+    for w, x, h, i, g in (('BEFORE', 205, '#d8ecff', '#12263a', -4), ('AFTER', 878, '#ffcf3a', '#5a0808', 4)): c.save(); c.translate(x, 1262); c.rotate(g); rect(c, -164, -56, 172, 66, '#000000', .45); rect(c, -170, -62, 166, 58, h); text(c, w, -2, 40, 108, i, maxw=300, track=2); c.restore()
+    c.save(); c.translate(0, -42); shape(c, [(-10, 1412), (1090, 1372), (1090, 1712), (-10, 1748)], '#0a0810'); shape(c, [(-10, 1398), (1090, 1358), (1090, 1376), (-10, 1416)], '#ffcf3a'); shape(c, [(-10, 1744), (1090, 1708), (1090, 1726), (-10, 1762)], '#ffcf3a'); c.save(); c.translate(540, 1560); c.rotate(-2); text(c, 'ONE LIE', 8, 128, 340, '#c01c1c', maxw=980); text(c, 'ONE LIE', 0, 118, 340, '#ffffff', maxw=980); c.restore(); c.restore()
 class Stage(Pic):  # one man, one lamp, one sentence
     def __init__(s):
         s.planes = ((L(lambda c: (wall(c, '#6a2a22', '#14070a'), rect(c, 150, 480, 930, 1040, '#efe2c0'), rect(c, 150, 480, 930, 506, '#b3262a'), rect(c, 150, 1014, 930, 1040, '#b3262a'), text(c, 'WE WERE', 540, 720, 190, '#2a2024', maxw=700), text(c, 'BETRAYED', 540, 940, 210, '#b3262a', maxw=700), ground(c, 1420, '#3a1a18', '#0c0506')), rim=(0, 3, '#ffc890')), .5),)
@@ -151,7 +176,7 @@ class Ballot(Pic):  # a gun goes down, a voting paper goes in
         else:
             u = t - d * .42 - .18; y = 760 + 250 * ease(u, .1, .7); c.save(); c.clipRect(skia.Rect.MakeLTRB(0, 0, 1080, 928)); at(c, s.p, 540, y, 1.05, 130, 170, 3 * math.sin(u * 4)); c.restore(); put(c, s.b)
             if u < .1: pass
-SHOTS = [(1, '', Stage), (1, 'The lie says', Flags), (2, '', Beaten), (2, 'Its own', Generals), (3, '', Press2), (3, 'It was stabbed', Poster), (4, '', Blame), (4, 'But a', Jews14), (4, 'Twelve', Stones), (5, '', Office), (5, 'It sends', Backroom), (6, '', Shout), (6, 'The party', Clap),
+SHOTS = [(1, '', Hook), (1, 'The lie says', Stage), (1, 'Germany did', Flags), (2, '', Beaten), (2, 'Its own', Generals), (3, '', Press2), (3, 'It was stabbed', Poster), (4, '', Blame), (4, 'But a', Jews14), (4, 'Twelve', Stones), (5, '', Office), (5, 'It sends', Backroom), (6, '', Shout), (6, 'The party', Clap),
     (7, '', Mirror), (7, 'He tells', Fill), (8, '', Paint), (8, 'Soon', Leader), (8, 'His men', Brawl), (9, '', Barrow), (9, 'In Berlin', Loaf), (9, 'People are', Hungry), (10, '', Clock), (10, 'His men', Around), (10, 'He walks', Shot1), (11, '', March), (11, 'The police', Fire23), (11, 'Hitler runs', Run),
     (12, '', Arrest), (12, 'But the', Judge), (12, 'and he is free', Free), (13, '', Book), (13, 'And he learns', Cell2), (13, 'Next time', Ballot)]
-CUTS = {}; CUES = {}
+CUTS = {}; CUES = dict(Hook=(1, ('turned', 'Hitler')))

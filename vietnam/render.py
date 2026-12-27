@@ -131,7 +131,7 @@ def frame(t):
         if CLR:
             a_ = i
             while a_ and st.LINES[a_ - 1][1] == h: a_ -= 1
-            nd = getattr(cu, 'DATES', {}).get(SH[k][2].__name__); pv = getattr(cu, 'DATES', {}).get(SH[k - 1][2].__name__) if k else None; cr.header(c, nd or h, snap(t, (SH[k][0] if nd and nd != pv else -9 if nd else T0[a_]) + .05, .18)); h = None
+            nd = getattr(cu, 'DATES', {}).get(SH[k][2].__name__); pv = getattr(cu, 'DATES', {}).get(SH[k - 1][2].__name__) if k else None; SH[k][2].__name__ not in getattr(cu, 'NOHEAD', ()) and cr.header(c, nd or h, snap(t, (SH[k][0] if nd and nd != pv else -9 if nd else T0[a_]) + .05, .18)); h = None
         fd = next(z[1] - z[0] for z in SH if z[3] == i); hE = fd - .16 if 1.6 < fd < 2.96 else 2.8  # a headline leaves with its own picture
         if h and .3 < q < hE + .2:
             k_ = 1 - snap(q, .3, .16) + snap(q, hE, .16); size = 100; f = skia.Font(tf('Anton-Regular'), size)
@@ -145,6 +145,7 @@ def frame(t):
         if a <= t < b: (cr.caption if CLR else cap)(c, x, t)
     return s
 def cover():
+    if hasattr(mo, 'thumb'): s = new(); mo.thumb(s.getCanvas()); s = done(s); brand(s.getCanvas()); return s
     k, t, L, sub = st.COVER; sc = scene(k); sc.cover = 1; s = new(); sc.draw(s.getCanvas(), t, 3); sc.cover = 0; s = done(s); c = s.getCanvas()
     shape(c, [(-10, 1400), (1090, 1360), (1090, 1930), (-10, 1930)], '#0d0b14', .92); shape(c, [(-10, 1388), (1090, 1348), (1090, 1364), (-10, 1404)], '#ffcf5a')
     text(c, L[0], 540, 1540, 150, '#fff4d6', track=3); text(c, L[1], 540, 1715, 170, '#ffcf5a', track=3); shape(c, [(60, 232), (1020, 222), (1028, 352), (52, 360)], '#cf2a28'); text(c, sub, 540, 330, 100, '#fff4d6', maxw=900, track=2); [ch.lay(c, f, 2., 9.) for f in getattr(cu, 'COVER_CHALK', ())]; brand(c); return s
